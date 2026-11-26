@@ -34,6 +34,8 @@ yarn-error.log*
 # Checkout-local tool state
 /.wrangler/
 /.sites-runtime/
+/.netlify/
+/netlify/functions/server.mjs
 
 # Workspace scaffolding and publication archives
 /.agents/
