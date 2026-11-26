@@ -1,0 +1,51 @@
+{
+  "project": "MMK Enterprises",
+  "projectId": "appgprj_6ae5d4ef59208191a507763fbd09142e",
+  "publicDomain": "https://mmkenterprises.in",
+  "sourceArchive": "MMK_SOURCE_v19.zip",
+  "sourceArchiveSha256": "7fcb4d4d2d6c6f45c2487021e5f9c473be5478876aaa8e01e1cc654e3651da2f",
+  "sourceSnapshot": "d7c7fc04ad3e5f7f6d0e3f608f4c20b716c883f6",
+  "version": 19,
+  "phase": "P0_BASELINE",
+  "runtime": {
+    "os": "Windows",
+    "node": "v24.19.0",
+    "pnpm": "11.25.0 (corepack)",
+    "git": "2.55.0.windows.3",
+    "profile": "portable"
+  },
+  "budgetMonthlyMaxINR": 159,
+  "billingCycle": "monthly",
+  "indiaPreferred": true,
+  "livePaymentsApproved": false,
+  "secretsConfigured": {
+    "note": "No secret values stored here. Local/dev only.",
+    "STORE_DATA_ENCRYPTION_KEY": false,
+    "RAZORPAY_KEY_ID": false,
+    "RAZORPAY_KEY_SECRET": false,
+    "RAZORPAY_WEBHOOK_SECRET": false,
+    "STORE_LIVE_ENABLED": false,
+    "STORE_AI_ENABLED": false
+  },
+  "baselineChecks": {
+    "date": "2026-11-26",
+    "pnpmInstallFrozenLockfile": "passed (262 packages, 30.4s)",
+    "testsSuite": "passed (35/35 in tests/*.test.mjs)",
+    "tscNoEmit": "failed (exit 2: 9 pre-existing type errors in lib/store-api.ts lines 180, 258-260)",
+    "localBuild": "pending",
+    "localMigrations": "pending"
+  },
+  "completedTaskIds": [
+    "P0-01_ARCHIVE_VERIFY",
+    "P0-02_SAFE_EXTRACT",
+    "P0-03_INSTALL_DEPS",
+    "P0-04_BASELINE_TESTS"
+  ],
+  "currentTask": "P0-05_GIT_AND_LOCAL_BUILD",
+  "pendingOwnerActions": [
+    "Export live D1/R2 data from https://mmkenterprises.in/admin#team before ChatGPT Pro expires",
+    "Confirm Dad's live manager account status (username/role/active) without sharing passwords",
+    "Clarify Quotation Option 2 (e.g., fast manual SKU/item-list quote builder)",
+    "Confirm shop address, map pin, phone/WhatsApp, hours, and delivery PINs when ready for live/SEO"
+  ]
+}

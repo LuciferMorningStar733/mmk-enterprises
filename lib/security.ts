@@ -1,0 +1,13 @@
+export const securityHeaders = {
+ 'Content-Security-Policy': "default-src 'self'; script-src 'self' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.razorpay.com; connect-src 'self' https://*.razorpay.com https://*.razorpay.in; frame-src 'self' https://*.razorpay.com https://*.razorpay.in; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com; upgrade-insecure-requests",
+ 'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Strict-Transport-Security':'max-age=31536000; includeSubDomains','Cross-Origin-Resource-Policy':'same-origin','Cross-Origin-Opener-Policy':'same-origin-allow-popups','X-DNS-Prefetch-Control':'off','X-Permitted-Cross-Domain-Policies':'none','X-Robots-Tag':'noindex, nofollow, noarchive'
+};
+
+export function hardenResponse(request:Request, response:Response) {
+ const headers=new Headers(response.headers);
+ for(const [key,value] of Object.entries(securityHeaders))if(!headers.has(key))headers.set(key,value);
+ if(new URL(request.url).protocol==='http:')headers.set('Content-Security-Policy',headers.get('Content-Security-Policy')!.replace('; upgrade-insecure-requests',''));
+ const path=new URL(request.url).pathname;
+ if(path.startsWith('/api/')||path.startsWith('/admin')||path.startsWith('/media/')||headers.get('content-type')?.includes('text/html'))headers.set('Cache-Control','private, no-store, max-age=0');
+ return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+}

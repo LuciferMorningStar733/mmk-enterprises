@@ -1,0 +1,5373 @@
+[
+  {
+    "model": "Oxy Air",
+    "page": 10,
+    "region": "B",
+    "category": "Signature fans",
+    "technical": "",
+    "hook": "Airflow with an eye on air quality.",
+    "features": [
+      "Bladeless design",
+      "HEPA-filter air purification",
+      "Smartphone control"
+    ],
+    "slug": "gm-oxy-air-signature-fans",
+    "id": 20000,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-oxy-air-signature-fans.png",
+      "width": 542,
+      "height": 999,
+      "xref": 62,
+      "source": "Supplied PDF native image",
+      "page": 10
+    },
+    "mrpCandidates": [
+      53699
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Oxy Air",
+      "Category": "Signature fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "10"
+    }
+  },
+  {
+    "model": "Artic Mist",
+    "page": 11,
+    "region": "B",
+    "category": "Signature fans",
+    "technical": "",
+    "hook": "A fresh mist of comfort, with room to move.",
+    "features": [
+      "H13 HEPA filtration",
+      "1.2 L humidifier tank",
+      "AQI display"
+    ],
+    "slug": "gm-artic-mist-signature-fans",
+    "id": 20001,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-artic-mist-signature-fans.png",
+      "width": 279,
+      "height": 949,
+      "xref": 74,
+      "source": "Supplied PDF native image",
+      "page": 11
+    },
+    "mrpCandidates": [],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Artic Mist",
+      "Category": "Signature fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "11"
+    }
+  },
+  {
+    "model": "Artic Breeze",
+    "page": 12,
+    "region": "B",
+    "category": "Signature fans",
+    "technical": "",
+    "hook": "Purification and directed airflow in one tower.",
+    "features": [
+      "Air purifier and bladeless fan",
+      "Adjustable fan directions",
+      "15° manual side tilt"
+    ],
+    "slug": "gm-artic-breeze-signature-fans",
+    "id": 20002,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-artic-breeze-signature-fans.png",
+      "width": 263,
+      "height": 883,
+      "xref": 92,
+      "source": "Supplied PDF native image",
+      "page": 12
+    },
+    "mrpCandidates": [
+      28999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Artic Breeze",
+      "Category": "Signature fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "12"
+    }
+  },
+  {
+    "model": "Artic Air 1",
+    "page": 13,
+    "region": "B",
+    "category": "Signature fans",
+    "technical": "",
+    "hook": "One tower for changing seasons.",
+    "features": [
+      "Fan, heater and air purifier",
+      "Bladeless airflow",
+      "Multi-function design"
+    ],
+    "slug": "gm-artic-air-1-signature-fans",
+    "id": 20003,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-artic-air-1-signature-fans.png",
+      "width": 328,
+      "height": 1053,
+      "xref": 4321,
+      "source": "Supplied PDF native image",
+      "page": 13
+    },
+    "mrpCandidates": [
+      37199
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Artic Air 1",
+      "Category": "Signature fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "13"
+    }
+  },
+  {
+    "model": "Artic Air",
+    "page": 14,
+    "region": "B",
+    "category": "Signature fans",
+    "technical": "",
+    "hook": "A tower that adapts to your space.",
+    "features": [
+      "Bladeless tower design",
+      "Detachable three-part tower",
+      "Height adjustment"
+    ],
+    "slug": "gm-artic-air-signature-fans",
+    "id": 20004,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-artic-air-signature-fans.png",
+      "width": 391,
+      "height": 1053,
+      "xref": 135,
+      "source": "Supplied PDF native image",
+      "page": 14
+    },
+    "mrpCandidates": [
+      22499
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Artic Air",
+      "Category": "Signature fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "14"
+    }
+  },
+  {
+    "model": "Artic Wind",
+    "page": 15,
+    "region": "B",
+    "category": "Signature fans",
+    "technical": "",
+    "hook": "Personal airflow with a distinctive silhouette.",
+    "features": [
+      "Bladeless personal fan",
+      "Compact personal format",
+      "Nine speed levels"
+    ],
+    "slug": "gm-artic-wind-signature-fans",
+    "id": 20005,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-artic-wind-signature-fans.png",
+      "width": 717,
+      "height": 1146,
+      "xref": 153,
+      "source": "Supplied PDF native image",
+      "page": 15
+    },
+    "mrpCandidates": [
+      23999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Artic Wind",
+      "Category": "Signature fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "15"
+    }
+  },
+  {
+    "model": "Fortune",
+    "page": 16,
+    "region": "B",
+    "category": "Tower fans",
+    "technical": "",
+    "hook": "Make a little more room for fresh air.",
+    "features": [
+      "Tower format",
+      "Remote operation",
+      "Compact footprint"
+    ],
+    "slug": "gm-fortune-tower-fans",
+    "id": 20006,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-fortune-tower-fans.png",
+      "width": 763,
+      "height": 1155,
+      "xref": 169,
+      "source": "Supplied PDF native image",
+      "page": 16
+    },
+    "mrpCandidates": [],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Fortune",
+      "Category": "Tower fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "16"
+    }
+  },
+  {
+    "model": "Clenvio",
+    "page": 17,
+    "region": "B",
+    "category": "Air purifiers",
+    "technical": "",
+    "hook": "A cleaner-air companion for everyday spaces.",
+    "features": [
+      "H13 HEPA filtration",
+      "AQI display",
+      "Up to 12-hour timer"
+    ],
+    "slug": "gm-clenvio-air-purifiers",
+    "id": 20007,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-clenvio-air-purifiers.png",
+      "width": 820,
+      "height": 872,
+      "xref": 183,
+      "source": "Supplied PDF native image",
+      "page": 17
+    },
+    "mrpCandidates": [
+      10999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Clenvio",
+      "Category": "Air purifiers",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "17"
+    }
+  },
+  {
+    "model": "Aero 360 Popular",
+    "page": 19,
+    "region": "B",
+    "category": "Ceiling fans",
+    "technical": "AERO POPULAR",
+    "hook": "A modern finish. A more considered breeze.",
+    "features": [
+      "BLDC motor",
+      "LED speed indicator",
+      "Reversible airflow"
+    ],
+    "slug": "gm-aero-360-popular-ceiling-fans",
+    "id": 20008,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aero-360-popular-ceiling-fans.png",
+      "width": 1924,
+      "height": 1668,
+      "xref": 198,
+      "source": "Supplied PDF native image",
+      "page": 19
+    },
+    "mrpCandidates": [
+      4999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aero 360 Popular",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "19",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "32 W",
+      "Speed (technical appendix)": "360 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Aero 360 Plus",
+    "page": 20,
+    "region": "B",
+    "category": "Ceiling fans",
+    "technical": "AERO PLUS 360",
+    "hook": "Sculpted blades, finished with character.",
+    "features": [
+      "BLDC motor",
+      "Aerodynamic blades",
+      "Intelligent canopy design"
+    ],
+    "slug": "gm-aero-360-plus-ceiling-fans",
+    "id": 20009,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aero-360-plus-ceiling-fans.png",
+      "width": 1899,
+      "height": 1612,
+      "xref": 224,
+      "source": "Supplied PDF native image",
+      "page": 20
+    },
+    "mrpCandidates": [
+      6699,
+      9099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aero 360 Plus",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "20",
+      "Sweep / size": "1200 mm / 900 mm / 600 mm",
+      "Power (technical appendix)": "32 W / 30 W / 31 W",
+      "Speed (technical appendix)": "360 RPM / 500 RPM / 850 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Aero 360",
+    "page": 21,
+    "region": "B",
+    "category": "Ceiling fans",
+    "technical": "AERO 360",
+    "hook": "See your speed. Feel the difference.",
+    "features": [
+      "BLDC motor",
+      "LED speed indicator",
+      "Double ball bearing"
+    ],
+    "slug": "gm-aero-360-ceiling-fan-gunmetal",
+    "id": 1,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aero-360-ceiling-fan-gunmetal.png",
+      "width": 1936,
+      "height": 1543,
+      "xref": 281,
+      "source": "Supplied PDF native image",
+      "page": 21
+    },
+    "mrpCandidates": [
+      6699,
+      9099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aero 360",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "21",
+      "Sweep / size": "1200 mm / 900 mm / 600 mm",
+      "Power (technical appendix)": "32 W / 30 W / 31 W",
+      "Speed (technical appendix)": "360 RPM / 500 RPM / 850 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Premio Smart",
+    "page": 23,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "PREMIO SMART",
+    "hook": "A statement light with a refreshing second role.",
+    "features": [
+      "Ceiling fan with LED light",
+      "Remote-controlled operation",
+      "Multi-colour lighting"
+    ],
+    "slug": "gm-premio-smart-ceiling-fans",
+    "id": 20011,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-premio-smart-ceiling-fans.png",
+      "width": 712,
+      "height": 336,
+      "xref": 326,
+      "source": "Supplied PDF native image",
+      "page": 23
+    },
+    "mrpCandidates": [
+      2000,
+      21000,
+      27000
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Premio Smart",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "23",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "50 W"
+    }
+  },
+  {
+    "model": "Embassy Grand",
+    "page": 23,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "EMBASSY GRAND",
+    "hook": "A larger sweep with a stately presence.",
+    "features": [
+      "BLDC motor",
+      "Remote control",
+      "Reversible airflow"
+    ],
+    "slug": "gm-embassy-grand-ceiling-fans",
+    "id": 20012,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-embassy-grand-ceiling-fans.png",
+      "width": 703,
+      "height": 467,
+      "xref": 358,
+      "source": "Supplied PDF native image",
+      "page": 23
+    },
+    "mrpCandidates": [
+      11999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Embassy Grand",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "23",
+      "Sweep / size": "1420 mm",
+      "Power (technical appendix)": "48 W",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Embellish",
+    "page": 24,
+    "region": "B",
+    "category": "Ceiling fans",
+    "technical": "EMBELLISH",
+    "hook": "Light and airflow, dressed for the room.",
+    "features": [
+      "BLDC motor",
+      "Dual-tone electroplated finish",
+      "Remote control for fan and light"
+    ],
+    "slug": "gm-embellish-ceiling-fans",
+    "id": 20013,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-embellish-ceiling-fans.png",
+      "width": 1847,
+      "height": 1310,
+      "xref": 365,
+      "source": "Supplied PDF native image",
+      "page": 24
+    },
+    "mrpCandidates": [
+      14999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Embellish",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "24",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "34 W",
+      "Speed (technical appendix)": "310 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Cosmos",
+    "page": 25,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "COSMOS",
+    "hook": "A still centre. A striking ceiling.",
+    "features": [
+      "BLDC motor",
+      "Motionless fan base",
+      "Electroplated body"
+    ],
+    "slug": "gm-cosmos-ceiling-fan-copper",
+    "id": 0,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-cosmos-ceiling-fan-copper.png",
+      "width": 773,
+      "height": 580,
+      "xref": 419,
+      "source": "Supplied PDF native image",
+      "page": 25
+    },
+    "mrpCandidates": [
+      6999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Cosmos",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "25",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "34 W",
+      "Speed (technical appendix)": "365 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Fantasy",
+    "page": 25,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "FANTASY",
+    "hook": "A sculpted accent with a practical purpose.",
+    "features": [
+      "BLDC motor",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-fantasy-ceiling-fans",
+    "id": 20015,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-fantasy-ceiling-fans.png",
+      "width": 788,
+      "height": 502,
+      "xref": 395,
+      "source": "Supplied PDF native image",
+      "page": 25
+    },
+    "mrpCandidates": [],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Fantasy",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "25",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "34 W",
+      "Speed (technical appendix)": "365 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Mercer",
+    "page": 26,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "MERCER",
+    "hook": "Clean lines, down to the smallest detail.",
+    "features": [
+      "No exposed screws",
+      "Slim blade trims",
+      "Dual-tone ABS canopies"
+    ],
+    "slug": "gm-mercer-ceiling-fans",
+    "id": 20016,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-mercer-ceiling-fans.png",
+      "width": 806,
+      "height": 481,
+      "xref": 424,
+      "source": "Supplied PDF native image",
+      "page": 26
+    },
+    "mrpCandidates": [
+      5499
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Mercer",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "26",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "48 W",
+      "Speed (technical appendix)": "360 RPM"
+    }
+  },
+  {
+    "model": "Odyssey Premier",
+    "page": 26,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "ODYSSEY PREMIER",
+    "hook": "Fresh air with a composed finish.",
+    "features": [
+      "Decorative blade trims",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-odyssey-premier-ceiling-fans",
+    "id": 20017,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-odyssey-premier-ceiling-fans.png",
+      "width": 806,
+      "height": 442,
+      "xref": 426,
+      "source": "Supplied PDF native image",
+      "page": 26
+    },
+    "mrpCandidates": [
+      5299,
+      5499
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Odyssey Premier",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "26",
+      "Sweep / size": "1200 mm / 900 mm",
+      "Power (technical appendix)": "50 W / 38 W",
+      "Speed (technical appendix)": "360 RPM / 440 RPM"
+    }
+  },
+  {
+    "model": "Lunar",
+    "page": 27,
+    "region": "B",
+    "category": "Ceiling fans",
+    "technical": "LUNAR",
+    "hook": "A moon-inspired centrepiece for your ceiling.",
+    "features": [
+      "BLDC motor",
+      "RF remote control",
+      "ABS canopies with UV coating"
+    ],
+    "slug": "gm-lunar-ceiling-fans",
+    "id": 20018,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-lunar-ceiling-fans.png",
+      "width": 1942,
+      "height": 1502,
+      "xref": 477,
+      "source": "Supplied PDF native image",
+      "page": 27
+    },
+    "mrpCandidates": [
+      6000,
+      6600
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Lunar",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "27",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "34 W",
+      "Speed (technical appendix)": "360 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Orisys Premier",
+    "page": 28,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "ORISYS PREMIER",
+    "hook": "A polished look that is easier to maintain.",
+    "features": [
+      "Anti-dust attribute",
+      "Aerodynamic blades",
+      "Decorative finish"
+    ],
+    "slug": "gm-orisys-premier-ceiling-fans",
+    "id": 20019,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-orisys-premier-ceiling-fans.png",
+      "width": 727,
+      "height": 423,
+      "xref": 537,
+      "source": "Supplied PDF native image",
+      "page": 28
+    },
+    "mrpCandidates": [
+      5499
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Orisys Premier",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "28",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "49 W",
+      "Speed (technical appendix)": "360 RPM"
+    }
+  },
+  {
+    "model": "Orisys Posh",
+    "page": 28,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "ORISYS POSH",
+    "hook": "Bring a little more polish overhead.",
+    "features": [
+      "Decorative blade design",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-orisys-posh-ceiling-fans",
+    "id": 20020,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-orisys-posh-ceiling-fans.png",
+      "width": 607,
+      "height": 375,
+      "xref": 505,
+      "source": "Supplied PDF native image",
+      "page": 28
+    },
+    "mrpCandidates": [
+      4500
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Orisys Posh",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "28",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "49 W",
+      "Speed (technical appendix)": "360 RPM"
+    }
+  },
+  {
+    "model": "Elegance Pro",
+    "page": 29,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "ELEGANCE PRO",
+    "hook": "Traditional character, thoughtfully finished.",
+    "features": [
+      "High-gloss metallic finish",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-elegance-pro-ceiling-fans",
+    "id": 20021,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-elegance-pro-ceiling-fans.png",
+      "width": 714,
+      "height": 301,
+      "xref": 544,
+      "source": "Supplied PDF native image",
+      "page": 29
+    },
+    "mrpCandidates": [
+      6199
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Elegance Pro",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "29",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "48 W",
+      "Speed (technical appendix)": "355 RPM"
+    }
+  },
+  {
+    "model": "Monarch",
+    "page": 29,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "MONARCH",
+    "hook": "A confident colour statement for the room.",
+    "features": [
+      "High-gloss metallic finish",
+      "Double ball bearing",
+      "Decorative finish choices"
+    ],
+    "slug": "gm-monarch-ceiling-fans",
+    "id": 20022,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-monarch-ceiling-fans.png",
+      "width": 687,
+      "height": 339,
+      "xref": 546,
+      "source": "Supplied PDF native image",
+      "page": 29
+    },
+    "mrpCandidates": [
+      3990,
+      3999,
+      23999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Monarch",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "29",
+      "Sweep / size": "1200 mm / 900 mm",
+      "Power (technical appendix)": "48 W / 40 W",
+      "Speed (technical appendix)": "360 RPM / 450 RPM"
+    }
+  },
+  {
+    "model": "G-Flair",
+    "page": 31,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "G-FLAIR",
+    "hook": "A decorative flourish for everyday comfort.",
+    "features": [
+      "Aerodynamic blades",
+      "Double ball bearing",
+      "Decorative blade trims"
+    ],
+    "slug": "gm-g-flair-ceiling-fans",
+    "id": 20023,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-g-flair-ceiling-fans.png",
+      "width": 705,
+      "height": 337,
+      "xref": 589,
+      "source": "Supplied PDF native image",
+      "page": 31
+    },
+    "mrpCandidates": [
+      3500
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "G-Flair",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "31",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "52 W",
+      "Speed (technical appendix)": "390 RPM"
+    }
+  },
+  {
+    "model": "G-Flair Pro",
+    "page": 31,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "G-FLAIR PRO",
+    "hook": "A sharper expression of a familiar essential.",
+    "features": [
+      "Aerodynamic blades",
+      "Double ball bearing",
+      "Decorative finish"
+    ],
+    "slug": "gm-g-flair-pro-ceiling-fans",
+    "id": 20024,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-g-flair-pro-ceiling-fans.png",
+      "width": 811,
+      "height": 456,
+      "xref": 587,
+      "source": "Supplied PDF native image",
+      "page": 31
+    },
+    "mrpCandidates": [
+      3999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "G-Flair Pro",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "31",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "48 W",
+      "Speed (technical appendix)": "390 RPM"
+    }
+  },
+  {
+    "model": "Nexa Pro",
+    "page": 32,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "NEXA PRO",
+    "hook": "A clean silhouette with a practical edge.",
+    "features": [
+      "Aerodynamic blades",
+      "Double ball bearing",
+      "Decorative blade trims"
+    ],
+    "slug": "gm-nexa-pro-ceiling-fans",
+    "id": 20025,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-nexa-pro-ceiling-fans.png",
+      "width": 777,
+      "height": 515,
+      "xref": 640,
+      "source": "Supplied PDF native image",
+      "page": 32
+    },
+    "mrpCandidates": [
+      3799
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Nexa Pro",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "32",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "48 W",
+      "Speed (technical appendix)": "360 RPM"
+    }
+  },
+  {
+    "model": "Air Deco 400",
+    "page": 32,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "AIR DECO 400",
+    "hook": "A decorative touch with an everyday role.",
+    "features": [
+      "Aerodynamic blades",
+      "Double ball bearing",
+      "Decorative colour choices"
+    ],
+    "slug": "gm-air-deco-400-ceiling-fans",
+    "id": 20026,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-deco-400-ceiling-fans.png",
+      "width": 842,
+      "height": 473,
+      "xref": 672,
+      "source": "Supplied PDF native image",
+      "page": 32
+    },
+    "mrpCandidates": [
+      3099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Deco 400",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "32",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "47 W",
+      "Speed (technical appendix)": "400 RPM"
+    }
+  },
+  {
+    "model": "Air Deco 24",
+    "page": 33,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "AIR DECO 24",
+    "hook": "A compact sweep with a decorative finish.",
+    "features": [
+      "600 mm sweep",
+      "Decorative blade trims",
+      "Double ball bearing"
+    ],
+    "slug": "gm-air-deco-24-ceiling-fans",
+    "id": 20027,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-deco-24-ceiling-fans.png",
+      "width": 520,
+      "height": 338,
+      "xref": 679,
+      "source": "Supplied PDF native image",
+      "page": 33
+    },
+    "mrpCandidates": [
+      2999,
+      3090,
+      3099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Deco 24",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "33",
+      "Sweep / size": "600 mm",
+      "Power (technical appendix)": "60 W",
+      "Speed (technical appendix)": "850 RPM"
+    }
+  },
+  {
+    "model": "Air Deco 36",
+    "page": 33,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "AIR DECO 36",
+    "hook": "A smaller-room option with a little detail.",
+    "features": [
+      "900 mm sweep",
+      "Decorative blade trims",
+      "Aerodynamic blades"
+    ],
+    "slug": "gm-air-deco-36-ceiling-fans",
+    "id": 20028,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-deco-36-ceiling-fans.png",
+      "width": 633,
+      "height": 381,
+      "xref": 753,
+      "source": "Supplied PDF native image",
+      "page": 33
+    },
+    "mrpCandidates": [
+      3099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Deco 36",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "33",
+      "Sweep / size": "900 mm",
+      "Power (technical appendix)": "37 W",
+      "Speed (technical appendix)": "400 RPM"
+    }
+  },
+  {
+    "model": "Excel 30",
+    "page": 34,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "EXCEL 30",
+    "hook": "Bring intelligent efficiency into the room.",
+    "features": [
+      "BLDC motor",
+      "Remote control",
+      "Aerodynamic blades"
+    ],
+    "slug": "gm-excel-30-ceiling-fans",
+    "id": 20029,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-excel-30-ceiling-fans.png",
+      "width": 710,
+      "height": 455,
+      "xref": 802,
+      "source": "Supplied PDF native image",
+      "page": 34
+    },
+    "mrpCandidates": [
+      3999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Excel 30",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "34",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "30 W",
+      "Speed (technical appendix)": "360 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Excel 28",
+    "page": 34,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "EXCEL 28",
+    "hook": "Everyday comfort, conveniently controlled.",
+    "features": [
+      "BLDC motor",
+      "Remote control",
+      "Timer function"
+    ],
+    "slug": "gm-excel-28-ceiling-fans",
+    "id": 20030,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-excel-28-ceiling-fans.png",
+      "width": 738,
+      "height": 393,
+      "xref": 760,
+      "source": "Supplied PDF native image",
+      "page": 34
+    },
+    "mrpCandidates": [
+      4700
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Excel 28",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "34",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "28 W",
+      "Speed (technical appendix)": "360 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Excel 25",
+    "page": 35,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "EXCEL 25",
+    "hook": "A quieter visual presence for daily living.",
+    "features": [
+      "BLDC motor",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-excel-25-ceiling-fans",
+    "id": 20031,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-excel-25-ceiling-fans.png",
+      "width": 805,
+      "height": 460,
+      "xref": 813,
+      "source": "Supplied PDF native image",
+      "page": 35
+    },
+    "mrpCandidates": [
+      5099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Excel 25",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "35",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "26 W",
+      "Speed (technical appendix)": "360 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "G-Breeze Deco HS",
+    "page": 35,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "G-BREEZE DECO HS",
+    "hook": "A familiar breeze with a decorative accent.",
+    "features": [
+      "Decorative blade trims",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-g-breeze-deco-hs-ceiling-fans",
+    "id": 20032,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-g-breeze-deco-hs-ceiling-fans.png",
+      "width": 796,
+      "height": 447,
+      "xref": 811,
+      "source": "Supplied PDF native image",
+      "page": 35
+    },
+    "mrpCandidates": [
+      2799
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "G-Breeze Deco HS",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "35",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "47 W",
+      "Speed (technical appendix)": "400 RPM"
+    }
+  },
+  {
+    "model": "Ryker",
+    "page": 36,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "RYKER",
+    "hook": "A generous sweep for a flowing interior.",
+    "features": [
+      "1250 mm sweep",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-ryker-ceiling-fans",
+    "id": 20033,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-ryker-ceiling-fans.png",
+      "width": 752,
+      "height": 525,
+      "xref": 876,
+      "source": "Supplied PDF native image",
+      "page": 36
+    },
+    "mrpCandidates": [
+      3800
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Ryker",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "36",
+      "Sweep / size": "1250 mm",
+      "Power (technical appendix)": "54 W",
+      "Speed (technical appendix)": "360 RPM"
+    }
+  },
+  {
+    "model": "Ryker Metallic",
+    "page": 36,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "RYKER METALLIC",
+    "hook": "A metallic accent with a generous sweep.",
+    "features": [
+      "1250 mm sweep",
+      "Metallic finish",
+      "Double ball bearing"
+    ],
+    "slug": "gm-ryker-metallic-ceiling-fans",
+    "id": 20034,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-ryker-metallic-ceiling-fans.png",
+      "width": 649,
+      "height": 428,
+      "xref": 866,
+      "source": "Supplied PDF native image",
+      "page": 36
+    },
+    "mrpCandidates": [
+      4499
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Ryker Metallic",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "36",
+      "Sweep / size": "1250 mm",
+      "Speed (technical appendix)": "360 RPM"
+    }
+  },
+  {
+    "model": "G-Storm 400",
+    "page": 37,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "G-STORM 400",
+    "hook": "A straightforward choice for daily airflow.",
+    "features": [
+      "Aerodynamic blades",
+      "Double ball bearing",
+      "Heavy-duty capacitor"
+    ],
+    "slug": "gm-g-storm-400-ceiling-fans",
+    "id": 20035,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-g-storm-400-ceiling-fans.png",
+      "width": 686,
+      "height": 341,
+      "xref": 930,
+      "source": "Supplied PDF native image",
+      "page": 37
+    },
+    "mrpCandidates": [
+      3200
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "G-Storm 400",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "37",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "50 W",
+      "Speed (technical appendix)": "380 RPM"
+    }
+  },
+  {
+    "model": "G-Air",
+    "page": 37,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "G-AIR",
+    "hook": "A broad sweep with a simple silhouette.",
+    "features": [
+      "1250 mm sweep",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-g-air-ceiling-fans",
+    "id": 20036,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-g-air-ceiling-fans.png",
+      "width": 711,
+      "height": 415,
+      "xref": 895,
+      "source": "Supplied PDF native image",
+      "page": 37
+    },
+    "mrpCandidates": [
+      2950,
+      3299
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "G-Air",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "37",
+      "Sweep / size": "1250 mm",
+      "Power (technical appendix)": "50 W",
+      "Speed (technical appendix)": "385 RPM"
+    }
+  },
+  {
+    "model": "Air Breeze 400",
+    "page": 38,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "AIR BREEZE 400",
+    "hook": "Fresh air, without the visual fuss.",
+    "features": [
+      "Aerodynamic blades",
+      "Double ball bearing",
+      "Everyday ceiling-fan format"
+    ],
+    "slug": "gm-air-breeze-400-ceiling-fans",
+    "id": 20037,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-breeze-400-ceiling-fans.png",
+      "width": 717,
+      "height": 462,
+      "xref": 981,
+      "source": "Supplied PDF native image",
+      "page": 38
+    },
+    "mrpCandidates": [
+      2899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Breeze 400",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "38",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "47 W",
+      "Speed (technical appendix)": "400 RPM"
+    }
+  },
+  {
+    "model": "Air Breeze 24",
+    "page": 38,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "AIR BREEZE 24",
+    "hook": "A compact option for a smaller ceiling.",
+    "features": [
+      "600 mm sweep",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-air-breeze-24-ceiling-fans",
+    "id": 20038,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-breeze-24-ceiling-fans.png",
+      "width": 550,
+      "height": 281,
+      "xref": 983,
+      "source": "Supplied PDF native image",
+      "page": 38
+    },
+    "mrpCandidates": [
+      2699,
+      2899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Breeze 24",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "38",
+      "Sweep / size": "600 mm",
+      "Power (technical appendix)": "52 W",
+      "Speed (technical appendix)": "860 RPM"
+    }
+  },
+  {
+    "model": "Air Breeze 36",
+    "page": 39,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "AIR BREEZE 36",
+    "hook": "A balanced sweep for a more compact space.",
+    "features": [
+      "900 mm sweep",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-air-breeze-36-ceiling-fans",
+    "id": 20039,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-breeze-36-ceiling-fans.png",
+      "width": 735,
+      "height": 451,
+      "xref": 1005,
+      "source": "Supplied PDF native image",
+      "page": 39
+    },
+    "mrpCandidates": [
+      2899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Breeze 36",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "39",
+      "Sweep / size": "900 mm",
+      "Power (technical appendix)": "37 W",
+      "Speed (technical appendix)": "440 RPM"
+    }
+  },
+  {
+    "model": "Air Breeze 56",
+    "page": 39,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "AIR BREEZE 56",
+    "hook": "Go wider with a 1400 mm sweep.",
+    "features": [
+      "1400 mm sweep",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-air-breeze-56-ceiling-fans",
+    "id": 20040,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-breeze-56-ceiling-fans.png",
+      "width": 765,
+      "height": 493,
+      "xref": 1035,
+      "source": "Supplied PDF native image",
+      "page": 39
+    },
+    "mrpCandidates": [
+      3200
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Breeze 56",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "39",
+      "Sweep / size": "1400 mm",
+      "Power (technical appendix)": "56 W",
+      "Speed (technical appendix)": "310 RPM"
+    }
+  },
+  {
+    "model": "Air Wind Plus 400",
+    "page": 40,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "AIR WIND PLUS 400",
+    "hook": "A crisp, modern take on an everyday essential.",
+    "features": [
+      "Aerodynamic blades",
+      "Double ball bearing",
+      "Heavy-duty capacitor"
+    ],
+    "slug": "gm-air-wind-plus-400-ceiling-fans",
+    "id": 20041,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-wind-plus-400-ceiling-fans.png",
+      "width": 754,
+      "height": 424,
+      "xref": 1062,
+      "source": "Supplied PDF native image",
+      "page": 40
+    },
+    "mrpCandidates": [
+      2599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Wind Plus 400",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "40",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "47 W",
+      "Speed (technical appendix)": "400 RPM"
+    }
+  },
+  {
+    "model": "Air Sonic 650",
+    "page": 40,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "AIR SONIC 650",
+    "hook": "A compact sweep with a high-speed character.",
+    "features": [
+      "900 mm sweep",
+      "High-speed design",
+      "Double ball bearing"
+    ],
+    "slug": "gm-air-sonic-650-ceiling-fans",
+    "id": 20042,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-sonic-650-ceiling-fans.png",
+      "width": 726,
+      "height": 457,
+      "xref": 1070,
+      "source": "Supplied PDF native image",
+      "page": 40
+    },
+    "mrpCandidates": [
+      2850
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Sonic 650",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "40",
+      "Sweep / size": "900 mm",
+      "Power (technical appendix)": "45 W",
+      "Speed (technical appendix)": "650 RPM"
+    }
+  },
+  {
+    "model": "Wind Star 36",
+    "page": 41,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "WIND STAR@900",
+    "hook": "A compact classic for your ceiling.",
+    "features": [
+      "900 mm sweep",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-wind-star-36-ceiling-fans",
+    "id": 20043,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-wind-star-36-ceiling-fans.png",
+      "width": 717,
+      "height": 403,
+      "xref": 1099,
+      "source": "Supplied PDF native image",
+      "page": 41
+    },
+    "mrpCandidates": [
+      2599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Wind Star 36",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "41",
+      "Sweep / size": "900 mm",
+      "Power (technical appendix)": "37 W",
+      "Speed (technical appendix)": "440 RPM"
+    }
+  },
+  {
+    "model": "Wind Star 48",
+    "page": 41,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "WIND STAR@1200",
+    "hook": "A full-size classic with a simple finish.",
+    "features": [
+      "1200 mm sweep",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-wind-star-48-ceiling-fans",
+    "id": 20044,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-wind-star-48-ceiling-fans.png",
+      "width": 755,
+      "height": 425,
+      "xref": 1101,
+      "source": "Supplied PDF native image",
+      "page": 41
+    },
+    "mrpCandidates": [
+      2599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Wind Star 48",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "41",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "47 W",
+      "Speed (technical appendix)": "400 RPM"
+    }
+  },
+  {
+    "model": "G-Breeze 400 HS",
+    "page": 42,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "G-BREEZE 400 HS",
+    "hook": "A dependable format for daily cooling.",
+    "features": [
+      "Aerodynamic blades",
+      "Double ball bearing",
+      "High-speed design"
+    ],
+    "slug": "gm-g-breeze-400-hs-ceiling-fans",
+    "id": 20045,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-g-breeze-400-hs-ceiling-fans.png",
+      "width": 743,
+      "height": 457,
+      "xref": 1147,
+      "source": "Supplied PDF native image",
+      "page": 42
+    },
+    "mrpCandidates": [
+      2499
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "G-Breeze 400 HS",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "42",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "47 W",
+      "Speed (technical appendix)": "400 RPM"
+    }
+  },
+  {
+    "model": "Air 400",
+    "page": 42,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "AIR 400",
+    "hook": "A straightforward finish for everyday spaces.",
+    "features": [
+      "Aerodynamic blades",
+      "Double ball bearing",
+      "High-speed design"
+    ],
+    "slug": "gm-air-400-ceiling-fans",
+    "id": 20046,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-400-ceiling-fans.png",
+      "width": 758,
+      "height": 482,
+      "xref": 1151,
+      "source": "Supplied PDF native image",
+      "page": 42
+    },
+    "mrpCandidates": [
+      3099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air 400",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "42",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "47 W",
+      "Speed (technical appendix)": "400 RPM"
+    }
+  },
+  {
+    "model": "Air Star 48",
+    "page": 43,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "AIR STAR@1200",
+    "hook": "A classic silhouette for everyday interiors.",
+    "features": [
+      "1200 mm sweep",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-air-star-48-ceiling-fans",
+    "id": 20047,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-star-48-ceiling-fans.png",
+      "width": 722,
+      "height": 524,
+      "xref": 1201,
+      "source": "Supplied PDF native image",
+      "page": 43
+    },
+    "mrpCandidates": [
+      2599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Star 48",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "43",
+      "Sweep / size": "1200 mm",
+      "Power (technical appendix)": "47 W",
+      "Speed (technical appendix)": "400 RPM"
+    }
+  },
+  {
+    "model": "Air Star 36",
+    "page": 43,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "AIR STAR@900",
+    "hook": "A familiar look in a smaller sweep.",
+    "features": [
+      "900 mm sweep",
+      "Aerodynamic blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-air-star-36-ceiling-fans",
+    "id": 20048,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-star-36-ceiling-fans.png",
+      "width": 752,
+      "height": 423,
+      "xref": 1229,
+      "source": "Supplied PDF native image",
+      "page": 43
+    },
+    "mrpCandidates": [
+      2599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Star 36",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "43",
+      "Sweep / size": "900 mm",
+      "Power (technical appendix)": "37 W",
+      "Speed (technical appendix)": "440 RPM"
+    }
+  },
+  {
+    "model": "Speedy",
+    "page": 44,
+    "region": "L",
+    "category": "Ceiling fans",
+    "technical": "SPEEDY",
+    "hook": "A small sweep with a lively pace.",
+    "features": [
+      "600 mm sweep",
+      "High-speed motor",
+      "Aerodynamic blades"
+    ],
+    "slug": "gm-speedy-ceiling-fans",
+    "id": 20049,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-speedy-ceiling-fans.png",
+      "width": 519,
+      "height": 369,
+      "xref": 1292,
+      "source": "Supplied PDF native image",
+      "page": 44
+    },
+    "mrpCandidates": [
+      2500,
+      2600
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Speedy",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "44",
+      "Sweep / size": "600 mm",
+      "Power (technical appendix)": "53 W",
+      "Speed (technical appendix)": "860 RPM"
+    }
+  },
+  {
+    "model": "Speedo",
+    "page": 44,
+    "region": "R",
+    "category": "Ceiling fans",
+    "technical": "SPEEDO",
+    "hook": "A compact essential with classic appeal.",
+    "features": [
+      "600 mm sweep",
+      "High-speed motor",
+      "Aerodynamic blades"
+    ],
+    "slug": "gm-speedo-ceiling-fans",
+    "id": 20050,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-speedo-ceiling-fans.png",
+      "width": 693,
+      "height": 390,
+      "xref": 1290,
+      "source": "Supplied PDF native image",
+      "page": 44
+    },
+    "mrpCandidates": [
+      2699
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Speedo",
+      "Category": "Ceiling fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "44",
+      "Sweep / size": "600 mm",
+      "Power (technical appendix)": "53 W",
+      "Speed (technical appendix)": "860 RPM"
+    }
+  },
+  {
+    "model": "Flex Interio",
+    "page": 47,
+    "region": "L",
+    "category": "Ventilation fans",
+    "technical": "FLEX INTERIO",
+    "hook": "A neat front disc for a cleaner-looking wall.",
+    "features": [
+      "Protective louvres",
+      "Wall or glass mounting",
+      "Decorative front disc"
+    ],
+    "slug": "gm-flex-interio-ventilation-fans",
+    "id": 20051,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-flex-interio-ventilation-fans.png",
+      "width": 641,
+      "height": 641,
+      "xref": 1326,
+      "source": "Supplied PDF native image",
+      "page": 47
+    },
+    "mrpCandidates": [
+      2499
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Flex Interio",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "47",
+      "Sweep / size": "150 mm",
+      "Power (technical appendix)": "23 W",
+      "Speed (technical appendix)": "2300 RPM"
+    }
+  },
+  {
+    "model": "Euphony",
+    "page": 47,
+    "region": "R",
+    "category": "Ventilation fans",
+    "technical": "EUPHONY",
+    "hook": "Fresh air with a musical side.",
+    "features": [
+      "Built-in Bluetooth speaker",
+      "Wall or glass mounting",
+      "Rustproof body and blades"
+    ],
+    "slug": "gm-euphony-ventilation-fans",
+    "id": 20052,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-euphony-ventilation-fans.png",
+      "width": 600,
+      "height": 575,
+      "xref": 1332,
+      "source": "Supplied PDF native image",
+      "page": 47
+    },
+    "mrpCandidates": [
+      5500
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Euphony",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "47",
+      "Sweep / size": "150 mm",
+      "Power (technical appendix)": "20 W",
+      "Speed (technical appendix)": "2000 RPM"
+    }
+  },
+  {
+    "model": "Aer Bold",
+    "page": 48,
+    "region": "B",
+    "category": "Ventilation fans",
+    "technical": "AER BOLD",
+    "hook": "A bold frame around everyday ventilation.",
+    "features": [
+      "Protective louvres",
+      "Inbuilt thermal fuse",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-aer-bold-ventilation-fans",
+    "id": 20053,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aer-bold-ventilation-fans.png",
+      "width": 960,
+      "height": 960,
+      "xref": 1348,
+      "source": "Supplied PDF native image",
+      "page": 48
+    },
+    "mrpCandidates": [
+      1800,
+      1925
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aer Bold",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "48",
+      "Sweep / size": "200 mm / 150 mm",
+      "Power (technical appendix)": "35 W / 32 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Eco Air",
+    "page": 49,
+    "region": "L",
+    "category": "Ventilation fans",
+    "technical": "ECOAIR,ECO AIR",
+    "hook": "Simple ventilation, neatly framed.",
+    "features": [
+      "Protective louvres",
+      "Wall or glass mounting",
+      "Rustproof body and blades"
+    ],
+    "slug": "gm-eco-air-ventilation-fans",
+    "id": 20054,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-eco-air-ventilation-fans.png",
+      "width": 495,
+      "height": 523,
+      "xref": 1373,
+      "source": "Supplied PDF native image",
+      "page": 49
+    },
+    "mrpCandidates": [
+      1799,
+      1999,
+      2099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Eco Air",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "49",
+      "Sweep / size": "250 mm / 200 mm / 150 mm",
+      "Power (technical appendix)": "36 W / 35 W / 28 W",
+      "Speed (technical appendix)": "1350 RPM / 1400 RPM"
+    }
+  },
+  {
+    "model": "Eco Air NR",
+    "page": 49,
+    "region": "R",
+    "category": "Ventilation fans",
+    "technical": "ECO AIR NR",
+    "hook": "A familiar ventilation format with practical finishes.",
+    "features": [
+      "Protective louvres",
+      "Wall or glass mounting",
+      "Rustproof body and blades"
+    ],
+    "slug": "gm-eco-air-nr-ventilation-fans",
+    "id": 20055,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-eco-air-nr-ventilation-fans.png",
+      "width": 549,
+      "height": 549,
+      "xref": 1389,
+      "source": "Supplied PDF native image",
+      "page": 49
+    },
+    "mrpCandidates": [
+      1599,
+      1699,
+      1899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Eco Air NR",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "49",
+      "Sweep / size": "250 mm / 200 mm / 150 mm",
+      "Power (technical appendix)": "36 W / 35 W / 28 W",
+      "Speed (technical appendix)": "1350 RPM / 1400 RPM"
+    }
+  },
+  {
+    "model": "Eco Air HS Plus",
+    "page": 50,
+    "region": "L",
+    "category": "Ventilation fans",
+    "technical": "ECO AIR HS PLUS",
+    "hook": "A high-speed option for the right opening.",
+    "features": [
+      "Induction motor",
+      "Thermal overload protection",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-eco-air-hs-plus-ventilation-fans",
+    "id": 20056,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-eco-air-hs-plus-ventilation-fans.png",
+      "width": 400,
+      "height": 435,
+      "xref": 1410,
+      "source": "Supplied PDF native image",
+      "page": 50
+    },
+    "mrpCandidates": [
+      1999,
+      2199
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Eco Air HS Plus",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "50",
+      "Sweep / size": "200 mm / 150 mm",
+      "Power (technical appendix)": "65 W / 40 W",
+      "Speed (technical appendix)": "2200 RPM / 2500 RPM"
+    }
+  },
+  {
+    "model": "Eco Air SP",
+    "page": 50,
+    "region": "RT",
+    "category": "Ventilation fans",
+    "technical": "ECO AIR SP",
+    "hook": "Designed to fit familiar duct openings.",
+    "features": [
+      "150 mm and 200 mm options",
+      "Protective louvres",
+      "CRC-stamped motor"
+    ],
+    "slug": "gm-eco-air-sp-ventilation-fans",
+    "id": 20057,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-eco-air-sp-ventilation-fans.png",
+      "width": 263,
+      "height": 315,
+      "xref": 1430,
+      "source": "Supplied PDF native image",
+      "page": 50
+    },
+    "mrpCandidates": [
+      1799,
+      2099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Eco Air SP",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "50",
+      "Sweep / size": "150 mm",
+      "Power (technical appendix)": "25 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Eco Air Secure",
+    "page": 50,
+    "region": "RB",
+    "category": "Ventilation fans",
+    "technical": "ECO AIR SECURE",
+    "hook": "An extra front grille for everyday protection.",
+    "features": [
+      "Full-plastic louvres",
+      "Front protective grille",
+      "Easy-clean design"
+    ],
+    "slug": "gm-eco-air-secure-ventilation-fans",
+    "id": 20058,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-eco-air-secure-ventilation-fans.png",
+      "width": 240,
+      "height": 269,
+      "xref": 1434,
+      "source": "Supplied PDF native image",
+      "page": 50
+    },
+    "mrpCandidates": [
+      1675,
+      2250,
+      2500
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Eco Air Secure",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "50",
+      "Sweep / size": "200 mm / 150 mm",
+      "Power (technical appendix)": "32 W / 25 W",
+      "Speed (technical appendix)": "1350 RPM"
+    }
+  },
+  {
+    "model": "Eco Air Sprint HS",
+    "page": 51,
+    "region": "L",
+    "category": "Ventilation fans",
+    "technical": "ECOAIRSPRINTHS",
+    "hook": "High-speed ventilation with a guarded face.",
+    "features": [
+      "Front protective grille",
+      "CRC-stamped motor",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-eco-air-sprint-hs-ventilation-fans",
+    "id": 20059,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-eco-air-sprint-hs-ventilation-fans.png",
+      "width": 448,
+      "height": 520,
+      "xref": 1453,
+      "source": "Supplied PDF native image",
+      "page": 51
+    },
+    "mrpCandidates": [
+      2099,
+      2299
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Eco Air Sprint HS",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "51",
+      "Sweep / size": "200 mm / 150 mm",
+      "Power (technical appendix)": "65 W / 44 W",
+      "Speed (technical appendix)": "2100 RPM / 2500 RPM"
+    }
+  },
+  {
+    "model": "Fluro",
+    "page": 51,
+    "region": "R",
+    "category": "Ventilation fans",
+    "technical": "FLURO",
+    "hook": "An automatic shutter with a tidy finish.",
+    "features": [
+      "Automatic shutter",
+      "Inbuilt thermal fuse",
+      "Glass-installation gasket"
+    ],
+    "slug": "gm-fluro-ventilation-fans",
+    "id": 20060,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-fluro-ventilation-fans.png",
+      "width": 472,
+      "height": 580,
+      "xref": 1451,
+      "source": "Supplied PDF native image",
+      "page": 51
+    },
+    "mrpCandidates": [
+      2299,
+      2600
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Fluro",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "51",
+      "Sweep / size": "150 mm / 100 mm",
+      "Power (technical appendix)": "18 W / 7 W",
+      "Speed (technical appendix)": "1400 RPM / 1600 RPM"
+    }
+  },
+  {
+    "model": "Aero",
+    "page": 52,
+    "region": "L",
+    "category": "Ventilation fans",
+    "technical": "AERO",
+    "hook": "Fresh air with a mosquito-prevention net.",
+    "features": [
+      "Mosquito-prevention net",
+      "Inbuilt thermal fuse",
+      "Glass-installation gasket"
+    ],
+    "slug": "gm-aero-ventilation-fans",
+    "id": 20061,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aero-ventilation-fans.png",
+      "width": 399,
+      "height": 545,
+      "xref": 1530,
+      "source": "Supplied PDF native image",
+      "page": 52
+    },
+    "mrpCandidates": [
+      1699,
+      1799,
+      1999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aero",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "52",
+      "Sweep / size": "200 mm / 150 mm",
+      "Power (technical appendix)": "30 W / 23 W",
+      "Speed (technical appendix)": "1900 RPM / 2300 RPM"
+    }
+  },
+  {
+    "model": "Fresho",
+    "page": 52,
+    "region": "R",
+    "category": "Ventilation fans",
+    "technical": "FRESHO",
+    "hook": "A practical barrier between air and insects.",
+    "features": [
+      "Mosquito-prevention net",
+      "Automatic front shutter",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-fresho-ventilation-fans",
+    "id": 20062,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-fresho-ventilation-fans.png",
+      "width": 394,
+      "height": 473,
+      "xref": 1528,
+      "source": "Supplied PDF native image",
+      "page": 52
+    },
+    "mrpCandidates": [
+      1400,
+      1499,
+      1550
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Fresho",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "52",
+      "Sweep / size": "100 mm",
+      "Power (technical appendix)": "12 W",
+      "Speed (technical appendix)": "2300 RPM"
+    }
+  },
+  {
+    "model": "Ventilo DC",
+    "page": 53,
+    "region": "LT",
+    "category": "Ventilation fans",
+    "technical": "VENTILO DC",
+    "hook": "A BLDC option behind a minimal front grille.",
+    "features": [
+      "BLDC motor",
+      "Glass-installation gasket",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-ventilo-dc-ventilation-fans",
+    "id": 20063,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-ventilo-dc-ventilation-fans.png",
+      "width": 252,
+      "height": 302,
+      "xref": 1539,
+      "source": "Supplied PDF native image",
+      "page": 53
+    },
+    "mrpCandidates": [
+      2699
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Ventilo DC",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "53",
+      "Sweep / size": "150 mm",
+      "Speed (technical appendix)": "1700 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Ventilo",
+    "page": 53,
+    "region": "LB",
+    "category": "Ventilation fans",
+    "technical": "VENTILO",
+    "hook": "A clean front for everyday ventilation.",
+    "features": [
+      "Front grille",
+      "Copper-wound motor",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-ventilo-ventilation-fans",
+    "id": 20064,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-ventilo-ventilation-fans.png",
+      "width": 362,
+      "height": 362,
+      "xref": 1547,
+      "source": "Supplied PDF native image",
+      "page": 53
+    },
+    "mrpCandidates": [
+      1699,
+      2199
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Ventilo",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "53",
+      "Sweep / size": "150 mm",
+      "Power (technical appendix)": "7 W",
+      "Speed (technical appendix)": "1800 RPM"
+    }
+  },
+  {
+    "model": "Fresh Air",
+    "page": 53,
+    "region": "R",
+    "category": "Ventilation fans",
+    "technical": "FRESH AIR",
+    "hook": "A familiar grille for a fresher space.",
+    "features": [
+      "Front grille",
+      "Copper-wound motor",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-fresh-air-ventilation-fans",
+    "id": 20065,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-fresh-air-ventilation-fans.png",
+      "width": 509,
+      "height": 509,
+      "xref": 1553,
+      "source": "Supplied PDF native image",
+      "page": 53
+    },
+    "mrpCandidates": [
+      1350,
+      1550
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Fresh Air",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "53",
+      "Sweep / size": "100 mm",
+      "Power (technical appendix)": "20 W",
+      "Speed (technical appendix)": "2800 RPM"
+    }
+  },
+  {
+    "model": "Afresh",
+    "page": 54,
+    "region": "L",
+    "category": "Ventilation fans",
+    "technical": "AFRESH",
+    "hook": "A removable front makes care simpler.",
+    "features": [
+      "Removable screwless front",
+      "Copper-wound motor",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-afresh-ventilation-fans",
+    "id": 20066,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-afresh-ventilation-fans.png",
+      "width": 565,
+      "height": 538,
+      "xref": 1590,
+      "source": "Supplied PDF native image",
+      "page": 54
+    },
+    "mrpCandidates": [
+      1699,
+      1799,
+      2099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Afresh",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "54",
+      "Sweep / size": "150 mm / 100 mm",
+      "Power (technical appendix)": "24 W / 18 W",
+      "Speed (technical appendix)": "2100 RPM / 2600 RPM"
+    }
+  },
+  {
+    "model": "Afresh SP",
+    "page": 54,
+    "region": "R",
+    "category": "Ventilation fans",
+    "technical": "AFRESH SP",
+    "hook": "A practical clean-up, with a choice of finishes.",
+    "features": [
+      "Removable screwless front",
+      "Inbuilt thermal fuse",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-afresh-sp-ventilation-fans",
+    "id": 20067,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-afresh-sp-ventilation-fans.png",
+      "width": 420,
+      "height": 417,
+      "xref": 1592,
+      "source": "Supplied PDF native image",
+      "page": 54
+    },
+    "mrpCandidates": [
+      1799,
+      2099,
+      2199
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Afresh SP",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "54"
+    }
+  },
+  {
+    "model": "Fresho Pro",
+    "page": 55,
+    "region": "LT",
+    "category": "Ventilation fans",
+    "technical": "FRESHO PRO",
+    "hook": "A sculpted grille for an everyday essential.",
+    "features": [
+      "Front grille",
+      "Inbuilt thermal fuse",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-fresho-pro-ventilation-fans",
+    "id": 20068,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-fresho-pro-ventilation-fans.png",
+      "width": 366,
+      "height": 381,
+      "xref": 1627,
+      "source": "Supplied PDF native image",
+      "page": 55
+    },
+    "mrpCandidates": [
+      1799
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Fresho Pro",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "55",
+      "Sweep / size": "150 mm",
+      "Power (technical appendix)": "23 W",
+      "Speed (technical appendix)": "2300 RPM"
+    }
+  },
+  {
+    "model": "Fresho Plus",
+    "page": 55,
+    "region": "LB",
+    "category": "Ventilation fans",
+    "technical": "FRESHO PLUS",
+    "hook": "A different grille, the same practical purpose.",
+    "features": [
+      "Front grille",
+      "Inbuilt thermal fuse",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-fresho-plus-ventilation-fans",
+    "id": 20069,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-fresho-plus-ventilation-fans.png",
+      "width": 373,
+      "height": 421,
+      "xref": 1625,
+      "source": "Supplied PDF native image",
+      "page": 55
+    },
+    "mrpCandidates": [
+      1799
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Fresho Plus",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "55",
+      "Sweep / size": "150 mm",
+      "Power (technical appendix)": "23 W",
+      "Speed (technical appendix)": "2300 RPM"
+    }
+  },
+  {
+    "model": "Moonlight",
+    "page": 55,
+    "region": "RT",
+    "category": "Ventilation fans",
+    "technical": "MOONLIGHT",
+    "hook": "A little light, a little fresh air.",
+    "features": [
+      "LED strip light",
+      "Seven-blade design",
+      "ABS body and blades"
+    ],
+    "slug": "gm-moonlight-ventilation-fans",
+    "id": 20070,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-moonlight-ventilation-fans.png",
+      "width": 418,
+      "height": 418,
+      "xref": 1647,
+      "source": "Supplied PDF native image",
+      "page": 55
+    },
+    "mrpCandidates": [
+      3750
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Moonlight",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "55",
+      "Sweep / size": "150 mm",
+      "Power (technical appendix)": "20 W",
+      "Speed (technical appendix)": "1800 RPM"
+    }
+  },
+  {
+    "model": "Air Fresh",
+    "page": 55,
+    "region": "RB",
+    "category": "Ventilation fans",
+    "technical": "AIR FRESH",
+    "hook": "Keep ventilation neatly in the ceiling.",
+    "features": [
+      "Ceiling-mounted format",
+      "Automatic louvres",
+      "ABS body"
+    ],
+    "slug": "gm-air-fresh-ventilation-fans",
+    "id": 20071,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-fresh-ventilation-fans.png",
+      "width": 374,
+      "height": 251,
+      "xref": 1651,
+      "source": "Supplied PDF native image",
+      "page": 55
+    },
+    "mrpCandidates": [
+      2599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Fresh",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "55",
+      "Sweep / size": "100 mm",
+      "Power (technical appendix)": "25 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Lumiere",
+    "page": 56,
+    "region": "L",
+    "category": "Ventilation fans",
+    "technical": "LUMIERE",
+    "hook": "A ceiling light with ventilation built in.",
+    "features": [
+      "Full LED front",
+      "Three LED colour modes",
+      "Automatic louvres"
+    ],
+    "slug": "gm-lumiere-ventilation-fans",
+    "id": 20072,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-lumiere-ventilation-fans.png",
+      "width": 617,
+      "height": 617,
+      "xref": 1664,
+      "source": "Supplied PDF native image",
+      "page": 56
+    },
+    "mrpCandidates": [
+      6000
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Lumiere",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "56",
+      "Sweep / size": "100 mm",
+      "Power (technical appendix)": "35 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Aero Glow",
+    "page": 56,
+    "region": "R",
+    "category": "Ventilation fans",
+    "technical": "AERO GLOW",
+    "hook": "A warm glow with a practical second role.",
+    "features": [
+      "Warm-white LED front",
+      "Automatic louvres",
+      "Inbuilt thermal fuse"
+    ],
+    "slug": "gm-aero-glow-ventilation-fans",
+    "id": 20073,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aero-glow-ventilation-fans.png",
+      "width": 532,
+      "height": 362,
+      "xref": 1656,
+      "source": "Supplied PDF native image",
+      "page": 56
+    },
+    "mrpCandidates": [
+      5000
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aero Glow",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "56",
+      "Sweep / size": "100 mm",
+      "Power (technical appendix)": "35 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Fresho Interio Pro",
+    "page": 58,
+    "region": "LT",
+    "category": "Ventilation fans",
+    "technical": "FRESHO INTERIOPRO",
+    "hook": "A darker finish for a considered interior.",
+    "features": [
+      "Front grille",
+      "Inbuilt thermal fuse",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-fresho-interio-pro-ventilation-fans",
+    "id": 20074,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-fresho-interio-pro-ventilation-fans.png",
+      "width": 373,
+      "height": 393,
+      "xref": 1682,
+      "source": "Supplied PDF native image",
+      "page": 58
+    },
+    "mrpCandidates": [
+      1899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Fresho Interio Pro",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "58",
+      "Sweep / size": "150 mm",
+      "Power (technical appendix)": "23 W",
+      "Speed (technical appendix)": "2300 RPM"
+    }
+  },
+  {
+    "model": "Fresho Interio Plus",
+    "page": 58,
+    "region": "LB",
+    "category": "Ventilation fans",
+    "technical": "FRESHOINTERIOPLUS",
+    "hook": "A coordinated grille in contemporary finishes.",
+    "features": [
+      "Front grille",
+      "Inbuilt thermal fuse",
+      "Wall or glass mounting"
+    ],
+    "slug": "gm-fresho-interio-plus-ventilation-fans",
+    "id": 20075,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-fresho-interio-plus-ventilation-fans.png",
+      "width": 376,
+      "height": 427,
+      "xref": 1680,
+      "source": "Supplied PDF native image",
+      "page": 58
+    },
+    "mrpCandidates": [
+      1899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Fresho Interio Plus",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "58",
+      "Sweep / size": "150 mm",
+      "Power (technical appendix)": "23 W",
+      "Speed (technical appendix)": "2300 RPM"
+    }
+  },
+  {
+    "model": "Xenix",
+    "page": 58,
+    "region": "R",
+    "category": "Ventilation fans",
+    "technical": "XENIX",
+    "hook": "A sturdy metal option for moving air.",
+    "features": [
+      "Metal body and blades",
+      "Protective metal guard",
+      "Powder-coated finish"
+    ],
+    "slug": "gm-xenix-ventilation-fans",
+    "id": 20076,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-xenix-ventilation-fans.png",
+      "width": 421,
+      "height": 421,
+      "xref": 1696,
+      "source": "Supplied PDF native image",
+      "page": 58
+    },
+    "mrpCandidates": [
+      2099,
+      2299,
+      2449
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Xenix",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "58",
+      "Sweep / size": "300 mm / 225 mm",
+      "Power (technical appendix)": "45 W / 35 W",
+      "Speed (technical appendix)": "1380 RPM / 1400 RPM"
+    }
+  },
+  {
+    "model": "Xenix HS",
+    "page": 58,
+    "region": "R",
+    "category": "Ventilation fans",
+    "technical": "XENIX HS",
+    "hook": "A guarded metal fan with high-speed character.",
+    "features": [
+      "Metal body and blades",
+      "Protective guard",
+      "High-speed design"
+    ],
+    "slug": "gm-xenix-hs-ventilation-fans",
+    "id": 20077,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-xenix-hs-ventilation-fans.png",
+      "width": 421,
+      "height": 421,
+      "xref": 1696,
+      "source": "Supplied PDF native image",
+      "page": 58
+    },
+    "mrpCandidates": [
+      2099,
+      2299,
+      2449
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Xenix HS",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "58",
+      "Sweep / size": "150 mm",
+      "Power (technical appendix)": "45 W",
+      "Speed (technical appendix)": "2650 RPM"
+    }
+  },
+  {
+    "model": "Xenix Ultra HS",
+    "page": 59,
+    "region": "LT",
+    "category": "Ventilation fans",
+    "technical": "XENIX ULTRA HS",
+    "hook": "A compact metal fan with a strong identity.",
+    "features": [
+      "Powder-coated finish",
+      "Protective guard",
+      "Double ball bearing"
+    ],
+    "slug": "gm-xenix-ultra-hs-ventilation-fans",
+    "id": 20078,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-xenix-ultra-hs-ventilation-fans.png",
+      "width": 346,
+      "height": 391,
+      "xref": 1725,
+      "source": "Supplied PDF native image",
+      "page": 59
+    },
+    "mrpCandidates": [
+      2299
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Xenix Ultra HS",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "59",
+      "Sweep / size": "230 mm",
+      "Power (technical appendix)": "55 W",
+      "Speed (technical appendix)": "2700 RPM"
+    }
+  },
+  {
+    "model": "Xenix 2 Way",
+    "page": 59,
+    "region": "LB",
+    "category": "Ventilation fans",
+    "technical": "XENIX 2WAY",
+    "hook": "Choose the direction your air should travel.",
+    "features": [
+      "Two-way switch",
+      "Reversible airflow",
+      "Enclosed motor"
+    ],
+    "slug": "gm-xenix-2-way-ventilation-fans",
+    "id": 20079,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-xenix-2-way-ventilation-fans.png",
+      "width": 305,
+      "height": 317,
+      "xref": 1727,
+      "source": "Supplied PDF native image",
+      "page": 59
+    },
+    "mrpCandidates": [
+      2499
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Xenix 2 Way",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "59",
+      "Sweep / size": "230 mm",
+      "Power (technical appendix)": "65 W",
+      "Speed (technical appendix)": "2500 RPM"
+    }
+  },
+  {
+    "model": "Xenix Pro",
+    "page": 59,
+    "region": "R",
+    "category": "Ventilation fans",
+    "technical": "XENIX PRO",
+    "hook": "An enclosed motor behind a robust grille.",
+    "features": [
+      "Enclosed motor",
+      "Four metal blades",
+      "Double ball bearing"
+    ],
+    "slug": "gm-xenix-pro-ventilation-fans",
+    "id": 20080,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-xenix-pro-ventilation-fans.png",
+      "width": 435,
+      "height": 435,
+      "xref": 1723,
+      "source": "Supplied PDF native image",
+      "page": 59
+    },
+    "mrpCandidates": [
+      2899,
+      3199
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Xenix Pro",
+      "Category": "Ventilation fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "59",
+      "Sweep / size": "300 mm / 230 mm",
+      "Power (technical appendix)": "70 W / 45 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Airmate Pro",
+    "page": 61,
+    "region": "L",
+    "category": "Pedestal fans",
+    "technical": "AIRMATE PRO",
+    "hook": "A personal companion with a modern stance.",
+    "features": [
+      "BLDC motor",
+      "Remote control",
+      "Adjustable airflow direction"
+    ],
+    "slug": "gm-airmate-pro-pedestal-fans",
+    "id": 20081,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-airmate-pro-pedestal-fans.png",
+      "width": 806,
+      "height": 1145,
+      "xref": 1752,
+      "source": "Supplied PDF native image",
+      "page": 61
+    },
+    "mrpCandidates": [
+      20299
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Airmate Pro",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "61",
+      "Sweep / size": "230 mm",
+      "Power (technical appendix)": "35 W",
+      "Speed (technical appendix)": "1800 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Airmate",
+    "page": 61,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "AIRMATE",
+    "hook": "A small footprint with a flexible perspective.",
+    "features": [
+      "90° horizontal oscillation",
+      "Compact pedestal format",
+      "Adjustable airflow direction"
+    ],
+    "slug": "gm-airmate-pedestal-fans",
+    "id": 20082,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-airmate-pedestal-fans.png",
+      "width": 306,
+      "height": 730,
+      "xref": 1740,
+      "source": "Supplied PDF native image",
+      "page": 61
+    },
+    "mrpCandidates": [
+      8990
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Airmate",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "61"
+    }
+  },
+  {
+    "model": "Zephyr",
+    "page": 62,
+    "region": "L",
+    "category": "Pedestal fans",
+    "technical": "ZEPHYR",
+    "hook": "A slim pedestal with a refined profile.",
+    "features": [
+      "BLDC motor",
+      "12 speed levels",
+      "120° oscillation"
+    ],
+    "slug": "gm-zephyr-pedestal-fans",
+    "id": 20083,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-zephyr-pedestal-fans.png",
+      "width": 246,
+      "height": 615,
+      "xref": 1779,
+      "source": "Supplied PDF native image",
+      "page": 62
+    },
+    "mrpCandidates": [
+      12000
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Zephyr",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "62",
+      "Sweep / size": "300 mm",
+      "Power (technical appendix)": "30 W",
+      "Speed (technical appendix)": "1100 RPM",
+      "Motor": "BLDC"
+    }
+  },
+  {
+    "model": "Maestro 360",
+    "page": 62,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "MAESTRO 360°",
+    "hook": "Airflow that takes a wider view.",
+    "features": [
+      "360° oscillation",
+      "Adjustable pedestal format",
+      "Remote control"
+    ],
+    "slug": "gm-maestro-360-pedestal-fans",
+    "id": 20084,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-maestro-360-pedestal-fans.png",
+      "width": 344,
+      "height": 747,
+      "xref": 1767,
+      "source": "Supplied PDF native image",
+      "page": 62
+    },
+    "mrpCandidates": [
+      16000
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Maestro 360",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "62",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "65 W",
+      "Speed (technical appendix)": "1350 RPM"
+    }
+  },
+  {
+    "model": "Allure",
+    "page": 63,
+    "region": "L",
+    "category": "Pedestal fans",
+    "technical": "ALLURE",
+    "hook": "A distinctive stance, with room to adjust.",
+    "features": [
+      "Remote control",
+      "Touch panel",
+      "Three operating modes"
+    ],
+    "slug": "gm-allure-pedestal-fans",
+    "id": 20085,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-allure-pedestal-fans.png",
+      "width": 262,
+      "height": 726,
+      "xref": 1796,
+      "source": "Supplied PDF native image",
+      "page": 63
+    },
+    "mrpCandidates": [
+      8099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Allure",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "63",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "55 W",
+      "Speed (technical appendix)": "1300 RPM"
+    }
+  },
+  {
+    "model": "Livo SP-M",
+    "page": 63,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "LIVO SPM",
+    "hook": "Personal comfort at the height you choose.",
+    "features": [
+      "Smooth oscillation",
+      "Adjustable pedestal",
+      "Protective grille"
+    ],
+    "slug": "gm-livo-sp-m-pedestal-fans",
+    "id": 20086,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-livo-sp-m-pedestal-fans.png",
+      "width": 267,
+      "height": 743,
+      "xref": 1792,
+      "source": "Supplied PDF native image",
+      "page": 63
+    },
+    "mrpCandidates": [
+      5000
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Livo SP-M",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "63",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "70 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Bloom",
+    "page": 64,
+    "region": "L",
+    "category": "Pedestal fans",
+    "technical": "BLOOM",
+    "hook": "A colourful way to move air around the room.",
+    "features": [
+      "Smooth oscillation",
+      "Rustproof body and blades",
+      "Protective grille"
+    ],
+    "slug": "gm-bloom-pedestal-fans",
+    "id": 20087,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-bloom-pedestal-fans.png",
+      "width": 314,
+      "height": 862,
+      "xref": 1819,
+      "source": "Supplied PDF native image",
+      "page": 64
+    },
+    "mrpCandidates": [
+      4599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Bloom",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "64",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "55 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Bloom HS",
+    "page": 64,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "BLOOM HS.",
+    "hook": "A familiar pedestal with a high-speed edge.",
+    "features": [
+      "High-speed design",
+      "Smooth oscillation",
+      "Rustproof body and blades"
+    ],
+    "slug": "gm-bloom-hs-pedestal-fans",
+    "id": 20088,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-bloom-hs-pedestal-fans.png",
+      "width": 377,
+      "height": 876,
+      "xref": 1831,
+      "source": "Supplied PDF native image",
+      "page": 64
+    },
+    "mrpCandidates": [
+      5249
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Bloom HS",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "64",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "120 W",
+      "Speed (technical appendix)": "2200 RPM"
+    }
+  },
+  {
+    "model": "Livo Plus",
+    "page": 65,
+    "region": "L",
+    "category": "Pedestal fans",
+    "technical": "Livo PLUS",
+    "hook": "A practical pedestal with an easy presence.",
+    "features": [
+      "Smooth oscillation",
+      "Adjustable height",
+      "Aerodynamic blades"
+    ],
+    "slug": "gm-livo-plus-pedestal-fans",
+    "id": 20089,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-livo-plus-pedestal-fans.png",
+      "width": 365,
+      "height": 849,
+      "xref": 1855,
+      "source": "Supplied PDF native image",
+      "page": 65
+    },
+    "mrpCandidates": [
+      4509,
+      4599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Livo Plus",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "65",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "60 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Bolt Plus HS",
+    "page": 65,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "BOLT PLUS HS",
+    "hook": "A high-speed companion for everyday spaces.",
+    "features": [
+      "High-speed design",
+      "Smooth oscillation",
+      "Protective grille"
+    ],
+    "slug": "gm-bolt-plus-hs-pedestal-fans",
+    "id": 20090,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-bolt-plus-hs-pedestal-fans.png",
+      "width": 375,
+      "height": 845,
+      "xref": 1837,
+      "source": "Supplied PDF native image",
+      "page": 65
+    },
+    "mrpCandidates": [
+      5290,
+      5299
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Bolt Plus HS",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "65",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "125 W",
+      "Speed (technical appendix)": "2400 RPM"
+    }
+  },
+  {
+    "model": "Air Storm",
+    "page": 66,
+    "region": "L",
+    "category": "Pedestal fans",
+    "technical": "AIR STORM",
+    "hook": "Direct a stronger breeze where it is needed.",
+    "features": [
+      "High-speed design",
+      "Adjustable pedestal",
+      "Protective grille"
+    ],
+    "slug": "gm-air-storm-pedestal-fans",
+    "id": 20091,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-storm-pedestal-fans.png",
+      "width": 352,
+      "height": 845,
+      "xref": 1870,
+      "source": "Supplied PDF native image",
+      "page": 66
+    },
+    "mrpCandidates": [
+      4499
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Storm",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "66",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "115 W",
+      "Speed (technical appendix)": "2400 RPM"
+    }
+  },
+  {
+    "model": "Aer Sway",
+    "page": 66,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "AER SWAY",
+    "hook": "A flexible height and a familiar breeze.",
+    "features": [
+      "Adjustable pedestal",
+      "Smooth oscillation",
+      "Rustproof body and blades"
+    ],
+    "slug": "gm-aer-sway-pedestal-fans",
+    "id": 20092,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aer-sway-pedestal-fans.png",
+      "width": 342,
+      "height": 871,
+      "xref": 1902,
+      "source": "Supplied PDF native image",
+      "page": 66
+    },
+    "mrpCandidates": [
+      3600
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aer Sway",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "66",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "60 W",
+      "Speed (technical appendix)": "1350 RPM"
+    }
+  },
+  {
+    "model": "Aer Sway HS",
+    "page": 67,
+    "region": "L",
+    "category": "Pedestal fans",
+    "technical": "AER SWAY HS",
+    "hook": "High-speed airflow in a flexible format.",
+    "features": [
+      "High-speed design",
+      "Smooth oscillation",
+      "Adjustable height"
+    ],
+    "slug": "gm-aer-sway-hs-pedestal-fans",
+    "id": 20093,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aer-sway-hs-pedestal-fans.png",
+      "width": 350,
+      "height": 884,
+      "xref": 1927,
+      "source": "Supplied PDF native image",
+      "page": 67
+    },
+    "mrpCandidates": [
+      3700
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aer Sway HS",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "67",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "120 W",
+      "Speed (technical appendix)": "2250 RPM"
+    }
+  },
+  {
+    "model": "Air Burst ABS Premium",
+    "page": 67,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "AIR BURST ABS PREMIUM",
+    "hook": "A broader sweep with ABS blades.",
+    "features": [
+      "ABS fan blades",
+      "450 mm sweep",
+      "Adjustable pedestal"
+    ],
+    "slug": "gm-air-burst-abs-premium-pedestal-fans",
+    "id": 20094,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-burst-abs-premium-pedestal-fans.png",
+      "width": 399,
+      "height": 813,
+      "xref": 1931,
+      "source": "Supplied PDF native image",
+      "page": 67
+    },
+    "mrpCandidates": [
+      6300
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Burst ABS Premium",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "67",
+      "Sweep / size": "450 mm",
+      "Power (technical appendix)": "120 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Air Burst Premium",
+    "page": 68,
+    "region": "L",
+    "category": "Pedestal fans",
+    "technical": "AIR BURST PREMIUM",
+    "hook": "A broad sweep with a premium stance.",
+    "features": [
+      "450 mm sweep",
+      "Adjustable inclination",
+      "Smooth oscillation"
+    ],
+    "slug": "gm-air-burst-premium-pedestal-fans",
+    "id": 20095,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-burst-premium-pedestal-fans.png",
+      "width": 307,
+      "height": 772,
+      "xref": 1936,
+      "source": "Supplied PDF native image",
+      "page": 68
+    },
+    "mrpCandidates": [
+      7000
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Burst Premium",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "68",
+      "Sweep / size": "450 mm",
+      "Power (technical appendix)": "120 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Air Burst S",
+    "page": 68,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "AIR BURST S",
+    "hook": "A broad sweep with manual positioning.",
+    "features": [
+      "450 mm sweep",
+      "Adjustable pedestal",
+      "Protective grille"
+    ],
+    "slug": "gm-air-burst-s-pedestal-fans",
+    "id": 20096,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-burst-s-pedestal-fans.png",
+      "width": 302,
+      "height": 766,
+      "xref": 1942,
+      "source": "Supplied PDF native image",
+      "page": 68
+    },
+    "mrpCandidates": [
+      6599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Burst S",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "68",
+      "Sweep / size": "450 mm",
+      "Power (technical appendix)": "120 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Air Burst D",
+    "page": 68,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "AIR BURST D",
+    "hook": "A broad sweep with oscillation.",
+    "features": [
+      "450 mm sweep",
+      "Oscillation",
+      "Protective grille"
+    ],
+    "slug": "gm-air-burst-d-pedestal-fans",
+    "id": 20097,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-burst-d-pedestal-fans.png",
+      "width": 302,
+      "height": 766,
+      "xref": 1942,
+      "source": "Supplied PDF native image",
+      "page": 68
+    },
+    "mrpCandidates": [
+      6599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Burst D",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "68",
+      "Sweep / size": "450 mm",
+      "Power (technical appendix)": "120 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Typhoon Farrata",
+    "page": 69,
+    "region": "L",
+    "category": "Pedestal fans",
+    "technical": "TYPHOON FARRATA",
+    "hook": "A larger fan for a more open space.",
+    "features": [
+      "500 mm sweep",
+      "Heavy-duty capacitor",
+      "Protective grille"
+    ],
+    "slug": "gm-typhoon-farrata-pedestal-fans",
+    "id": 20098,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-typhoon-farrata-pedestal-fans.png",
+      "width": 318,
+      "height": 727,
+      "xref": 1956,
+      "source": "Supplied PDF native image",
+      "page": 69
+    },
+    "mrpCandidates": [
+      6099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Typhoon Farrata",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "69",
+      "Sweep / size": "500 mm",
+      "Power (technical appendix)": "115 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Tempest Oscillator Farrata",
+    "page": 69,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "TEMPEST OSCILLATOR FARRATA",
+    "hook": "A broad breeze that moves across the space.",
+    "features": [
+      "500 mm sweep",
+      "Oscillation",
+      "Adjustable pedestal"
+    ],
+    "slug": "gm-tempest-oscillator-farrata-pedestal-fans",
+    "id": 20099,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-tempest-oscillator-farrata-pedestal-fans.png",
+      "width": 315,
+      "height": 732,
+      "xref": 1948,
+      "source": "Supplied PDF native image",
+      "page": 69
+    },
+    "mrpCandidates": [
+      7599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Tempest Oscillator Farrata",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "69",
+      "Sweep / size": "500 mm",
+      "Power (technical appendix)": "115 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Tempest Farrata SP",
+    "page": 70,
+    "region": "L",
+    "category": "Pedestal fans",
+    "technical": "TEMPEST FARRATA SP",
+    "hook": "A broad sweep for direct airflow.",
+    "features": [
+      "500 mm sweep",
+      "Adjustable height",
+      "Protective grille"
+    ],
+    "slug": "gm-tempest-farrata-sp-pedestal-fans",
+    "id": 20100,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-tempest-farrata-sp-pedestal-fans.png",
+      "width": 315,
+      "height": 732,
+      "xref": 1972,
+      "source": "Supplied PDF native image",
+      "page": 70
+    },
+    "mrpCandidates": [
+      6699
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Tempest Farrata SP",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "70",
+      "Sweep / size": "500 mm",
+      "Power (technical appendix)": "115 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Air Blast Farrata D",
+    "page": 70,
+    "region": "R",
+    "category": "Pedestal fans",
+    "technical": "AIR BLAST FARRATA D",
+    "hook": "A substantial pedestal with a practical stance.",
+    "features": [
+      "500 mm sweep",
+      "Adjustable height",
+      "Protective grille"
+    ],
+    "slug": "gm-air-blast-farrata-d-pedestal-fans",
+    "id": 20101,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-blast-farrata-d-pedestal-fans.png",
+      "width": 315,
+      "height": 732,
+      "xref": 1972,
+      "source": "Supplied PDF native image",
+      "page": 70
+    },
+    "mrpCandidates": [],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Blast Farrata D",
+      "Category": "Pedestal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "70",
+      "Sweep / size": "500 mm",
+      "Power (technical appendix)": "115 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Livo Five",
+    "page": 72,
+    "region": "R",
+    "category": "Wall fans",
+    "technical": "LIVO FIVE",
+    "hook": "Free the floor. Keep the airflow.",
+    "features": [
+      "Remote control",
+      "Smooth oscillation",
+      "Aerodynamic blades"
+    ],
+    "slug": "gm-livo-five-wall-fans",
+    "id": 20102,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-livo-five-wall-fans.png",
+      "width": 496,
+      "height": 648,
+      "xref": 1983,
+      "source": "Supplied PDF native image",
+      "page": 72
+    },
+    "mrpCandidates": [
+      5599
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Livo Five",
+      "Category": "Wall fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "72",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "35 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Livo SP-M",
+    "page": 73,
+    "region": "R",
+    "category": "Wall fans",
+    "technical": "LIVO SPM",
+    "hook": "A wall-mounted option for everyday comfort.",
+    "features": [
+      "Smooth oscillation",
+      "Aerodynamic blades",
+      "Protective grille"
+    ],
+    "slug": "gm-livo-sp-m-wall-fans",
+    "id": 20103,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-livo-sp-m-wall-fans.png",
+      "width": 370,
+      "height": 558,
+      "xref": 2010,
+      "source": "Supplied PDF native image",
+      "page": 73
+    },
+    "mrpCandidates": [
+      4900
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Livo SP-M",
+      "Category": "Wall fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "73",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "70 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Livo Plus",
+    "page": 73,
+    "region": "L",
+    "category": "Wall fans",
+    "technical": "LIVO PLUS.",
+    "hook": "A familiar breeze without using floor space.",
+    "features": [
+      "Wall-mounted format",
+      "Smooth oscillation",
+      "Protective grille"
+    ],
+    "slug": "gm-livo-plus-wall-fans",
+    "id": 20104,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-livo-plus-wall-fans.png",
+      "width": 322,
+      "height": 676,
+      "xref": 1996,
+      "source": "Supplied PDF native image",
+      "page": 73
+    },
+    "mrpCandidates": [
+      3999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Livo Plus",
+      "Category": "Wall fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "73",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "60 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Air Burst D",
+    "page": 74,
+    "region": "L",
+    "category": "Wall fans",
+    "technical": "AIR BURST D",
+    "hook": "A broad wall-mounted sweep.",
+    "features": [
+      "450 mm sweep",
+      "Smooth oscillation",
+      "Aerodynamic blades"
+    ],
+    "slug": "gm-air-burst-d-wall-fans",
+    "id": 20105,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-burst-d-wall-fans.png",
+      "width": 384,
+      "height": 596,
+      "xref": 2022,
+      "source": "Supplied PDF native image",
+      "page": 74
+    },
+    "mrpCandidates": [],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Burst D",
+      "Category": "Wall fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "74",
+      "Sweep / size": "450 mm",
+      "Power (technical appendix)": "80 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Bolt Plus",
+    "page": 74,
+    "region": "R",
+    "category": "Wall fans",
+    "technical": "BOLT PLUS",
+    "hook": "A high-speed breeze, mounted out of the way.",
+    "features": [
+      "High-speed motor",
+      "Wall-mounted format",
+      "Protective grille"
+    ],
+    "slug": "gm-bolt-plus-wall-fans",
+    "id": 20106,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-bolt-plus-wall-fans.png",
+      "width": 389,
+      "height": 622,
+      "xref": 2038,
+      "source": "Supplied PDF native image",
+      "page": 74
+    },
+    "mrpCandidates": [
+      4199,
+      4899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Bolt Plus",
+      "Category": "Wall fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "74",
+      "Sweep / size": "300 mm / 400 mm",
+      "Power (technical appendix)": "90 W / 125 W",
+      "Speed (technical appendix)": "2500 RPM / 2300 RPM"
+    }
+  },
+  {
+    "model": "Bloom",
+    "page": 75,
+    "region": "L",
+    "category": "Wall fans",
+    "technical": "BLOOM",
+    "hook": "A colourful breeze, up off the floor.",
+    "features": [
+      "Wall-mounted format",
+      "Smooth oscillation",
+      "Rustproof body and blades"
+    ],
+    "slug": "gm-bloom-wall-fans",
+    "id": 20107,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-bloom-wall-fans.png",
+      "width": 420,
+      "height": 647,
+      "xref": 2063,
+      "source": "Supplied PDF native image",
+      "page": 75
+    },
+    "mrpCandidates": [
+      3999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Bloom",
+      "Category": "Wall fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "75",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "55 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Aer Sway",
+    "page": 75,
+    "region": "R",
+    "category": "Wall fans",
+    "technical": "Aer Sway",
+    "hook": "Direct airflow from a convenient wall position.",
+    "features": [
+      "Wall-mounted format",
+      "Smooth oscillation",
+      "Protective grille"
+    ],
+    "slug": "gm-aer-sway-wall-fans",
+    "id": 20108,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aer-sway-wall-fans.png",
+      "width": 607,
+      "height": 607,
+      "xref": 2061,
+      "source": "Supplied PDF native image",
+      "page": 75
+    },
+    "mrpCandidates": [
+      2850
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aer Sway",
+      "Category": "Wall fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "75",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "60 W",
+      "Speed (technical appendix)": "1350 RPM"
+    }
+  },
+  {
+    "model": "Bloom HS",
+    "page": 76,
+    "region": "L",
+    "category": "Wall fans",
+    "technical": "BLOOM HS",
+    "hook": "A wall-mounted fan with a faster pace.",
+    "features": [
+      "High-speed design",
+      "Smooth oscillation",
+      "Rustproof body and blades"
+    ],
+    "slug": "gm-bloom-hs-wall-fans",
+    "id": 20109,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-bloom-hs-wall-fans.png",
+      "width": 635,
+      "height": 635,
+      "xref": 2095,
+      "source": "Supplied PDF native image",
+      "page": 76
+    },
+    "mrpCandidates": [
+      4899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Bloom HS",
+      "Category": "Wall fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "76",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "120 W",
+      "Speed (technical appendix)": "2200 RPM"
+    }
+  },
+  {
+    "model": "Aer Sway HS",
+    "page": 76,
+    "region": "R",
+    "category": "Wall fans",
+    "technical": "Aer Sway HS",
+    "hook": "High-speed comfort without a floor stand.",
+    "features": [
+      "High-speed design",
+      "Wall-mounted format",
+      "Protective grille"
+    ],
+    "slug": "gm-aer-sway-hs-wall-fans",
+    "id": 20110,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aer-sway-hs-wall-fans.png",
+      "width": 628,
+      "height": 628,
+      "xref": 2083,
+      "source": "Supplied PDF native image",
+      "page": 76
+    },
+    "mrpCandidates": [
+      3200
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aer Sway HS",
+      "Category": "Wall fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "76",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "120 W",
+      "Speed (technical appendix)": "2250 RPM"
+    }
+  },
+  {
+    "model": "Bloom",
+    "page": 78,
+    "region": "R",
+    "category": "Table fans",
+    "technical": "BLOOM",
+    "hook": "An everyday breeze for your desk or table.",
+    "features": [
+      "Tabletop format",
+      "Smooth oscillation",
+      "Rustproof body and blades"
+    ],
+    "slug": "gm-bloom-table-fans",
+    "id": 20111,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-bloom-table-fans.png",
+      "width": 388,
+      "height": 557,
+      "xref": 2103,
+      "source": "Supplied PDF native image",
+      "page": 78
+    },
+    "mrpCandidates": [
+      3899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Bloom",
+      "Category": "Table fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "78",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "55 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Livo Plus",
+    "page": 79,
+    "region": "L",
+    "category": "Table fans",
+    "technical": "Livo PLUS",
+    "hook": "A practical desk-side cooling companion.",
+    "features": [
+      "Tabletop format",
+      "Smooth oscillation",
+      "Protective grille"
+    ],
+    "slug": "gm-livo-plus-table-fans",
+    "id": 20112,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-livo-plus-table-fans.png",
+      "width": 334,
+      "height": 548,
+      "xref": 2121,
+      "source": "Supplied PDF native image",
+      "page": 79
+    },
+    "mrpCandidates": [
+      3809,
+      3899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Livo Plus",
+      "Category": "Table fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "79",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "60 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Aer Sway",
+    "page": 79,
+    "region": "R",
+    "category": "Table fans",
+    "technical": "AER SWAY",
+    "hook": "Move the breeze to the surface you choose.",
+    "features": [
+      "Tabletop format",
+      "Smooth oscillation",
+      "Rustproof body and blades"
+    ],
+    "slug": "gm-aer-sway-table-fans",
+    "id": 20113,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aer-sway-table-fans.png",
+      "width": 510,
+      "height": 510,
+      "xref": 2145,
+      "source": "Supplied PDF native image",
+      "page": 79
+    },
+    "mrpCandidates": [
+      2650
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aer Sway",
+      "Category": "Table fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "79",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "60 W",
+      "Speed (technical appendix)": "1350 RPM"
+    }
+  },
+  {
+    "model": "Bloom HS",
+    "page": 80,
+    "region": "L",
+    "category": "Table fans",
+    "technical": "BLOOM HS.",
+    "hook": "A desk-side option with a high-speed character.",
+    "features": [
+      "High-speed design",
+      "Tabletop format",
+      "Smooth oscillation"
+    ],
+    "slug": "gm-bloom-hs-table-fans",
+    "id": 20114,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-bloom-hs-table-fans.png",
+      "width": 544,
+      "height": 544,
+      "xref": 2165,
+      "source": "Supplied PDF native image",
+      "page": 80
+    },
+    "mrpCandidates": [
+      4699
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Bloom HS",
+      "Category": "Table fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "80",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "120 W",
+      "Speed (technical appendix)": "2300 RPM"
+    }
+  },
+  {
+    "model": "Aer Sway HS",
+    "page": 80,
+    "region": "R",
+    "category": "Table fans",
+    "technical": "AER SWAY HS",
+    "hook": "A high-speed breeze at table height.",
+    "features": [
+      "High-speed design",
+      "Tabletop format",
+      "Protective grille"
+    ],
+    "slug": "gm-aer-sway-hs-table-fans",
+    "id": 20115,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aer-sway-hs-table-fans.png",
+      "width": 580,
+      "height": 580,
+      "xref": 2163,
+      "source": "Supplied PDF native image",
+      "page": 80
+    },
+    "mrpCandidates": [
+      3000
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aer Sway HS",
+      "Category": "Table fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "80",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "120 W",
+      "Speed (technical appendix)": "2250 RPM"
+    }
+  },
+  {
+    "model": "Air Spin",
+    "page": 82,
+    "region": "LT",
+    "category": "Personal fans",
+    "technical": "AIR SPIN",
+    "hook": "Let the breeze take a turn around the room.",
+    "features": [
+      "360° oscillation",
+      "Wall-mounted regulator",
+      "Adjustable oscillation path"
+    ],
+    "slug": "gm-air-spin-personal-fans",
+    "id": 20116,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-spin-personal-fans.png",
+      "width": 303,
+      "height": 303,
+      "xref": 2171,
+      "source": "Supplied PDF native image",
+      "page": 82
+    },
+    "mrpCandidates": [
+      3400
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Spin",
+      "Category": "Personal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "82",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "60 W",
+      "Speed (technical appendix)": "1350 RPM"
+    }
+  },
+  {
+    "model": "Cabi Air",
+    "page": 82,
+    "region": "LB",
+    "category": "Personal fans",
+    "technical": "CABI AIR",
+    "hook": "A compact cabin fan with a wider perspective.",
+    "features": [
+      "Rotating grille",
+      "Thermal overload protector",
+      "300 mm sweep"
+    ],
+    "slug": "gm-cabi-air-personal-fans",
+    "id": 20117,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-cabi-air-personal-fans.png",
+      "width": 269,
+      "height": 273,
+      "xref": 2177,
+      "source": "Supplied PDF native image",
+      "page": 82
+    },
+    "mrpCandidates": [
+      3299
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Cabi Air",
+      "Category": "Personal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "82",
+      "Sweep / size": "300 mm",
+      "Power (technical appendix)": "75 W",
+      "Speed (technical appendix)": "2500 RPM"
+    }
+  },
+  {
+    "model": "Cabin Air",
+    "page": 82,
+    "region": "LB",
+    "category": "Personal fans",
+    "technical": "CABIN AIR,",
+    "hook": "Direct personal airflow from a compact cabin fan.",
+    "features": [
+      "Rotating grille",
+      "Thermal overload protector",
+      "300 mm sweep"
+    ],
+    "slug": "gm-cabin-air-personal-fans",
+    "id": 20118,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-cabin-air-personal-fans.png",
+      "width": 269,
+      "height": 273,
+      "xref": 2177,
+      "source": "Supplied PDF native image",
+      "page": 82
+    },
+    "mrpCandidates": [
+      3299
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Cabin Air",
+      "Category": "Personal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "82"
+    }
+  },
+  {
+    "model": "Quadrangle Pro",
+    "page": 82,
+    "region": "R",
+    "category": "Personal fans",
+    "technical": "QUADRANGLE PRO",
+    "hook": "An overhead solution for lower ceilings.",
+    "features": [
+      "Remote control",
+      "Three LED colour options",
+      "Rotating grille"
+    ],
+    "slug": "gm-quadrangle-pro-personal-fans",
+    "id": 20119,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-quadrangle-pro-personal-fans.png",
+      "width": 719,
+      "height": 326,
+      "xref": 2191,
+      "source": "Supplied PDF native image",
+      "page": 82
+    },
+    "mrpCandidates": [
+      8299
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Quadrangle Pro",
+      "Category": "Personal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "82",
+      "Sweep / size": "400 mm",
+      "Power (technical appendix)": "55 W",
+      "Speed (technical appendix)": "1300 RPM"
+    }
+  },
+  {
+    "model": "Blizzard",
+    "page": 83,
+    "region": "R",
+    "category": "Personal fans",
+    "technical": "BLIZZARD.",
+    "hook": "A little fan with a bold personality.",
+    "features": [
+      "High-speed design",
+      "Thermal overload protector",
+      "Multipurpose format"
+    ],
+    "slug": "gm-blizzard-personal-fans",
+    "id": 20120,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-blizzard-personal-fans.png",
+      "width": 631,
+      "height": 631,
+      "xref": 2195,
+      "source": "Supplied PDF native image",
+      "page": 83
+    },
+    "mrpCandidates": [
+      3099
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Blizzard",
+      "Category": "Personal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "83",
+      "Sweep / size": "230 mm",
+      "Power (technical appendix)": "45 W",
+      "Speed (technical appendix)": "2600 RPM"
+    }
+  },
+  {
+    "model": "Air Buddy",
+    "page": 84,
+    "region": "LT",
+    "category": "Personal fans",
+    "technical": "AIR BUDDY",
+    "hook": "A splash of colour for personal comfort.",
+    "features": [
+      "Table or wall positioning",
+      "Manual tilt",
+      "Thermal overload protector"
+    ],
+    "slug": "gm-air-buddy-personal-fans",
+    "id": 20121,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-buddy-personal-fans.png",
+      "width": 312,
+      "height": 312,
+      "xref": 2237,
+      "source": "Supplied PDF native image",
+      "page": 84
+    },
+    "mrpCandidates": [
+      3299
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Buddy",
+      "Category": "Personal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "84",
+      "Sweep / size": "230 mm",
+      "Power (technical appendix)": "50 W",
+      "Speed (technical appendix)": "2400 RPM"
+    }
+  },
+  {
+    "model": "Air Buddy Pro",
+    "page": 84,
+    "region": "LB",
+    "category": "Personal fans",
+    "technical": "AIR BUDDY PRO.",
+    "hook": "A colourful companion with flexible placement.",
+    "features": [
+      "Table or wall positioning",
+      "Adjustable oscillation",
+      "Thermal overload protector"
+    ],
+    "slug": "gm-air-buddy-pro-personal-fans",
+    "id": 20122,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-buddy-pro-personal-fans.png",
+      "width": 306,
+      "height": 306,
+      "xref": 2235,
+      "source": "Supplied PDF native image",
+      "page": 84
+    },
+    "mrpCandidates": [
+      3899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Buddy Pro",
+      "Category": "Personal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "84",
+      "Sweep / size": "230 mm",
+      "Power (technical appendix)": "50 W",
+      "Speed (technical appendix)": "2500 RPM"
+    }
+  },
+  {
+    "model": "Air Buddy Max",
+    "page": 84,
+    "region": "RT",
+    "category": "Personal fans",
+    "technical": "AIR BUDDY MAX",
+    "hook": "A more substantial take on personal airflow.",
+    "features": [
+      "Table or wall positioning",
+      "Manual tilt",
+      "Thermal overload protector"
+    ],
+    "slug": "gm-air-buddy-max-personal-fans",
+    "id": 20123,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-air-buddy-max-personal-fans.png",
+      "width": 260,
+      "height": 342,
+      "xref": 2209,
+      "source": "Supplied PDF native image",
+      "page": 84
+    },
+    "mrpCandidates": [
+      4199
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Air Buddy Max",
+      "Category": "Personal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "84",
+      "Sweep / size": "300 mm",
+      "Power (technical appendix)": "68 W",
+      "Speed (technical appendix)": "2400 RPM"
+    }
+  },
+  {
+    "model": "Dynamo HS",
+    "page": 84,
+    "region": "RB",
+    "category": "Personal fans",
+    "technical": "DYNAMO HS",
+    "hook": "A compact fan with more than one position.",
+    "features": [
+      "Multipurpose format",
+      "Speed-control knob",
+      "Thermal overload protector"
+    ],
+    "slug": "gm-dynamo-hs-personal-fans",
+    "id": 20124,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-dynamo-hs-personal-fans.png",
+      "width": 219,
+      "height": 270,
+      "xref": 2239,
+      "source": "Supplied PDF native image",
+      "page": 84
+    },
+    "mrpCandidates": [
+      2300
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Dynamo HS",
+      "Category": "Personal fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "84",
+      "Sweep / size": "300 mm",
+      "Power (technical appendix)": "75 W",
+      "Speed (technical appendix)": "2350 RPM"
+    }
+  },
+  {
+    "model": "Dynamite Pedestal",
+    "page": 86,
+    "region": "L",
+    "category": "Industrial fans",
+    "technical": "DYNAMITE (PEDESTAL & WALL)",
+    "hook": "A substantial stand for demanding spaces.",
+    "features": [
+      "Heavy base",
+      "Double ball bearing",
+      "Powder-coated guards"
+    ],
+    "slug": "gm-dynamite-pedestal-industrial-fans",
+    "id": 20125,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-dynamite-pedestal-industrial-fans.png",
+      "width": 683,
+      "height": 1026,
+      "xref": 2245,
+      "source": "Supplied PDF native image",
+      "page": 86
+    },
+    "mrpCandidates": [],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Dynamite Pedestal",
+      "Category": "Industrial fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "86",
+      "Sweep / size": "750 mm / 600 mm / 450 mm",
+      "Power (technical appendix)": "250 W / 150 W / 100 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Dynamite Wall",
+    "page": 86,
+    "region": "RT",
+    "category": "Industrial fans",
+    "technical": "DYNAMITE (PEDESTAL & WALL)",
+    "hook": "A heavy-duty air circulator, mounted on the wall.",
+    "features": [
+      "Heavy-duty motor",
+      "Metal blades",
+      "Powder-coated guard"
+    ],
+    "slug": "gm-dynamite-wall-industrial-fans",
+    "id": 20126,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-dynamite-wall-industrial-fans.png",
+      "width": 258,
+      "height": 430,
+      "xref": 2271,
+      "source": "Supplied PDF native image",
+      "page": 86
+    },
+    "mrpCandidates": [],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Dynamite Wall",
+      "Category": "Industrial fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "86",
+      "Sweep / size": "750 mm / 600 mm / 450 mm",
+      "Power (technical appendix)": "250 W / 150 W / 100 W",
+      "Speed (technical appendix)": "1400 RPM"
+    }
+  },
+  {
+    "model": "Xenix R",
+    "page": 86,
+    "region": "RB",
+    "category": "Industrial fans",
+    "technical": "XENIX R HEAVY-DUTY EXHAUST",
+    "hook": "An industrial exhaust option with a sturdy frame.",
+    "features": [
+      "High-grade copper motor",
+      "Four metal blades",
+      "Earthing provision"
+    ],
+    "slug": "gm-xenix-r-industrial-fans",
+    "id": 20127,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-xenix-r-industrial-fans.png",
+      "width": 294,
+      "height": 286,
+      "xref": 2253,
+      "source": "Supplied PDF native image",
+      "page": 86
+    },
+    "mrpCandidates": [
+      5199,
+      6199,
+      8699,
+      20999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Xenix R",
+      "Category": "Industrial fans",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "86",
+      "Sweep / size": "600 mm / 450 mm / 380 mm / 300 mm",
+      "Power (technical appendix)": "550 W / 410 W / 160 W / 90 W",
+      "Speed (technical appendix)": "900 RPM / 1400 RPM"
+    }
+  },
+  {
+    "model": "Evon",
+    "page": 90,
+    "region": "L",
+    "category": "Dry & steam irons",
+    "technical": "",
+    "hook": "A lighter touch for everyday ironing.",
+    "features": [
+      "750 W dry iron",
+      "Non-stick soleplate",
+      "Temperature control"
+    ],
+    "slug": "gm-evon-dry-steam-irons",
+    "id": 20128,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-evon-dry-steam-irons.png",
+      "width": 693,
+      "height": 693,
+      "xref": 2305,
+      "source": "Supplied PDF native image",
+      "page": 90
+    },
+    "mrpCandidates": [
+      949
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Evon",
+      "Category": "Dry & steam irons",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "90"
+    }
+  },
+  {
+    "model": "Artin",
+    "page": 90,
+    "region": "R",
+    "category": "Dry & steam irons",
+    "technical": "",
+    "hook": "A fresh approach to daily garment care.",
+    "features": [
+      "1000 W dry iron",
+      "Non-stick soleplate",
+      "Temperature control"
+    ],
+    "slug": "gm-artin-dry-steam-irons",
+    "id": 20129,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-artin-dry-steam-irons.png",
+      "width": 552,
+      "height": 559,
+      "xref": 2303,
+      "source": "Supplied PDF native image",
+      "page": 90
+    },
+    "mrpCandidates": [
+      990
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Artin",
+      "Category": "Dry & steam irons",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "90"
+    }
+  },
+  {
+    "model": "Alpha",
+    "page": 91,
+    "region": "L",
+    "category": "Dry & steam irons",
+    "technical": "",
+    "hook": "A composed finish for your daily wardrobe.",
+    "features": [
+      "1000 W dry iron",
+      "Non-stick soleplate",
+      "Temperature control"
+    ],
+    "slug": "gm-alpha-dry-steam-irons",
+    "id": 20130,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-alpha-dry-steam-irons.png",
+      "width": 794,
+      "height": 657,
+      "xref": 2310,
+      "source": "Supplied PDF native image",
+      "page": 91
+    },
+    "mrpCandidates": [
+      1199
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Alpha",
+      "Category": "Dry & steam irons",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "91"
+    }
+  },
+  {
+    "model": "G-Cruise",
+    "page": 91,
+    "region": "R",
+    "category": "Dry & steam irons",
+    "technical": "",
+    "hook": "An easy glide through everyday ironing.",
+    "features": [
+      "1000 W dry iron",
+      "Non-stick soleplate",
+      "Temperature control"
+    ],
+    "slug": "gm-g-cruise-dry-steam-irons",
+    "id": 20131,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-g-cruise-dry-steam-irons.png",
+      "width": 794,
+      "height": 637,
+      "xref": 2312,
+      "source": "Supplied PDF native image",
+      "page": 91
+    },
+    "mrpCandidates": [
+      1390
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "G-Cruise",
+      "Category": "Dry & steam irons",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "91"
+    }
+  },
+  {
+    "model": "G-Wave",
+    "page": 92,
+    "region": "L",
+    "category": "Dry & steam irons",
+    "technical": "",
+    "hook": "Care for different fabrics with one dial.",
+    "features": [
+      "1000 W dry iron",
+      "Six fabric settings",
+      "Non-stick soleplate"
+    ],
+    "slug": "gm-g-wave-dry-steam-irons",
+    "id": 20132,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-g-wave-dry-steam-irons.png",
+      "width": 768,
+      "height": 768,
+      "xref": 2335,
+      "source": "Supplied PDF native image",
+      "page": 92
+    },
+    "mrpCandidates": [
+      1490
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "G-Wave",
+      "Category": "Dry & steam irons",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "92"
+    }
+  },
+  {
+    "model": "Orca",
+    "page": 92,
+    "region": "R",
+    "category": "Dry & steam irons",
+    "technical": "",
+    "hook": "A wider soleplate for a considered finish.",
+    "features": [
+      "1100 W dry iron",
+      "Temperature control",
+      "Overheat protection"
+    ],
+    "slug": "gm-orca-dry-steam-irons",
+    "id": 20133,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-orca-dry-steam-irons.png",
+      "width": 629,
+      "height": 537,
+      "xref": 2325,
+      "source": "Supplied PDF native image",
+      "page": 92
+    },
+    "mrpCandidates": [
+      1590
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Orca",
+      "Category": "Dry & steam irons",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "92"
+    }
+  },
+  {
+    "model": "Ferro",
+    "page": 93,
+    "region": "L",
+    "category": "Dry & steam irons",
+    "technical": "",
+    "hook": "Let a heavier iron do more of the work.",
+    "features": [
+      "1200 W heavyweight dry iron",
+      "Temperature control",
+      "Overheat protection"
+    ],
+    "slug": "gm-ferro-dry-steam-irons",
+    "id": 20134,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-ferro-dry-steam-irons.png",
+      "width": 561,
+      "height": 493,
+      "xref": 2348,
+      "source": "Supplied PDF native image",
+      "page": 93
+    },
+    "mrpCandidates": [
+      1090,
+      21990
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Ferro",
+      "Category": "Dry & steam irons",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "93"
+    }
+  },
+  {
+    "model": "G-Swift",
+    "page": 93,
+    "region": "R",
+    "category": "Dry & steam irons",
+    "technical": "",
+    "hook": "Add steam to your garment-care routine.",
+    "features": [
+      "1250 W steam iron",
+      "Temperature control",
+      "Steam function"
+    ],
+    "slug": "gm-g-swift-dry-steam-irons",
+    "id": 20135,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-g-swift-dry-steam-irons.png",
+      "width": 591,
+      "height": 591,
+      "xref": 2346,
+      "source": "Supplied PDF native image",
+      "page": 93
+    },
+    "mrpCandidates": [
+      1899
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "G-Swift",
+      "Category": "Dry & steam irons",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "93"
+    }
+  },
+  {
+    "model": "Rix",
+    "page": 97,
+    "region": "L",
+    "category": "Storage water heaters",
+    "technical": "",
+    "hook": "A modern finish with a carefully specified tank.",
+    "features": [
+      "Quartz-glass-lined tank",
+      "8-bar rated pressure",
+      "Multi-function safety valve"
+    ],
+    "slug": "gm-rix-storage-water-heaters",
+    "id": 20136,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-rix-storage-water-heaters.png",
+      "width": 443,
+      "height": 504,
+      "xref": 2392,
+      "source": "Supplied PDF native image",
+      "page": 97
+    },
+    "mrpCandidates": [
+      16900,
+      18500,
+      20950
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Rix",
+      "Category": "Storage water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "97"
+    }
+  },
+  {
+    "model": "Nue Plus",
+    "page": 97,
+    "region": "R",
+    "category": "Storage water heaters",
+    "technical": "",
+    "hook": "A little colour in your hot-water routine.",
+    "features": [
+      "Vertical storage format",
+      "Quartz-glass-lined tank",
+      "Multi-function safety valve"
+    ],
+    "slug": "gm-nue-plus-storage-water-heaters",
+    "id": 20137,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-nue-plus-storage-water-heaters.png",
+      "width": 518,
+      "height": 518,
+      "xref": 2390,
+      "source": "Supplied PDF native image",
+      "page": 97
+    },
+    "mrpCandidates": [
+      13500,
+      15895,
+      16990,
+      18995
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Nue Plus",
+      "Category": "Storage water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "97"
+    }
+  },
+  {
+    "model": "Aeris Plus",
+    "page": 98,
+    "region": "L",
+    "category": "Storage water heaters",
+    "technical": "",
+    "hook": "A tall, clean-lined choice for hot water.",
+    "features": [
+      "Vertical storage format",
+      "Quartz-glass lining",
+      "Multi-function safety valve"
+    ],
+    "slug": "gm-aeris-plus-storage-water-heaters",
+    "id": 20138,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-aeris-plus-storage-water-heaters.png",
+      "width": 384,
+      "height": 546,
+      "xref": 2402,
+      "source": "Supplied PDF native image",
+      "page": 98
+    },
+    "mrpCandidates": [
+      10990,
+      14800,
+      15750,
+      17900,
+      24250,
+      27790
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Aeris Plus",
+      "Category": "Storage water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "98"
+    }
+  },
+  {
+    "model": "Oro Plus",
+    "page": 98,
+    "region": "R",
+    "category": "Storage water heaters",
+    "technical": "",
+    "hook": "A classic outline with considered tank protection.",
+    "features": [
+      "Vertical storage format",
+      "Quartz-glass lining",
+      "Multi-function safety valve"
+    ],
+    "slug": "gm-oro-plus-storage-water-heaters",
+    "id": 20139,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-oro-plus-storage-water-heaters.png",
+      "width": 328,
+      "height": 493,
+      "xref": 2400,
+      "source": "Supplied PDF native image",
+      "page": 98
+    },
+    "mrpCandidates": [
+      13000,
+      13990,
+      15500
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Oro Plus",
+      "Category": "Storage water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "98"
+    }
+  },
+  {
+    "model": "Numo",
+    "page": 99,
+    "region": "L",
+    "category": "Storage water heaters",
+    "technical": "",
+    "hook": "Make room for hot water horizontally.",
+    "features": [
+      "Horizontal installation",
+      "15 L and 25 L options",
+      "Multi-function safety valve"
+    ],
+    "slug": "gm-numo-storage-water-heaters",
+    "id": 20140,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-numo-storage-water-heaters.png",
+      "width": 538,
+      "height": 431,
+      "xref": 2434,
+      "source": "Supplied PDF native image",
+      "page": 99
+    },
+    "mrpCandidates": [
+      16990,
+      19990
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Numo",
+      "Category": "Storage water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "99"
+    }
+  },
+  {
+    "model": "Oro",
+    "page": 99,
+    "region": "R",
+    "category": "Storage water heaters",
+    "technical": "",
+    "hook": "A familiar storage format for daily routines.",
+    "features": [
+      "Vertical storage format",
+      "Multi-function safety valve",
+      "8-bar rated pressure"
+    ],
+    "slug": "gm-oro-storage-water-heaters",
+    "id": 20141,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-oro-storage-water-heaters.png",
+      "width": 520,
+      "height": 545,
+      "xref": 2426,
+      "source": "Supplied PDF native image",
+      "page": 99
+    },
+    "mrpCandidates": [
+      12500,
+      13490,
+      15000,
+      22990,
+      25999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Oro",
+      "Category": "Storage water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "99"
+    }
+  },
+  {
+    "model": "Zesty",
+    "page": 100,
+    "region": "L",
+    "category": "Instant water heaters",
+    "technical": "",
+    "hook": "A digital face for on-demand hot water.",
+    "features": [
+      "Tankless format",
+      "Digital LED display",
+      "Feather-touch controls"
+    ],
+    "slug": "gm-zesty-instant-water-heaters",
+    "id": 20142,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-zesty-instant-water-heaters.png",
+      "width": 396,
+      "height": 584,
+      "xref": 2453,
+      "source": "Supplied PDF native image",
+      "page": 100
+    },
+    "mrpCandidates": [
+      14990
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Zesty",
+      "Category": "Instant water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "100"
+    }
+  },
+  {
+    "model": "Capeo",
+    "page": 100,
+    "region": "R",
+    "category": "Instant water heaters",
+    "technical": "",
+    "hook": "A compact wall-mounted hot-water solution.",
+    "features": [
+      "Vertical instant format",
+      "Multiple capacity options",
+      "Pressure-release protection"
+    ],
+    "slug": "gm-capeo-instant-water-heaters",
+    "id": 20143,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-capeo-instant-water-heaters.png",
+      "width": 573,
+      "height": 670,
+      "xref": 2458,
+      "source": "Supplied PDF native image",
+      "page": 100
+    },
+    "mrpCandidates": [
+      4249,
+      4749,
+      5749
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Capeo",
+      "Category": "Instant water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "100"
+    }
+  },
+  {
+    "model": "Kipi",
+    "page": 101,
+    "region": "L",
+    "category": "Instant water heaters",
+    "technical": "",
+    "hook": "A compact instant heater for a small footprint.",
+    "features": [
+      "Vertical instant format",
+      "Copper heating element",
+      "Stainless-steel tank"
+    ],
+    "slug": "gm-kipi-instant-water-heaters",
+    "id": 20144,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-kipi-instant-water-heaters.png",
+      "width": 513,
+      "height": 746,
+      "xref": 2465,
+      "source": "Supplied PDF native image",
+      "page": 101
+    },
+    "mrpCandidates": [
+      4490,
+      4990
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Kipi",
+      "Category": "Instant water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "101"
+    }
+  },
+  {
+    "model": "Quix",
+    "page": 101,
+    "region": "R",
+    "category": "Instant water heaters",
+    "technical": "",
+    "hook": "An instant heater in distinctive finishes.",
+    "features": [
+      "3 L capacity",
+      "Copper heating element",
+      "Pressure-release valve"
+    ],
+    "slug": "gm-quix-instant-water-heaters",
+    "id": 20145,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-quix-instant-water-heaters.png",
+      "width": 639,
+      "height": 639,
+      "xref": 2476,
+      "source": "Supplied PDF native image",
+      "page": 101
+    },
+    "mrpCandidates": [
+      5590,
+      5890
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Quix",
+      "Category": "Instant water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "101"
+    }
+  },
+  {
+    "model": "Kalp",
+    "page": 102,
+    "region": "L",
+    "category": "Instant water heaters",
+    "technical": "",
+    "hook": "A clean outline for an everyday hot-water point.",
+    "features": [
+      "Copper heating element",
+      "304-grade stainless-steel tank",
+      "Pressure-release valve"
+    ],
+    "slug": "gm-kalp-instant-water-heaters",
+    "id": 20146,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-kalp-instant-water-heaters.png",
+      "width": 612,
+      "height": 612,
+      "xref": 2484,
+      "source": "Supplied PDF native image",
+      "page": 102
+    },
+    "mrpCandidates": [
+      5289,
+      6689
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "Kalp",
+      "Category": "Instant water heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "102"
+    }
+  },
+  {
+    "model": "HotPro",
+    "page": 102,
+    "region": "R",
+    "category": "Immersion heaters",
+    "technical": "",
+    "hook": "A practical immersion heater with a bucket guard.",
+    "features": [
+      "Nickel-coated copper element",
+      "Bucket guard",
+      "Loop-hanger handle"
+    ],
+    "slug": "gm-hotpro-immersion-heaters",
+    "id": 20147,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-hotpro-immersion-heaters.png",
+      "width": 149,
+      "height": 727,
+      "xref": 2490,
+      "source": "Supplied PDF native image",
+      "page": 102
+    },
+    "mrpCandidates": [
+      850,
+      925
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "HotPro",
+      "Category": "Immersion heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "102"
+    }
+  },
+  {
+    "model": "HotPro Forge",
+    "page": 103,
+    "region": "L",
+    "category": "Immersion heaters",
+    "technical": "",
+    "hook": "A considered handle around a familiar essential.",
+    "features": [
+      "Nickel-coated element",
+      "Cord guard with loop hanger",
+      "Ergonomic handle"
+    ],
+    "slug": "gm-hotpro-forge-immersion-heaters",
+    "id": 20148,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-hotpro-forge-immersion-heaters.png",
+      "width": 231,
+      "height": 832,
+      "xref": 2502,
+      "source": "Supplied PDF native image",
+      "page": 103
+    },
+    "mrpCandidates": [
+      899,
+      949,
+      999
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "HotPro Forge",
+      "Category": "Immersion heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "103"
+    }
+  },
+  {
+    "model": "HotPro Steady",
+    "page": 103,
+    "region": "R",
+    "category": "Immersion heaters",
+    "technical": "",
+    "hook": "A steady grip for a daily hot-water task.",
+    "features": [
+      "Nickel-coated element",
+      "Cord guard with loop hanger",
+      "Ergonomic handle"
+    ],
+    "slug": "gm-hotpro-steady-immersion-heaters",
+    "id": 20149,
+    "imageAsset": {
+      "path": "/assets/gm-fans/gm-hotpro-steady-immersion-heaters.png",
+      "width": 281,
+      "height": 881,
+      "xref": 2516,
+      "source": "Supplied PDF native image",
+      "page": 103
+    },
+    "mrpCandidates": [
+      1049,
+      1099,
+      1149
+    ],
+    "specs": {
+      "Brand": "GM Modular",
+      "Model": "HotPro Steady",
+      "Category": "Immersion heaters",
+      "Price reference": "Manufacturer catalogue · August 2026",
+      "Catalogue page": "103"
+    }
+  }
+]

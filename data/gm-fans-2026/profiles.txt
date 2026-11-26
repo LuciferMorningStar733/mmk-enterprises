@@ -1,0 +1,150 @@
+Oxy Air|10|B|Signature fans||Airflow with an eye on air quality.|Bladeless design;HEPA-filter air purification;Smartphone control
+Artic Mist|11|B|Signature fans||A fresh mist of comfort, with room to move.|H13 HEPA filtration;1.2 L humidifier tank;AQI display
+Artic Breeze|12|B|Signature fans||Purification and directed airflow in one tower.|Air purifier and bladeless fan;Adjustable fan directions;15° manual side tilt
+Artic Air 1|13|B|Signature fans||One tower for changing seasons.|Fan, heater and air purifier;Bladeless airflow;Multi-function design
+Artic Air|14|B|Signature fans||A tower that adapts to your space.|Bladeless tower design;Detachable three-part tower;Height adjustment
+Artic Wind|15|B|Signature fans||Personal airflow with a distinctive silhouette.|Bladeless personal fan;Compact personal format;Nine speed levels
+Fortune|16|B|Tower fans||Make a little more room for fresh air.|Tower format;Remote operation;Compact footprint
+Clenvio|17|B|Air purifiers||A cleaner-air companion for everyday spaces.|H13 HEPA filtration;AQI display;Up to 12-hour timer
+Aero 360 Popular|19|B|Ceiling fans|AERO POPULAR|A modern finish. A more considered breeze.|BLDC motor;LED speed indicator;Reversible airflow
+Aero 360 Plus|20|B|Ceiling fans|AERO PLUS 360|Sculpted blades, finished with character.|BLDC motor;Aerodynamic blades;Intelligent canopy design
+Aero 360|21|B|Ceiling fans|AERO 360|See your speed. Feel the difference.|BLDC motor;LED speed indicator;Double ball bearing
+Premio Smart|23|L|Ceiling fans|PREMIO SMART|A statement light with a refreshing second role.|Ceiling fan with LED light;Remote-controlled operation;Multi-colour lighting
+Embassy Grand|23|R|Ceiling fans|EMBASSY GRAND|A larger sweep with a stately presence.|BLDC motor;Remote control;Reversible airflow
+Embellish|24|B|Ceiling fans|EMBELLISH|Light and airflow, dressed for the room.|BLDC motor;Dual-tone electroplated finish;Remote control for fan and light
+Cosmos|25|L|Ceiling fans|COSMOS|A still centre. A striking ceiling.|BLDC motor;Motionless fan base;Electroplated body
+Fantasy|25|R|Ceiling fans|FANTASY|A sculpted accent with a practical purpose.|BLDC motor;Aerodynamic blades;Double ball bearing
+Mercer|26|L|Ceiling fans|MERCER|Clean lines, down to the smallest detail.|No exposed screws;Slim blade trims;Dual-tone ABS canopies
+Odyssey Premier|26|R|Ceiling fans|ODYSSEY PREMIER|Fresh air with a composed finish.|Decorative blade trims;Aerodynamic blades;Double ball bearing
+Lunar|27|B|Ceiling fans|LUNAR|A moon-inspired centrepiece for your ceiling.|BLDC motor;RF remote control;ABS canopies with UV coating
+Orisys Premier|28|L|Ceiling fans|ORISYS PREMIER|A polished look that is easier to maintain.|Anti-dust attribute;Aerodynamic blades;Decorative finish
+Orisys Posh|28|R|Ceiling fans|ORISYS POSH|Bring a little more polish overhead.|Decorative blade design;Aerodynamic blades;Double ball bearing
+Elegance Pro|29|L|Ceiling fans|ELEGANCE PRO|Traditional character, thoughtfully finished.|High-gloss metallic finish;Aerodynamic blades;Double ball bearing
+Monarch|29|R|Ceiling fans|MONARCH|A confident colour statement for the room.|High-gloss metallic finish;Double ball bearing;Decorative finish choices
+G-Flair|31|L|Ceiling fans|G-FLAIR|A decorative flourish for everyday comfort.|Aerodynamic blades;Double ball bearing;Decorative blade trims
+G-Flair Pro|31|R|Ceiling fans|G-FLAIR PRO|A sharper expression of a familiar essential.|Aerodynamic blades;Double ball bearing;Decorative finish
+Nexa Pro|32|L|Ceiling fans|NEXA PRO|A clean silhouette with a practical edge.|Aerodynamic blades;Double ball bearing;Decorative blade trims
+Air Deco 400|32|R|Ceiling fans|AIR DECO 400|A decorative touch with an everyday role.|Aerodynamic blades;Double ball bearing;Decorative colour choices
+Air Deco 24|33|L|Ceiling fans|AIR DECO 24|A compact sweep with a decorative finish.|600 mm sweep;Decorative blade trims;Double ball bearing
+Air Deco 36|33|R|Ceiling fans|AIR DECO 36|A smaller-room option with a little detail.|900 mm sweep;Decorative blade trims;Aerodynamic blades
+Excel 30|34|L|Ceiling fans|EXCEL 30|Bring intelligent efficiency into the room.|BLDC motor;Remote control;Aerodynamic blades
+Excel 28|34|R|Ceiling fans|EXCEL 28|Everyday comfort, conveniently controlled.|BLDC motor;Remote control;Timer function
+Excel 25|35|L|Ceiling fans|EXCEL 25|A quieter visual presence for daily living.|BLDC motor;Aerodynamic blades;Double ball bearing
+G-Breeze Deco HS|35|R|Ceiling fans|G-BREEZE DECO HS|A familiar breeze with a decorative accent.|Decorative blade trims;Aerodynamic blades;Double ball bearing
+Ryker|36|L|Ceiling fans|RYKER|A generous sweep for a flowing interior.|1250 mm sweep;Aerodynamic blades;Double ball bearing
+Ryker Metallic|36|R|Ceiling fans|RYKER METALLIC|A metallic accent with a generous sweep.|1250 mm sweep;Metallic finish;Double ball bearing
+G-Storm 400|37|L|Ceiling fans|G-STORM 400|A straightforward choice for daily airflow.|Aerodynamic blades;Double ball bearing;Heavy-duty capacitor
+G-Air|37|R|Ceiling fans|G-AIR|A broad sweep with a simple silhouette.|1250 mm sweep;Aerodynamic blades;Double ball bearing
+Air Breeze 400|38|L|Ceiling fans|AIR BREEZE 400|Fresh air, without the visual fuss.|Aerodynamic blades;Double ball bearing;Everyday ceiling-fan format
+Air Breeze 24|38|R|Ceiling fans|AIR BREEZE 24|A compact option for a smaller ceiling.|600 mm sweep;Aerodynamic blades;Double ball bearing
+Air Breeze 36|39|L|Ceiling fans|AIR BREEZE 36|A balanced sweep for a more compact space.|900 mm sweep;Aerodynamic blades;Double ball bearing
+Air Breeze 56|39|R|Ceiling fans|AIR BREEZE 56|Go wider with a 1400 mm sweep.|1400 mm sweep;Aerodynamic blades;Double ball bearing
+Air Wind Plus 400|40|L|Ceiling fans|AIR WIND PLUS 400|A crisp, modern take on an everyday essential.|Aerodynamic blades;Double ball bearing;Heavy-duty capacitor
+Air Sonic 650|40|R|Ceiling fans|AIR SONIC 650|A compact sweep with a high-speed character.|900 mm sweep;High-speed design;Double ball bearing
+Wind Star 36|41|L|Ceiling fans|WIND STAR@900|A compact classic for your ceiling.|900 mm sweep;Aerodynamic blades;Double ball bearing
+Wind Star 48|41|R|Ceiling fans|WIND STAR@1200|A full-size classic with a simple finish.|1200 mm sweep;Aerodynamic blades;Double ball bearing
+G-Breeze 400 HS|42|L|Ceiling fans|G-BREEZE 400 HS|A dependable format for daily cooling.|Aerodynamic blades;Double ball bearing;High-speed design
+Air 400|42|R|Ceiling fans|AIR 400|A straightforward finish for everyday spaces.|Aerodynamic blades;Double ball bearing;High-speed design
+Air Star 48|43|L|Ceiling fans|AIR STAR@1200|A classic silhouette for everyday interiors.|1200 mm sweep;Aerodynamic blades;Double ball bearing
+Air Star 36|43|R|Ceiling fans|AIR STAR@900|A familiar look in a smaller sweep.|900 mm sweep;Aerodynamic blades;Double ball bearing
+Speedy|44|L|Ceiling fans|SPEEDY|A small sweep with a lively pace.|600 mm sweep;High-speed motor;Aerodynamic blades
+Speedo|44|R|Ceiling fans|SPEEDO|A compact essential with classic appeal.|600 mm sweep;High-speed motor;Aerodynamic blades
+Flex Interio|47|L|Ventilation fans|FLEX INTERIO|A neat front disc for a cleaner-looking wall.|Protective louvres;Wall or glass mounting;Decorative front disc
+Euphony|47|R|Ventilation fans|EUPHONY|Fresh air with a musical side.|Built-in Bluetooth speaker;Wall or glass mounting;Rustproof body and blades
+Aer Bold|48|B|Ventilation fans|AER BOLD|A bold frame around everyday ventilation.|Protective louvres;Inbuilt thermal fuse;Wall or glass mounting
+Eco Air|49|L|Ventilation fans|ECOAIR,ECO AIR|Simple ventilation, neatly framed.|Protective louvres;Wall or glass mounting;Rustproof body and blades
+Eco Air NR|49|R|Ventilation fans|ECO AIR NR|A familiar ventilation format with practical finishes.|Protective louvres;Wall or glass mounting;Rustproof body and blades
+Eco Air HS Plus|50|L|Ventilation fans|ECO AIR HS PLUS|A high-speed option for the right opening.|Induction motor;Thermal overload protection;Wall or glass mounting
+Eco Air SP|50|RT|Ventilation fans|ECO AIR SP|Designed to fit familiar duct openings.|150 mm and 200 mm options;Protective louvres;CRC-stamped motor
+Eco Air Secure|50|RB|Ventilation fans|ECO AIR SECURE|An extra front grille for everyday protection.|Full-plastic louvres;Front protective grille;Easy-clean design
+Eco Air Sprint HS|51|L|Ventilation fans|ECOAIRSPRINTHS|High-speed ventilation with a guarded face.|Front protective grille;CRC-stamped motor;Wall or glass mounting
+Fluro|51|R|Ventilation fans|FLURO|An automatic shutter with a tidy finish.|Automatic shutter;Inbuilt thermal fuse;Glass-installation gasket
+Aero|52|L|Ventilation fans|AERO|Fresh air with a mosquito-prevention net.|Mosquito-prevention net;Inbuilt thermal fuse;Glass-installation gasket
+Fresho|52|R|Ventilation fans|FRESHO|A practical barrier between air and insects.|Mosquito-prevention net;Automatic front shutter;Wall or glass mounting
+Ventilo DC|53|LT|Ventilation fans|VENTILO DC|A BLDC option behind a minimal front grille.|BLDC motor;Glass-installation gasket;Wall or glass mounting
+Ventilo|53|LB|Ventilation fans|VENTILO|A clean front for everyday ventilation.|Front grille;Copper-wound motor;Wall or glass mounting
+Fresh Air|53|R|Ventilation fans|FRESH AIR|A familiar grille for a fresher space.|Front grille;Copper-wound motor;Wall or glass mounting
+Afresh|54|L|Ventilation fans|AFRESH|A removable front makes care simpler.|Removable screwless front;Copper-wound motor;Wall or glass mounting
+Afresh SP|54|R|Ventilation fans|AFRESH SP|A practical clean-up, with a choice of finishes.|Removable screwless front;Inbuilt thermal fuse;Wall or glass mounting
+Fresho Pro|55|LT|Ventilation fans|FRESHO PRO|A sculpted grille for an everyday essential.|Front grille;Inbuilt thermal fuse;Wall or glass mounting
+Fresho Plus|55|LB|Ventilation fans|FRESHO PLUS|A different grille, the same practical purpose.|Front grille;Inbuilt thermal fuse;Wall or glass mounting
+Moonlight|55|RT|Ventilation fans|MOONLIGHT|A little light, a little fresh air.|LED strip light;Seven-blade design;ABS body and blades
+Air Fresh|55|RB|Ventilation fans|AIR FRESH|Keep ventilation neatly in the ceiling.|Ceiling-mounted format;Automatic louvres;ABS body
+Lumiere|56|L|Ventilation fans|LUMIERE|A ceiling light with ventilation built in.|Full LED front;Three LED colour modes;Automatic louvres
+Aero Glow|56|R|Ventilation fans|AERO GLOW|A warm glow with a practical second role.|Warm-white LED front;Automatic louvres;Inbuilt thermal fuse
+Fresho Interio Pro|58|LT|Ventilation fans|FRESHO INTERIOPRO|A darker finish for a considered interior.|Front grille;Inbuilt thermal fuse;Wall or glass mounting
+Fresho Interio Plus|58|LB|Ventilation fans|FRESHOINTERIOPLUS|A coordinated grille in contemporary finishes.|Front grille;Inbuilt thermal fuse;Wall or glass mounting
+Xenix|58|R|Ventilation fans|XENIX|A sturdy metal option for moving air.|Metal body and blades;Protective metal guard;Powder-coated finish
+Xenix HS|58|R|Ventilation fans|XENIX HS|A guarded metal fan with high-speed character.|Metal body and blades;Protective guard;High-speed design
+Xenix Ultra HS|59|LT|Ventilation fans|XENIX ULTRA HS|A compact metal fan with a strong identity.|Powder-coated finish;Protective guard;Double ball bearing
+Xenix 2 Way|59|LB|Ventilation fans|XENIX 2WAY|Choose the direction your air should travel.|Two-way switch;Reversible airflow;Enclosed motor
+Xenix Pro|59|R|Ventilation fans|XENIX PRO|An enclosed motor behind a robust grille.|Enclosed motor;Four metal blades;Double ball bearing
+Airmate Pro|61|L|Pedestal fans|AIRMATE PRO|A personal companion with a modern stance.|BLDC motor;Remote control;Adjustable airflow direction
+Airmate|61|R|Pedestal fans|AIRMATE|A small footprint with a flexible perspective.|90° horizontal oscillation;Compact pedestal format;Adjustable airflow direction
+Zephyr|62|L|Pedestal fans|ZEPHYR|A slim pedestal with a refined profile.|BLDC motor;12 speed levels;120° oscillation
+Maestro 360|62|R|Pedestal fans|MAESTRO 360°|Airflow that takes a wider view.|360° oscillation;Adjustable pedestal format;Remote control
+Allure|63|L|Pedestal fans|ALLURE|A distinctive stance, with room to adjust.|Remote control;Touch panel;Three operating modes
+Livo SP-M|63|R|Pedestal fans|LIVO SPM|Personal comfort at the height you choose.|Smooth oscillation;Adjustable pedestal;Protective grille
+Bloom|64|L|Pedestal fans|BLOOM|A colourful way to move air around the room.|Smooth oscillation;Rustproof body and blades;Protective grille
+Bloom HS|64|R|Pedestal fans|BLOOM HS.|A familiar pedestal with a high-speed edge.|High-speed design;Smooth oscillation;Rustproof body and blades
+Livo Plus|65|L|Pedestal fans|Livo PLUS|A practical pedestal with an easy presence.|Smooth oscillation;Adjustable height;Aerodynamic blades
+Bolt Plus HS|65|R|Pedestal fans|BOLT PLUS HS|A high-speed companion for everyday spaces.|High-speed design;Smooth oscillation;Protective grille
+Air Storm|66|L|Pedestal fans|AIR STORM|Direct a stronger breeze where it is needed.|High-speed design;Adjustable pedestal;Protective grille
+Aer Sway|66|R|Pedestal fans|AER SWAY|A flexible height and a familiar breeze.|Adjustable pedestal;Smooth oscillation;Rustproof body and blades
+Aer Sway HS|67|L|Pedestal fans|AER SWAY HS|High-speed airflow in a flexible format.|High-speed design;Smooth oscillation;Adjustable height
+Air Burst ABS Premium|67|R|Pedestal fans|AIR BURST ABS PREMIUM|A broader sweep with ABS blades.|ABS fan blades;450 mm sweep;Adjustable pedestal
+Air Burst Premium|68|L|Pedestal fans|AIR BURST PREMIUM|A broad sweep with a premium stance.|450 mm sweep;Adjustable inclination;Smooth oscillation
+Air Burst S|68|R|Pedestal fans|AIR BURST S|A broad sweep with manual positioning.|450 mm sweep;Adjustable pedestal;Protective grille
+Air Burst D|68|R|Pedestal fans|AIR BURST D|A broad sweep with oscillation.|450 mm sweep;Oscillation;Protective grille
+Typhoon Farrata|69|L|Pedestal fans|TYPHOON FARRATA|A larger fan for a more open space.|500 mm sweep;Heavy-duty capacitor;Protective grille
+Tempest Oscillator Farrata|69|R|Pedestal fans|TEMPEST OSCILLATOR FARRATA|A broad breeze that moves across the space.|500 mm sweep;Oscillation;Adjustable pedestal
+Tempest Farrata SP|70|L|Pedestal fans|TEMPEST FARRATA SP|A broad sweep for direct airflow.|500 mm sweep;Adjustable height;Protective grille
+Air Blast Farrata D|70|R|Pedestal fans|AIR BLAST FARRATA D|A substantial pedestal with a practical stance.|500 mm sweep;Adjustable height;Protective grille
+Livo Five|72|R|Wall fans|LIVO FIVE|Free the floor. Keep the airflow.|Remote control;Smooth oscillation;Aerodynamic blades
+Livo SP-M|73|R|Wall fans|LIVO SPM|A wall-mounted option for everyday comfort.|Smooth oscillation;Aerodynamic blades;Protective grille
+Livo Plus|73|L|Wall fans|LIVO PLUS.|A familiar breeze without using floor space.|Wall-mounted format;Smooth oscillation;Protective grille
+Air Burst D|74|L|Wall fans|AIR BURST D|A broad wall-mounted sweep.|450 mm sweep;Smooth oscillation;Aerodynamic blades
+Bolt Plus|74|R|Wall fans|BOLT PLUS|A high-speed breeze, mounted out of the way.|High-speed motor;Wall-mounted format;Protective grille
+Bloom|75|L|Wall fans|BLOOM|A colourful breeze, up off the floor.|Wall-mounted format;Smooth oscillation;Rustproof body and blades
+Aer Sway|75|R|Wall fans|Aer Sway|Direct airflow from a convenient wall position.|Wall-mounted format;Smooth oscillation;Protective grille
+Bloom HS|76|L|Wall fans|BLOOM HS|A wall-mounted fan with a faster pace.|High-speed design;Smooth oscillation;Rustproof body and blades
+Aer Sway HS|76|R|Wall fans|Aer Sway HS|High-speed comfort without a floor stand.|High-speed design;Wall-mounted format;Protective grille
+Bloom|78|R|Table fans|BLOOM|An everyday breeze for your desk or table.|Tabletop format;Smooth oscillation;Rustproof body and blades
+Livo Plus|79|L|Table fans|Livo PLUS|A practical desk-side cooling companion.|Tabletop format;Smooth oscillation;Protective grille
+Aer Sway|79|R|Table fans|AER SWAY|Move the breeze to the surface you choose.|Tabletop format;Smooth oscillation;Rustproof body and blades
+Bloom HS|80|L|Table fans|BLOOM HS.|A desk-side option with a high-speed character.|High-speed design;Tabletop format;Smooth oscillation
+Aer Sway HS|80|R|Table fans|AER SWAY HS|A high-speed breeze at table height.|High-speed design;Tabletop format;Protective grille
+Air Spin|82|LT|Personal fans|AIR SPIN|Let the breeze take a turn around the room.|360° oscillation;Wall-mounted regulator;Adjustable oscillation path
+Cabi Air|82|LB|Personal fans|CABI AIR|A compact cabin fan with a wider perspective.|Rotating grille;Thermal overload protector;300 mm sweep
+Cabin Air|82|LB|Personal fans|CABIN AIR,|Direct personal airflow from a compact cabin fan.|Rotating grille;Thermal overload protector;300 mm sweep
+Quadrangle Pro|82|R|Personal fans|QUADRANGLE PRO|An overhead solution for lower ceilings.|Remote control;Three LED colour options;Rotating grille
+Blizzard|83|R|Personal fans|BLIZZARD.|A little fan with a bold personality.|High-speed design;Thermal overload protector;Multipurpose format
+Air Buddy|84|LT|Personal fans|AIR BUDDY|A splash of colour for personal comfort.|Table or wall positioning;Manual tilt;Thermal overload protector
+Air Buddy Pro|84|LB|Personal fans|AIR BUDDY PRO.|A colourful companion with flexible placement.|Table or wall positioning;Adjustable oscillation;Thermal overload protector
+Air Buddy Max|84|RT|Personal fans|AIR BUDDY MAX|A more substantial take on personal airflow.|Table or wall positioning;Manual tilt;Thermal overload protector
+Dynamo HS|84|RB|Personal fans|DYNAMO HS|A compact fan with more than one position.|Multipurpose format;Speed-control knob;Thermal overload protector
+Dynamite Pedestal|86|L|Industrial fans|DYNAMITE (PEDESTAL & WALL)|A substantial stand for demanding spaces.|Heavy base;Double ball bearing;Powder-coated guards
+Dynamite Wall|86|RT|Industrial fans|DYNAMITE (PEDESTAL & WALL)|A heavy-duty air circulator, mounted on the wall.|Heavy-duty motor;Metal blades;Powder-coated guard
+Xenix R|86|RB|Industrial fans|XENIX R HEAVY-DUTY EXHAUST|An industrial exhaust option with a sturdy frame.|High-grade copper motor;Four metal blades;Earthing provision
+Evon|90|L|Dry & steam irons||A lighter touch for everyday ironing.|750 W dry iron;Non-stick soleplate;Temperature control
+Artin|90|R|Dry & steam irons||A fresh approach to daily garment care.|1000 W dry iron;Non-stick soleplate;Temperature control
+Alpha|91|L|Dry & steam irons||A composed finish for your daily wardrobe.|1000 W dry iron;Non-stick soleplate;Temperature control
+G-Cruise|91|R|Dry & steam irons||An easy glide through everyday ironing.|1000 W dry iron;Non-stick soleplate;Temperature control
+G-Wave|92|L|Dry & steam irons||Care for different fabrics with one dial.|1000 W dry iron;Six fabric settings;Non-stick soleplate
+Orca|92|R|Dry & steam irons||A wider soleplate for a considered finish.|1100 W dry iron;Temperature control;Overheat protection
+Ferro|93|L|Dry & steam irons||Let a heavier iron do more of the work.|1200 W heavyweight dry iron;Temperature control;Overheat protection
+G-Swift|93|R|Dry & steam irons||Add steam to your garment-care routine.|1250 W steam iron;Temperature control;Steam function
+Rix|97|L|Storage water heaters||A modern finish with a carefully specified tank.|Quartz-glass-lined tank;8-bar rated pressure;Multi-function safety valve
+Nue Plus|97|R|Storage water heaters||A little colour in your hot-water routine.|Vertical storage format;Quartz-glass-lined tank;Multi-function safety valve
+Aeris Plus|98|L|Storage water heaters||A tall, clean-lined choice for hot water.|Vertical storage format;Quartz-glass lining;Multi-function safety valve
+Oro Plus|98|R|Storage water heaters||A classic outline with considered tank protection.|Vertical storage format;Quartz-glass lining;Multi-function safety valve
+Numo|99|L|Storage water heaters||Make room for hot water horizontally.|Horizontal installation;15 L and 25 L options;Multi-function safety valve
+Oro|99|R|Storage water heaters||A familiar storage format for daily routines.|Vertical storage format;Multi-function safety valve;8-bar rated pressure
+Zesty|100|L|Instant water heaters||A digital face for on-demand hot water.|Tankless format;Digital LED display;Feather-touch controls
+Capeo|100|R|Instant water heaters||A compact wall-mounted hot-water solution.|Vertical instant format;Multiple capacity options;Pressure-release protection
+Kipi|101|L|Instant water heaters||A compact instant heater for a small footprint.|Vertical instant format;Copper heating element;Stainless-steel tank
+Quix|101|R|Instant water heaters||An instant heater in distinctive finishes.|3 L capacity;Copper heating element;Pressure-release valve
+Kalp|102|L|Instant water heaters||A clean outline for an everyday hot-water point.|Copper heating element;304-grade stainless-steel tank;Pressure-release valve
+HotPro|102|R|Immersion heaters||A practical immersion heater with a bucket guard.|Nickel-coated copper element;Bucket guard;Loop-hanger handle
+HotPro Forge|103|L|Immersion heaters||A considered handle around a familiar essential.|Nickel-coated element;Cord guard with loop hanger;Ergonomic handle
+HotPro Steady|103|R|Immersion heaters||A steady grip for a daily hot-water task.|Nickel-coated element;Cord guard with loop hanger;Ergonomic handle

@@ -1,0 +1,479 @@
+import { env } from 'cloudflare:workers';
+import fallbackCatalogue from '../catalogue.json';
+import fallbackBusiness from '../business.json';
+import { securityHeaders } from './security';
+import { browserSession } from './session.mjs';
+import {ownerIdentity,resolveAdmin,requireAdminCapability,requireAdminCsrf,handleAdminAuth,auditAdmin} from './admin-auth.mjs';
+import {catalogueDocuments,handleCatalogues,builtInCatalogueUrl} from './catalogue-docs.mjs';
+import {presentationDefaults,cleanPresentation,aiEditorStatus,createEditorPlan} from './website-editor.mjs';
+import { sanitizeImage } from './image-validation.mjs';
+import { hasCustomerKey, sealCustomer, openCustomer } from './customer-vault.mjs';
+import { InputError, normalizeCart, cartAmount, validateCustomer, verifyHmac, digest, paymentMatches } from './payment-core.mjs';
+const settings = () => env as any;
+function response(value: any, status = 200, extra: Record<string, string> = {}) { return Response.json(value, { status, headers: { ...securityHeaders, 'Cache-Control': 'no-store', ...extra } }); }
+async function body(req: Request, max = 16384) { const length = Number(req.headers.get('content-length') || 0); if (length > max)
+    throw new InputError('Request too large.', 413); if (req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
+    throw new InputError('JSON required.', 415); const reader = req.body?.getReader(); if (!reader)
+    throw new InputError('Body required.'); let size = 0, chunks = []; for (;;) {
+    const { done, value } = await reader.read();
+    if (done)
+        break;
+    size += value.length;
+    if (size > max) {
+        await reader.cancel();
+        throw new InputError('Request too large.', 413);
+    }
+    chunks.push(value);
+} const all = new Uint8Array(size); let offset = 0; for (const c of chunks) {
+    all.set(c, offset);
+    offset += c.length;
+} const raw = new TextDecoder().decode(all); try {
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== 'object' || Array.isArray(data))
+        throw new Error();
+    return { data, raw };
+}
+catch {
+    throw new InputError('A JSON object is required.');
+} }
+function db() { if (!settings().DB)
+    throw new InputError('Store temporarily unavailable.', 503); return settings().DB as D1Database; }
+const session = (req: Request, reset = false) => browserSession(req, db(), reset);
+export function isOwner(req:Request){return ownerIdentity(req,settings())}
+export async function storeState() {
+    const [rows, setting, inventory] = await Promise.all([db().prepare('SELECT id,data,revision FROM product_records').all<any>(), db().prepare("SELECT data,revision FROM store_settings WHERE id='store'").first<any>(), db().prepare('SELECT id,available,version FROM inventory').all<any>()]);
+    const map = new Map<number, any>((fallbackCatalogue as any[]).map(p => [p.id, { ...p, revision: 'base', persisted: false }]));
+    for (const row of rows.results)
+        map.set(row.id, { ...JSON.parse(row.data), revision: row.revision, persisted: true });
+    const business = { ...fallbackBusiness, ...presentationDefaults, ...(setting ? JSON.parse(setting.data) : {}), revision: setting?.revision || 'base' };
+    const allProducts = [...map.values()].map(p => { const i = inventory.results.find((i: any) => i.id === p.id); return { ...p, stock: p.stockConfirmed ? (i?.available ?? 0) : p.stock, inventoryVersion: i?.version ?? 0 }; });
+    return { catalogue: allProducts.filter(p => !p.archived&&!p.draft), allProducts, business };
+}
+function safeImage(value: any) { return typeof value === 'string' && !value.includes('..') && (/^\/assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(value) || /^\/media\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.(?:jpg|png|webp)$/.test(value)); }
+function validPrice(value: any, minimum = 1) { return Number.isFinite(value) && value >= minimum && value <= 1000000 && Math.abs(value * 100 - Math.round(value * 100)) < 0.000001; }
+function safeSource(value: any) { if (!value)
+    return true; if (typeof value !== 'string' || value.length > 1000 || /[\x00-\x20]/.test(value))
+    return false; try {
+    const u = new URL(value);
+    return u.protocol === 'https:' && !u.username && !u.password;
+}
+catch {
+    return false;
+} }
+function richProduct(p:any){
+ const out:any={};for(const [key,max]of Object.entries({sellingPoint:160,longDescription:4000,buyingNotes:1200,catalogueLabel:100}))if(p[key]!==undefined){if(typeof p[key]!=='string'||p[key].length>max)throw new InputError('Check product '+key+'.');out[key]=p[key]}
+ if(p.features!==undefined){if(!Array.isArray(p.features)||p.features.length>8||p.features.some((v:any)=>typeof v!=='string'||!v.trim()||v.length>200))throw new InputError('Use up to eight short product features.');out.features=p.features.map((v:string)=>v.trim())}
+ if(p.priceRange!=null){if(!validPrice(p.priceRange.min)||!validPrice(p.priceRange.max)||p.priceRange.min>p.priceRange.max)throw new InputError('Invalid reference MRP range.');out.priceRange={min:p.priceRange.min,max:p.priceRange.max}}
+ if(Number.isInteger(p.originalSourcePage)&&p.originalSourcePage>=1&&p.originalSourcePage<=2000)out.originalSourcePage=p.originalSourcePage;
+ return out;
+}
+function cleanProduct(p: any, id: number) { if (!p || typeof p !== 'object')
+    throw new InputError('Invalid product.'); for (const key of ['name', 'brand', 'category', 'slug'])
+    if (typeof p[key] !== 'string' || ((!p.draft||['name','slug'].includes(key))&&!p[key].trim()) || p[key].length > 180)
+        throw new InputError('Check product ' + key + '.'); if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug))
+    throw new InputError('Use a lowercase URL slug.'); if (!validPrice(p.price, p.pricePending === true||p.draft===true ? 0 : 1) || !Number.isInteger(p.stock) || p.stock < 0 || p.stock > 10000)
+    throw new InputError('Check price and stock.'); if (!Array.isArray(p.images) || p.images.length < (p.draft===true?0:1) || p.images.length > 8 || !p.images.every(safeImage))
+    throw new InputError('Use uploaded product images.'); if (!safeSource(p.url))
+    throw new InputError('Source must be HTTPS.'); if (!Array.isArray(p.variants) || p.variants.length > 12)
+    throw new InputError('Invalid variants.'); if(!p.variants.length)p.variants=[{id:'standard',label:'Standard',price:p.price}]; const variantIds = new Set(); const variants = p.variants.map((v: any) => { if (typeof v.id !== 'string' || !/^[a-zA-Z0-9_-]{1,40}$/.test(v.id) || variantIds.has(v.id) || typeof v.label !== 'string' || v.label.length > 100 || !validPrice(v.price, p.pricePending === true||p.draft===true ? 0 : 1) || v.image && !safeImage(v.image))
+    throw new InputError('Check variant details.'); variantIds.add(v.id); return { id: v.id, label: v.label, price: v.price, sku: String(v.sku || v.id).slice(0, 50), description: String(v.description || '').slice(0, 1000), ...(v.image ? { image: v.image } : {}) }; }); const specs = Object.entries(p.specs || {}); if (specs.length > 20 || specs.some(([k, v]) => k.length > 80 || typeof v !== 'string' || v.length > 300))
+    throw new InputError('Invalid specifications.'); return { ...richProduct(p), id, name: p.name.trim(), brand: p.brand.trim(), category: p.category.trim(), slug: p.slug, price: p.price, stock: p.stock, stockConfirmed: p.stockConfirmed === true, approvedForSale: p.approvedForSale === true && !p.pricePending&&!p.draft, pricePending: p.pricePending === true, priceType: p.priceType === 'catalogue-mrp' ? 'catalogue-mrp' : 'sample', range: String(p.range || '').slice(0, 100), catalogueCode: String(p.catalogueCode || '').slice(0, 100), catalogueId:String(p.catalogueId||'').slice(0,50),sourcePdf: builtInCatalogueUrl(p.sourcePdf)||/^\/catalogues\/[a-f0-9-]{36}\.pdf$/.test(p.sourcePdf||'') ? p.sourcePdf : '', sourcePage: Number.isInteger(p.sourcePage) && p.sourcePage >= 1 && p.sourcePage <= 2000 ? p.sourcePage : null, imageNote: String(p.imageNote || '').slice(0, 300), draft:p.draft===true,archived: p.archived === true, image: p.images[0]||'', images: p.images, variants, specs: Object.fromEntries(specs), description: String(p.description || '').slice(0, 2000), url: String(p.url || '').slice(0, 1000), sourceNote: String(p.sourceNote || '').slice(0, 400) }; }
+function cleanBusiness(b: any) { const out: any = {}; for (const k of ['name', 'city', 'address', 'phone', 'whatsapp', 'email', 'shippingPolicy', 'returnsPolicy', 'privacyContact', 'about', 'terms', 'retentionPolicy']) {
+    if (b[k] !== undefined) {
+        if (typeof b[k] !== 'string' || b[k].length > 5000)
+            throw new InputError('Invalid store setting.');
+        out[k] = b[k].trim();
+    }
+} if (out.whatsapp && !/^91[6-9]\d{9}$/.test(out.whatsapp))
+    throw new InputError('WhatsApp must be 91 plus a valid 10-digit mobile number.'); for (const k of ['shippingPaise', 'taxRateBps'])
+    if (b[k] !== undefined) {
+        if (!Number.isInteger(b[k]) || b[k] < 0 || b[k] > (k === 'taxRateBps' ? 2800 : 1000000))
+            throw new InputError('Invalid delivery/tax amount.');
+        out[k] = b[k];
+    } for (const k of ['readyForSales', 'shippingConfigured', 'taxConfirmed', 'pricesIncludeTax'])
+    if (b[k] !== undefined)
+        out[k] = b[k] === true; if (b.deliveryPincodes !== undefined) {
+    if (!Array.isArray(b.deliveryPincodes) || b.deliveryPincodes.length > 500 || b.deliveryPincodes.some((p: any) => typeof p !== 'string' || !/^([1-9]\d{5})$/.test(p)))
+        throw new InputError('Invalid delivery PIN list.');
+    out.deliveryPincodes = b.deliveryPincodes;
+} return {...out,...cleanPresentation(Object.fromEntries(Object.keys(presentationDefaults).filter(key=>Object.hasOwn(b,key)).map(key=>[key,b[key]])))}; }
+function quote(items: any[], business: any, pin: string) { const subtotal = cartAmount(items), tax = business.pricesIncludeTax ? 0 : Math.round(subtotal * (business.taxRateBps || 0) / 10000), deliveryAvailable = business.deliveryPincodes.includes(pin), configured = business.shippingConfigured && business.taxConfirmed; return { subtotal, tax: business.taxConfirmed ? tax : null, shipping: configured && deliveryAvailable ? business.shippingPaise : null, total: configured && deliveryAvailable ? subtotal + tax + business.shippingPaise : null, deliveryAvailable, taxIncluded: business.pricesIncludeTax, reason: !configured ? 'Delivery and tax terms await shop confirmation.' : !deliveryAvailable ? 'Delivery is not configured for this PIN code.' : '' }; }
+function ready(catalogue: any[], business: any) { const e = settings(), key = e.RAZORPAY_KEY_ID || '', mode = key.startsWith('rzp_live_') ? 'live' : key.startsWith('rzp_test_') ? 'test' : 'disabled'; const connected = mode !== 'disabled' && Boolean(e.RAZORPAY_KEY_SECRET) && hasCustomerKey(e.STORE_DATA_ENCRYPTION_KEY); const liveReady = connected && mode === 'live' && e.STORE_LIVE_ENABLED === 'true' && Boolean(e.RAZORPAY_WEBHOOK_SECRET) && Boolean(e.STORE_OWNER_USER_ID || e.STORE_OWNER_EMAIL) && business.readyForSales && business.shippingConfigured && business.taxConfirmed && Boolean(business.address && business.phone && business.email && business.returnsPolicy && business.shippingPolicy && business.privacyContact && business.terms && business.retentionPolicy) && business.deliveryPincodes.length > 0 && catalogue.every(p => p.approvedForSale && p.stockConfirmed && !p.pricePending); return { mode, enabled: mode === 'test' ? connected : liveReady, liveReady }; }
+async function rate(req: Request, scope: string, limit: number) { const ip = (req.headers.get('cf-connecting-ip') || 'local') + ':' + (req.headers.get('oai-authenticated-user-id') || 'guest'), bucket = Math.floor(Date.now() / 60000), id = await digest(scope + ':' + ip + ':' + bucket); const result = await db().prepare('INSERT INTO limits(id,count,expires) VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET count=count+1 RETURNING count').bind(id, Date.now() + 120000).first<any>(); if (result.count > limit)
+    throw new InputError('Too many requests. Please wait a minute.', 429); if (Math.random() < .02)
+    await db().batch([db().prepare('DELETE FROM limits WHERE expires<?').bind(Date.now()), db().prepare('DELETE FROM sessions WHERE expires<?').bind(Date.now())]); }
+async function razor(path: string, method = 'GET', data?: any) { const e = settings(); let r; try {
+    r = await fetch('https://api.razorpay.com/v1/' + path, { method, headers: { Authorization: 'Basic ' + btoa(e.RAZORPAY_KEY_ID + ':' + e.RAZORPAY_KEY_SECRET), 'Content-Type': 'application/json' }, ...(data ? { body: JSON.stringify(data) } : {}), signal: AbortSignal.timeout(12000) });
+}
+catch {
+    throw new InputError('Payment provider did not respond. Retry this same order.', 503);
+} if (!r.ok)
+    throw new InputError('Payment provider is unavailable. Please retry this same order.', 502); return r.json() as Promise<any>; }
+function publicOrder(order: any) { return { id: order.id, status: order.status, amount: order.amount, currency: order.currency, items: JSON.parse(order.items), mode: order.mode, createdAt: order.created_at }; }
+async function confirm(order: any, payment: any) {
+    if (!paymentMatches(payment, order) || typeof payment.id !== 'string' || !/^pay_[A-Za-z0-9]+$/.test(payment.id))
+        return false;
+    await db().prepare("UPDATE orders SET status='paid',payment_id=? WHERE id=? AND status IN ('created','pending','paid') AND (payment_id IS NULL OR payment_id=?)").bind(payment.id, order.id, payment.id).run();
+    const saved = await db().prepare('SELECT status,payment_id FROM orders WHERE id=?').bind(order.id).first<any>();
+    return saved?.status === 'paid' && saved.payment_id === payment.id;
+}
+async function reviewFingerprint(sessionId:string,items:any[],customer:any,q:any,payments:any,business:any,reviewedAt:number){
+ return digest(JSON.stringify({purpose:'mmk-reviewed-checkout-v1',sessionId,items,customer,quote:q,mode:payments.mode,enabled:payments.enabled,termsRevision:business.revision,reviewedAt}));
+}
+async function revealOrders(rows:any[]){const result=[];for(const order of rows)result.push({...order,customer:JSON.stringify(await openCustomer(order.customer,order.id,settings().STORE_DATA_ENCRYPTION_KEY))});return result}
+export async function handle(req: Request) {
+    const url = new URL(req.url), path = url.pathname;
+    try {
+        if (path === '/api/payments/webhook' && req.method === 'POST') {
+            const secret = settings().RAZORPAY_WEBHOOK_SECRET;
+            if (!secret)
+                return response({ error: 'Webhook is not configured.' }, 503);
+            const { data, raw } = await body(req, 65536);
+            if (!await verifyHmac(secret, raw, req.headers.get('x-razorpay-signature')))
+                return response({ error: 'Invalid signature.' }, 401);
+            const id = req.headers.get('x-razorpay-event-id');
+            if (!id || id.length > 200)
+                return response({ error: 'Event ID required.' }, 400);
+            if (await db().prepare('SELECT id FROM webhook_events WHERE id=?').bind(id).first())
+                return response({ received: true });
+            if (data.event === 'payment.captured' || data.event === 'order.paid') {
+                const p = data.payload?.payment?.entity;
+                if (!p?.order_id || typeof p.id !== 'string')
+                    throw new InputError('Invalid payment payload.');
+                const order = await db().prepare('SELECT * FROM orders WHERE gateway_id=?').bind(p.order_id).first<any>();
+                if (!order)
+                    return response({ error: 'Order mapping not available yet. Retry.' }, 503);
+                const payment = await razor('payments/' + encodeURIComponent(p.id));
+                if(payment.id!==p.id)return response({error:'Payment identity mismatch.'},409);
+                if (!await confirm(order, payment))
+                    return response({ error: 'Payment mismatch.' }, 409);
+            }
+            await db().prepare('INSERT OR IGNORE INTO webhook_events(id,created_at) VALUES(?,?)').bind(id, Date.now()).run();
+            return response({ received: true });
+        }
+        if (!['GET', 'POST', 'PUT'].includes(req.method))
+            return response({ error: 'Method not allowed.' }, 405);
+        if (req.method !== 'GET') {
+            if (req.headers.get('origin') !== url.origin)
+                return response({ error: 'Request origin rejected.' }, 403);
+            if (req.headers.get('sec-fetch-site') === 'cross-site')
+                return response({ error: 'Cross-site request rejected.' }, 403);
+        }
+        let admin:any=null;
+        if(path.startsWith('/api/admin/')){
+            const authReply=await handleAdminAuth(req,settings(),db(),body,response);
+            if(authReply)return authReply;
+            admin=await resolveAdmin(req,settings(),db());
+            if(!admin)return response({error:'Sign in to store management.'},403);
+            const capability=path.startsWith('/api/admin/settings')?'settings':path.startsWith('/api/admin/orders')?'orders':path.startsWith('/api/admin/export')?'export':path.startsWith('/api/admin/catalogues')?'catalogues':'products';
+            requireAdminCapability(admin,capability);requireAdminCsrf(req,admin);
+        }
+        await rate(req,path.startsWith('/api/admin/')?'admin':'store',path.startsWith('/api/admin/')?120:90);
+        const { catalogue, allProducts, business } = await storeState();
+        if(path==='/api/admin/website-editor'&&req.method==='GET')return response({...aiEditorStatus(settings()),canEditWebsite:admin.capabilities.settings});
+        if(path==='/api/admin/website-editor/plan'&&req.method==='POST'){
+            const {data}=await body(req,12000);
+            return response(await createEditorPlan({data,admin,env:settings(),db:db(),products:allProducts,business}));
+        }
+        if(path.startsWith('/api/admin/catalogues')){const result=await handleCatalogues(req,settings(),db(),admin,allProducts,body,response);if(result)return result}
+        if (path === '/api/config' && req.method === 'GET') {
+            return response({catalogues:(await catalogueDocuments(db())).filter(doc=>doc.published).map(({id,title,brand,url,section,collection,originalFirstPage,originalLastPage})=>({id,title,brand,url,...(collection?{section,collection,originalFirstPage,originalLastPage}:{})})), business: { ...Object.fromEntries(Object.keys(presentationDefaults).map(key=>[key,business[key]])), name: business.name, city: business.city, address: business.address, phone: business.phone, whatsapp: business.whatsapp, email: business.email, shippingPolicy: business.shippingPolicy, returnsPolicy: business.returnsPolicy, privacyContact: business.privacyContact, about: business.about, terms: business.terms, retentionPolicy: business.retentionPolicy }, payments: ready(catalogue, business), products: catalogue.map(({ revision, inventoryVersion, persisted, ...p }) => ({ ...p, image: p.image.startsWith('/') ? p.image : '/' + p.image })), shippingPaise: business.shippingPaise, shippingConfigured: business.shippingConfigured, taxConfirmed: business.taxConfirmed, pricesIncludeTax: business.pricesIncludeTax, pricesConfirmed: catalogue.every(p => p.approvedForSale) });
+        }
+        if (path === '/api/admin/products' && req.method === 'GET')
+            return response({ products: allProducts });
+        if (path === '/api/admin/products' && req.method === 'POST') {
+            const { data } = await body(req, 60000), isNew = data.id === null || data.id === undefined;
+            const id = isNew ? Math.max(-1, ...allProducts.map(p => p.id)) + 1 : data.id;
+            if (!Number.isInteger(id) || id < 0 || id > 100000)
+                throw new InputError('Invalid product ID.');
+            const previous = allProducts.find(p => p.id === id);
+            if (!isNew && (!previous || data.revision !== previous.revision || data.inventoryVersion !== previous.inventoryVersion))
+                throw new InputError('This product or stock changed. Reload the product before saving.', 409);
+            const selectedCatalogue=data.catalogueId??previous?.catalogueId,sourcePdf=data.sourcePdf??previous?.sourcePdf; if(selectedCatalogue||sourcePdf&&data.catalogueId!==''){const doc=(await catalogueDocuments(db())).find(doc=>selectedCatalogue?doc.id===selectedCatalogue:doc.url===sourcePdf);if(!doc)throw new InputError('Choose an existing catalogue.');if(!(data.draft??previous?.draft)&&!doc.published)throw new InputError('Publish the selected catalogue before publishing its product.');data.catalogueId=doc.id;data.sourcePdf=doc.url;data.sourcePage=data.sourcePage||previous?.sourcePage||1}else if(data.catalogueId===''){data.sourcePdf='';data.sourcePage=null}
+            const p = cleanProduct({ ...previous, ...data }, id), revision = crypto.randomUUID();
+            if (allProducts.some(x => x.slug === p.slug && x.id !== id))
+                throw new InputError('That product URL is already in use.');
+            const stockVersion = previous?.inventoryVersion ?? 0;
+            const write = previous?.persisted ?
+                db().prepare('UPDATE product_records SET data=?,updated_at=?,revision=? WHERE id=? AND revision=? AND COALESCE((SELECT version FROM inventory WHERE id=?),0)=?').bind(JSON.stringify(p), Date.now(), revision, id, previous.revision, id, stockVersion) :
+                db().prepare('INSERT INTO product_records(id,data,updated_at,revision) SELECT ?,?,?,? WHERE COALESCE((SELECT version FROM inventory WHERE id=?),0)=? ON CONFLICT(id) DO NOTHING').bind(id, JSON.stringify(p), Date.now(), revision, id, stockVersion);
+            try {
+                await db().batch([write, db().prepare('INSERT INTO inventory(id,available,version) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM product_records WHERE id=? AND revision=?) ON CONFLICT(id) DO UPDATE SET available=excluded.available,version=inventory.version+1').bind(id, p.stock, stockVersion + 1, id, revision)]);
+            }
+            catch {
+                throw new InputError('This product changed. Reload before saving.', 409);
+            }
+            const saved = await db().prepare('SELECT revision FROM product_records WHERE id=?').bind(id).first<any>();
+            if (saved?.revision !== revision)
+                throw new InputError('This product or stock changed. Reload before saving.', 409);
+            await auditAdmin(db(),admin,isNew?'Created product':p.archived?'Hid product':p.draft?'Saved product draft':'Updated product',id);
+            return response({ product: { ...p, revision, persisted: true, inventoryVersion: stockVersion + 1 } });
+        }
+        if (path === '/api/admin/settings' && req.method === 'GET')
+            return response({ business, payments: ready(catalogue, business) });
+        if (path === '/api/admin/settings' && req.method === 'POST') {
+            const { data } = await body(req, 40000);
+            if (data.revision !== business.revision)
+                throw new InputError('Store settings changed. Reload before saving.', 409);
+            const b = { ...business, ...cleanBusiness(data) }, revision = crypto.randomUUID();
+            delete b.revision;
+            await db().prepare("INSERT INTO store_settings(id,data,updated_at,revision) VALUES('store',?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,updated_at=excluded.updated_at,revision=excluded.revision WHERE store_settings.revision=?").bind(JSON.stringify(b), Date.now(), revision, data.revision).run();
+            const saved = await db().prepare("SELECT revision FROM store_settings WHERE id='store'").first<any>();
+            if (saved?.revision !== revision)
+                throw new InputError('Store settings changed. Reload before saving.', 409);
+            await auditAdmin(db(),admin,'Updated shop settings');
+            return response({ business: { ...b, revision } });
+        }
+        if (path === '/api/admin/export' && req.method === 'GET') {
+            const orders = await db().prepare('SELECT * FROM orders ORDER BY created_at DESC LIMIT 5000').all();
+            return response({ exportedAt: new Date().toISOString(), products: allProducts, business, orders: await revealOrders(orders.results), inventory: (await db().prepare('SELECT * FROM inventory').all()).results }, 200, { 'Content-Disposition': 'attachment; filename="mmk-store-export.json"' });
+        }
+        if (path === '/api/admin/media' && req.method === 'POST') {
+            if (!settings().BUCKET)
+                throw new InputError('Photo storage is unavailable.', 503);
+            if (Number(req.headers.get('content-length') || 0) > 5242880)
+                throw new InputError('Images must be 5 MB or smaller.', 413);
+            const reader = req.body?.getReader();
+            if (!reader)
+                throw new InputError('Image required.');
+            let size = 0;
+            const chunks = [];
+            for (;;) {
+                const { done, value } = await reader.read();
+                if (done)
+                    break;
+                size += value.length;
+                if (size > 5242880) {
+                    await reader.cancel();
+                    throw new InputError('Image is too large.', 413);
+                }
+                chunks.push(value);
+            }
+            const bytes = new Uint8Array(size);
+            let offset = 0;
+            for (const c of chunks) {
+                bytes.set(c, offset);
+                offset += c.length;
+            }
+            const photo = sanitizeImage(bytes, req.headers.get('content-type')), key = crypto.randomUUID() + '.' + photo.ext;
+            await settings().BUCKET.put(key, photo.bytes, { httpMetadata: { contentType: photo.type, cacheControl: 'private, no-store' } });
+            return response({ url: '/media/' + key, width: photo.width, height: photo.height });
+        }
+        if (path === '/api/admin/inventory' && req.method === 'GET') {
+            return response({ items: (await db().prepare('SELECT id,available,version FROM inventory').all()).results });
+        }
+        if (path === '/api/admin/inventory' && req.method === 'POST') {
+            const {data}=await body(req);
+            if(!Array.isArray(data.items)||data.items.length!==1)throw new InputError('Update one stock item at a time.');
+            const item=data.items[0];
+            if(!item||!catalogue.some(p=>p.id===item.id)||!Number.isInteger(item.available)||item.available<0||item.available>10000||!Number.isInteger(item.version)||item.version<0)throw new InputError('Invalid inventory.');
+            const current=await db().prepare('SELECT version FROM inventory WHERE id=?').bind(item.id).first<any>();
+            if((current?.version??0)!==item.version)throw new InputError('Stock changed. Reload before saving.',409);
+            const result=await db().prepare('INSERT INTO inventory(id,available,version) VALUES(?,?,1) ON CONFLICT(id) DO UPDATE SET available=excluded.available,version=inventory.version+1 WHERE inventory.version=?').bind(item.id,item.available,item.version).run();
+            if((result.meta?.changes??(result as any).changes)!==1)throw new InputError('Stock changed. Reload before saving.',409);
+            return response({updated:true,version:item.version+1});
+        }
+        if (path === '/api/admin/orders' && req.method === 'GET') {
+            const rows = await db().prepare('SELECT id,amount,currency,status,items,customer,mode,gateway_id,payment_id,created_at FROM orders ORDER BY created_at DESC LIMIT 100').all();
+            return response({ orders: await revealOrders(rows.results) });
+        }
+        if (path === '/api/session/reset' && req.method === 'POST') {
+            const fresh=await session(req,true);
+            return response({reset:true},200,fresh.headers as Record<string,string>);
+        }
+        const s = await session(req);
+        const reply = (v: any, status = 200) => response(v, status, s.headers as Record<string, string>);
+        if (path === '/api/cart' && req.method === 'GET') {
+            const stored = JSON.parse(s.row.cart), safe: any[] = [], counts = new Map();
+            for (const item of stored) {
+                const p = catalogue.find(p => p.id === item.id);
+                if (!p || p.stock <= 0)
+                    continue;
+                const v = p.variants?.find((v: any) => v.id === (item.variantId || p.variants[0].id));
+                if (p.variants?.length && !v)
+                    continue;
+                const quantity = Math.min(item.quantity, p.stock - (counts.get(p.id) || 0));
+                if (quantity > 0) {
+                    safe.push({ ...item, quantity });
+                    counts.set(p.id, (counts.get(p.id) || 0) + quantity);
+                }
+            }
+            if (JSON.stringify(safe) !== JSON.stringify(stored))
+                await db().prepare('UPDATE sessions SET cart=? WHERE id=?').bind(JSON.stringify(safe), s.row.id).run();
+            return reply({ items: normalizeCart(safe, catalogue) });
+        }
+        ;
+        if (path === '/api/cart' && req.method === 'PUT') {
+            const { data } = await body(req);
+            const items = normalizeCart(data.items, catalogue);
+            await db().prepare('UPDATE sessions SET cart=? WHERE id=?').bind(JSON.stringify(items.map((p: any) => ({ id: p.id, quantity: p.quantity, variantId: p.variantId }))), s.row.id).run();
+            return reply({ items, amount: cartAmount(items) });
+        }
+        if (path === '/api/quote' && req.method === 'POST') {
+            const { data } = await body(req);
+            if (typeof data?.pin !== 'string' || !/^([1-9]\d{5})$/.test(data.pin))
+                throw new InputError('Enter a valid 6-digit PIN code.');
+            const items = normalizeCart(JSON.parse(s.row.cart), catalogue);
+            return reply(quote(items, business, data.pin));
+        }
+        if (path === '/api/checkout/review' && req.method === 'POST') {
+            const { data } = await body(req);
+            const customer = validateCustomer(data?.customer);
+            if (data?.consent !== true)
+                throw new InputError('Please review and accept the order terms.');
+            const items = normalizeCart(JSON.parse(s.row.cart), catalogue);
+            if (!items.length)
+                throw new InputError('Your bag is empty.');
+            const q=quote(items,business,customer.pin),payments=ready(catalogue,business),reviewedAt=Date.now();
+            return reply({customer,items,quote:q,payments,reviewedAt,reviewToken:await reviewFingerprint(s.row.id,items,customer,q,payments,business,reviewedAt),pricesConfirmed:items.every(item=>catalogue.find(p=>p.id===item.id)?.approvedForSale===true)});
+        }
+        if (path === '/api/orders' && req.method === 'GET') {
+            const rows = await db().prepare('SELECT * FROM orders WHERE session_id=? ORDER BY created_at DESC LIMIT 100').bind(s.row.id).all<any>();
+            return reply({ orders: rows.results.map(publicOrder) });
+        }
+        if (path === '/api/orders' && req.method === 'POST') {
+            await rate(req, 'checkout', 10);
+            const state = ready(catalogue, business);
+            if (!state.enabled)
+                return reply({ error: 'Online payment is not activated yet. Your bag is saved; request a quote instead.' }, 503);
+            const { data } = await body(req);
+            if (typeof data.idempotencyKey !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(data.idempotencyKey))
+                throw new InputError('Valid checkout key required.');
+            const existing = await db().prepare('SELECT * FROM orders WHERE idempotency_key=?').bind(data.idempotencyKey).first<any>();
+            if (existing) {
+                const customer = validateCustomer(data.customer), saved = JSON.parse(existing.items), raw = JSON.parse(s.row.cart);
+                const sameCart = raw.length === saved.length && raw.every((i: any) => saved.some((j: any) => j.id === i.id && j.variantId === (i.variantId || 'default') && j.quantity === i.quantity));
+                if (existing.session_id !== s.row.id || !sameCart || JSON.stringify(customer) !== JSON.stringify(await openCustomer(existing.customer,existing.id,settings().STORE_DATA_ENCRYPTION_KEY)))
+                    throw new InputError('Checkout details changed. Start a new checkout.', 409);
+                if (existing.mode !== state.mode || !existing.gateway_id)
+                    throw new InputError('This order requires shop reconciliation.', 409);
+                if (existing.status === 'paid')
+                    return reply({ order: publicOrder(existing), paid: true });
+                return reply({ order: publicOrder(existing), razorpayOrderId: existing.gateway_id, keyId: settings().RAZORPAY_KEY_ID, prefill: customer });
+            }
+            const items = normalizeCart(JSON.parse(s.row.cart), catalogue);
+            if (!items.length)
+                throw new InputError('Your bag is empty.');
+            const customer: any = validateCustomer(data.customer);
+            if (data.consent !== true)
+                throw new InputError('Please accept the order terms.');
+            if (state.mode === 'live' && !business.deliveryPincodes.includes(customer.pin as never))
+                throw new InputError('Delivery is not currently available for that PIN code.');
+            const q = quote(items, business, customer.pin);
+            if(!Number.isSafeInteger(data.reviewedAt)||data.reviewedAt>Date.now()+2000||Date.now()-data.reviewedAt>15*60000||typeof data.reviewToken!=='string'||data.reviewToken!==await reviewFingerprint(s.row.id,items,customer,q,state,business,data.reviewedAt))throw new InputError('Your bag, prices or delivery terms changed, or the review expired. Review the order again before paying.',409);
+            if (state.mode === 'live' && q.total === null)
+                throw new InputError(q.reason);
+            const amount = q.total ?? cartAmount(items);
+            if (!Number.isSafeInteger(amount) || amount < 100 || amount > 100000000)
+                throw new InputError('Order amount is out of range.');
+            const fingerprint = await digest(JSON.stringify({ items, customer, amount }));
+            const unresolved = await db().prepare("SELECT id FROM orders WHERE session_id=? AND fingerprint=? AND mode=? AND status IN ('creating','reconcile_required','created','pending') LIMIT 1").bind(s.row.id, fingerprint, state.mode).first<any>();
+            if (unresolved)
+                throw new InputError('An order already exists for these details. Check reference ' + unresolved.id + ' before starting another checkout.', 409);
+            let order = await db().prepare('SELECT * FROM orders WHERE idempotency_key=?').bind(data.idempotencyKey).first<any>();
+            if (order && (order.session_id !== s.row.id || order.fingerprint !== fingerprint))
+                throw new InputError('Checkout details changed. Start a new checkout.', 409);
+            if (!order) {
+                const id = 'MMK-' + crypto.randomUUID().replaceAll('-', '').slice(0, 24);
+                const insert = db().prepare("INSERT INTO orders(id,session_id,idempotency_key,fingerprint,amount,currency,items,customer,status,mode,created_at) VALUES(?,?,?,?,?,'INR',?,?,'creating',?,?)").bind(id, s.row.id, data.idempotencyKey, fingerprint, amount, JSON.stringify(items), await sealCustomer(customer,id,settings().STORE_DATA_ENCRYPTION_KEY), state.mode, Date.now());
+                if (state.mode === 'live') {
+                    const inventory = await db().prepare('SELECT id,available,version FROM inventory').all<any>();
+                    for (const item of items) {
+                        const stock = inventory.results.find((r: any) => r.id === item.id);
+                        if (!stock || stock.available < item.quantity)
+                            throw new InputError('Stock changed. Please contact the shop for availability.', 409);
+                    }
+                    try {
+                        await db().batch([insert, ...items.map((p: any) => db().prepare('UPDATE inventory SET available=available-?,version=version+1 WHERE id=?').bind(p.quantity, p.id))]);
+                    }
+                    catch {
+                        throw new InputError('Stock or checkout changed. Refresh your bag before retrying.', 409);
+                    }
+                }
+                else {
+                    try {
+                        await insert.run();
+                    }
+                    catch {
+                        throw new InputError('This checkout is already being prepared. Retry the same checkout.', 409);
+                    }
+                }
+                order = await db().prepare('SELECT * FROM orders WHERE idempotency_key=?').bind(data.idempotencyKey).first<any>();
+                if (order.id !== id)
+                    throw new InputError('Checkout is already being prepared. Please retry.', 409);
+                try {
+                    const gateway = await razor('orders', 'POST', { amount, currency: 'INR', receipt: id, notes: { mmk_order_id: id } });
+                    if (!gateway.id || gateway.amount !== amount || gateway.currency !== 'INR')
+                        throw new Error('Invalid provider order');
+                    await db().prepare("UPDATE orders SET gateway_id=?,status='created' WHERE id=?").bind(gateway.id, id).run();
+                    order.gateway_id = gateway.id;
+                    order.status = 'created';
+                }
+                catch {
+                    await db().prepare("UPDATE orders SET status='reconcile_required' WHERE id=?").bind(id).run();
+                    throw new InputError('Order creation is unconfirmed. Do not retry with a new checkout. Contact the shop with reference ' + id + '.', 503);
+                }
+            }
+            if (order.mode !== state.mode)
+                throw new InputError('Payment mode changed. Contact the shop.', 409);
+            if (!order.gateway_id)
+                throw new InputError('This order requires shop reconciliation before another payment attempt.', 409);
+            if (order.status === 'paid')
+                return reply({ order: publicOrder(order), paid: true });
+            return reply({ order: publicOrder(order), razorpayOrderId: order.gateway_id, keyId: settings().RAZORPAY_KEY_ID, prefill: customer });
+        }
+        const match = path.match(/^\/api\/orders\/(MMK-[a-f0-9]{24})(\/(?:verify|resume))?$/);
+        if (match) {
+            const order = await db().prepare('SELECT * FROM orders WHERE id=? AND session_id=?').bind(match[1], s.row.id).first<any>();
+            if (!order)
+                return reply({ error: 'Order not found.' }, 404);
+            if (match[2] === '/resume' && req.method === 'POST') {
+                const state = ready(catalogue, business);
+                if (!state.enabled || state.mode !== order.mode)
+                    throw new InputError('This payment cannot currently be resumed. Contact the shop.', 409);
+                if (order.status === 'paid')
+                    return reply({ order: publicOrder(order), paid: true });
+                if (!order.gateway_id || !['created', 'pending'].includes(order.status))
+                    throw new InputError('This order requires shop reconciliation.', 409);
+                return reply({ order: publicOrder(order), razorpayOrderId: order.gateway_id, keyId: settings().RAZORPAY_KEY_ID, prefill: await openCustomer(order.customer,order.id,settings().STORE_DATA_ENCRYPTION_KEY) });
+            }
+            if (match[2] === '/verify' && req.method === 'POST') {
+                const state = ready(catalogue, business);
+                if (!state.enabled || state.mode !== order.mode)
+                    throw new InputError('Payment mode is unavailable. Contact the shop.', 409);
+                const { data } = await body(req);
+                if (data.razorpay_order_id !== order.gateway_id || typeof data.razorpay_payment_id !== 'string' || !/^pay_[A-Za-z0-9]+$/.test(data.razorpay_payment_id) || !await verifyHmac(settings().RAZORPAY_KEY_SECRET, order.gateway_id + '|' + data.razorpay_payment_id, data.razorpay_signature))
+                    return reply({ error: 'Payment signature verification failed.' }, 400);
+                const payment = await razor('payments/' + encodeURIComponent(data.razorpay_payment_id));
+                if(payment.id!==data.razorpay_payment_id)return reply({error:'Payment identity mismatch.'},409);
+                if (!await confirm(order, payment)) {
+                    if(payment.status==='captured'||payment.id!==data.razorpay_payment_id)return reply({error:'Captured payment requires shop reconciliation.'},409);
+                    if (payment.order_id !== order.gateway_id || payment.amount !== order.amount || payment.currency !== order.currency)
+                        return reply({ error: 'Payment details did not match this order.' }, 409);
+                    await db().prepare("UPDATE orders SET status='pending' WHERE id=? AND status='created'").bind(order.id).run();
+                    return reply({ order: { ...publicOrder(order), status: 'pending' } }, 202);
+                }
+                order.status = 'paid';
+                return reply({ order: publicOrder(order) });
+            }
+            if (!match[2] && req.method === 'GET') {
+                if (order.gateway_id && ['created', 'pending'].includes(order.status) && ready(catalogue,business).enabled && ready(catalogue,business).mode===order.mode) {
+                    const p = await razor('orders/' + encodeURIComponent(order.gateway_id) + '/payments');
+                    for (const payment of p.items || [])
+                        if (await confirm(order, payment)) {
+                            order.status = 'paid';
+                            break;
+                        }
+                }
+                return reply({ order: publicOrder(order) });
+            }
+        }
+        return reply({ error: 'Not found.' }, 404);
+    }
+    catch (e: any) {
+        if (e instanceof InputError)
+            return response({ error: e.message }, e.status, e.status === 429 ? { 'Retry-After': '60' } : {});
+        console.error('Store request failed', { path, errorType: e?.name || 'Error' });
+        return response({ error: path.startsWith('/api/admin/') ? 'Store management is temporarily unavailable. Please try again.' : 'Something went wrong. Your bag is saved. Please try again.' }, 500);
+    }
+}

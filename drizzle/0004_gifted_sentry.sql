@@ -1,0 +1,2 @@
+CREATE INDEX `orders_session_time_idx` ON `orders` (`session_id`,`created_at`);--> statement-breakpoint
+CREATE UNIQUE INDEX `orders_open_fingerprint_unique` ON `orders` (`session_id`,`fingerprint`,`mode`) WHERE "orders"."status" IN ('creating','reconcile_required','created','pending');

@@ -1,0 +1,44 @@
+{
+  "/catalogues/gm-fans-aug-2026-personal-industrial.pdf": {
+    "sha256": "1f73722d36cf66828b2eba88fd3345e662c1d4307f4113e2bc34e629c892b85d",
+    "pageCount": 7,
+    "size": 4699801,
+    "objectScreen": "No script, automatic action, embedded file or encryption dictionaries found"
+  },
+  "/catalogues/gm-fans-aug-2026-reference.pdf": {
+    "sha256": "386f8f14c60d85a986527519b8790c05f6252066ace72500e847f215d06a3856",
+    "pageCount": 15,
+    "size": 7680493,
+    "objectScreen": "No script, automatic action, embedded file or encryption dictionaries found"
+  },
+  "/catalogues/gm-fans-aug-2026-signature.pdf": {
+    "sha256": "951ff40838c96168e6ed0136ae83aedc4f7dc4626b9f9a5b643627d9bda43c70",
+    "pageCount": 17,
+    "size": 7898620,
+    "objectScreen": "No script, automatic action, embedded file or encryption dictionaries found"
+  },
+  "/catalogues/gm-fans-aug-2026-ceiling.pdf": {
+    "sha256": "e9f98a4d509397738546fd42ed6347f9bd1895826e6045e9b41e3c11f3b1d71e",
+    "pageCount": 27,
+    "size": 16026166,
+    "objectScreen": "No script, automatic action, embedded file or encryption dictionaries found"
+  },
+  "/catalogues/gm-fans-aug-2026-appliances.pdf": {
+    "sha256": "919ec71d69278fe1060d87dc269b40779922439530a977c63372f68ee5dfed44",
+    "pageCount": 16,
+    "size": 8463126,
+    "objectScreen": "No script, automatic action, embedded file or encryption dictionaries found"
+  },
+  "/catalogues/gm-fans-aug-2026-ventilation.pdf": {
+    "sha256": "a290cc2491cf2611dd9461f31797d881a8134aef669dcaed6c858a7ec8d37d36",
+    "pageCount": 15,
+    "size": 6394514,
+    "objectScreen": "No script, automatic action, embedded file or encryption dictionaries found"
+  },
+  "/catalogues/gm-fans-aug-2026-pedestal-wall-table.pdf": {
+    "sha256": "cd45054e0a8de8597650db70524e89bb6768efa91739ddb5150fdb7a4860b084",
+    "pageCount": 21,
+    "size": 12142705,
+    "objectScreen": "No script, automatic action, embedded file or encryption dictionaries found"
+  }
+}

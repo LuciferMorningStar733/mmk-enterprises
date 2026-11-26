@@ -1,0 +1,3460 @@
+[
+  {
+    "id": 20000,
+    "model": "Oxy Air",
+    "category": "Signature fans",
+    "sourcePage": 10,
+    "part": "signature",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      53699
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-oxy-air-signature-fans-official.webp",
+        "width": 1500,
+        "height": 1500,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/7White_14210689-cf78-49e1-93f2-8930ad09214a.jpg?v=1749640102",
+        "productUrl": "https://store.gmmodular.com/products/oxy-air-bladeless-airpurif-tripod-fan-casablanca-white",
+        "referenceTitle": "Oxy Air Bladeless Airpurifier Tripod Fan - Low Noise Operation (Casablanca White)"
+      },
+      {
+        "path": "/assets/gm-fans/gm-oxy-air-signature-fans.webp",
+        "width": 542,
+        "height": 999,
+        "xref": 62,
+        "source": "Supplied PDF native image",
+        "page": 10
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20001,
+    "model": "Artic Mist",
+    "category": "Signature fans",
+    "sourcePage": 11,
+    "part": "signature",
+    "priceStatus": "confirmation-needed",
+    "reviewedMrps": [],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-artic-mist-signature-fans.webp",
+        "width": 279,
+        "height": 949,
+        "xref": 74,
+        "source": "Supplied PDF native image",
+        "page": 11
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20002,
+    "model": "Artic Breeze",
+    "category": "Signature fans",
+    "sourcePage": 12,
+    "part": "signature",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      28999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-artic-breeze-signature-fans.webp",
+        "width": 263,
+        "height": 883,
+        "xref": 92,
+        "source": "Supplied PDF native image",
+        "page": 12
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20003,
+    "model": "Artic Air 1",
+    "category": "Signature fans",
+    "sourcePage": 13,
+    "part": "signature",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      37199
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-artic-air-1-signature-fans-official.webp",
+        "width": 1500,
+        "height": 1500,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/ARTICAIRONE6copy_d8573c80-48e7-40c2-b56a-134f77c36feb.jpg?v=1781783731",
+        "productUrl": "https://store.gmmodular.com/products/artic-air-1-bladeless-tower-fan-heater",
+        "referenceTitle": "Artic Air 1 Bladeless Tower Fan Heater"
+      },
+      {
+        "path": "/assets/gm-fans/gm-artic-air-1-signature-fans.webp",
+        "width": 328,
+        "height": 1053,
+        "xref": 4321,
+        "source": "Supplied PDF native image",
+        "page": 13
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20004,
+    "model": "Artic Air",
+    "category": "Signature fans",
+    "sourcePage": 14,
+    "part": "signature",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      22499
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-artic-air-signature-fans.webp",
+        "width": 391,
+        "height": 1053,
+        "xref": 135,
+        "source": "Supplied PDF native image",
+        "page": 14
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20005,
+    "model": "Artic Wind",
+    "category": "Signature fans",
+    "sourcePage": 15,
+    "part": "signature",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      23999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-artic-wind-signature-fans.webp",
+        "width": 717,
+        "height": 1146,
+        "xref": 153,
+        "source": "Supplied PDF native image",
+        "page": 15
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20006,
+    "model": "Fortune",
+    "category": "Tower fans",
+    "sourcePage": 16,
+    "part": "signature",
+    "priceStatus": "confirmation-needed",
+    "reviewedMrps": [],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-fortune-tower-fans-official.webp",
+        "width": 1500,
+        "height": 1800,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/FORTUNE_TOWER_FAN_8_copy.jpg?v=1792760577",
+        "productUrl": "https://store.gmmodular.com/products/fortune-tower-fan-black",
+        "referenceTitle": "Fortune Tower Fan - Black"
+      },
+      {
+        "path": "/assets/gm-fans/gm-fortune-tower-fans.webp",
+        "width": 763,
+        "height": 1155,
+        "xref": 169,
+        "source": "Supplied PDF native image",
+        "page": 16
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20007,
+    "model": "Clenvio",
+    "category": "Air purifiers",
+    "sourcePage": 17,
+    "part": "signature",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      10999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-clenvio-air-purifiers-official.webp",
+        "width": 1500,
+        "height": 1800,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/CLENVIOAIRPURIFIER-1copy.jpg?v=1791398199",
+        "productUrl": "https://store.gmmodular.com/products/clenvio-air-purifier",
+        "referenceTitle": "Clenvio – Air Purifier"
+      },
+      {
+        "path": "/assets/gm-fans/gm-clenvio-air-purifiers.webp",
+        "width": 820,
+        "height": 872,
+        "xref": 183,
+        "source": "Supplied PDF native image",
+        "page": 17
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20008,
+    "model": "Aero 360 Popular",
+    "category": "Ceiling fans",
+    "sourcePage": 19,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aero-360-popular-ceiling-fans.webp",
+        "width": 1924,
+        "height": 1668,
+        "xref": 198,
+        "source": "Supplied PDF native image",
+        "page": 19
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20009,
+    "model": "Aero 360 Plus",
+    "category": "Ceiling fans",
+    "sourcePage": 20,
+    "part": "ceiling",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      6699,
+      9099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aero-360-plus-ceiling-fans.webp",
+        "width": 1899,
+        "height": 1612,
+        "xref": 224,
+        "source": "Supplied PDF native image",
+        "page": 20
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 1,
+    "model": "Aero 360",
+    "category": "Ceiling fans",
+    "sourcePage": 21,
+    "part": "ceiling",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      6699,
+      9099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aero-360-ceiling-fan-gunmetal-official.webp",
+        "width": 1500,
+        "height": 1500,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/8GUNMETAL.jpg?v=1781783815",
+        "productUrl": "https://store.gmmodular.com/products/gm-aero-360-ceiling-fan-gunmetal",
+        "referenceTitle": "GM Aero 360 - Ceiling Fan (Gunmetal)"
+      },
+      {
+        "path": "/assets/gm-fans/gm-aero-360-ceiling-fan-gunmetal.webp",
+        "width": 1936,
+        "height": 1543,
+        "xref": 281,
+        "source": "Supplied PDF native image",
+        "page": 21
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20011,
+    "model": "Premio Smart",
+    "category": "Ceiling fans",
+    "sourcePage": 23,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      21000
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-premio-smart-ceiling-fans.webp",
+        "width": 712,
+        "height": 336,
+        "xref": 326,
+        "source": "Supplied PDF native image",
+        "page": 23
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20012,
+    "model": "Embassy Grand",
+    "category": "Ceiling fans",
+    "sourcePage": 23,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      11999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-embassy-grand-ceiling-fans.webp",
+        "width": 703,
+        "height": 467,
+        "xref": 358,
+        "source": "Supplied PDF native image",
+        "page": 23
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20013,
+    "model": "Embellish",
+    "category": "Ceiling fans",
+    "sourcePage": 24,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      14999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-embellish-ceiling-fans.webp",
+        "width": 1847,
+        "height": 1310,
+        "xref": 365,
+        "source": "Supplied PDF native image",
+        "page": 24
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 0,
+    "model": "Cosmos",
+    "category": "Ceiling fans",
+    "sourcePage": 25,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      6999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-cosmos-ceiling-fan-copper.webp",
+        "width": 773,
+        "height": 580,
+        "xref": 419,
+        "source": "Supplied PDF native image",
+        "page": 25
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20015,
+    "model": "Fantasy",
+    "category": "Ceiling fans",
+    "sourcePage": 25,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      7199
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-fantasy-ceiling-fans.webp",
+        "width": 788,
+        "height": 502,
+        "xref": 395,
+        "source": "Supplied PDF native image",
+        "page": 25
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20016,
+    "model": "Mercer",
+    "category": "Ceiling fans",
+    "sourcePage": 26,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      5499
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-mercer-ceiling-fans-official.webp",
+        "width": 1500,
+        "height": 1500,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/MARCERGLORIOUSGREY-8copy.jpg?v=1780727631",
+        "productUrl": "https://store.gmmodular.com/products/gm-mercer-ceiling-fan-glorious-grey",
+        "referenceTitle": "GM Mercer - Ceiling Fan (Glorious Grey)"
+      },
+      {
+        "path": "/assets/gm-fans/gm-mercer-ceiling-fans.webp",
+        "width": 806,
+        "height": 481,
+        "xref": 424,
+        "source": "Supplied PDF native image",
+        "page": 26
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20017,
+    "model": "Odyssey Premier",
+    "category": "Ceiling fans",
+    "sourcePage": 26,
+    "part": "ceiling",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      5299,
+      5499
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-odyssey-premier-ceiling-fans.webp",
+        "width": 806,
+        "height": 442,
+        "xref": 426,
+        "source": "Supplied PDF native image",
+        "page": 26
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20018,
+    "model": "Lunar",
+    "category": "Ceiling fans",
+    "sourcePage": 27,
+    "part": "ceiling",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      6000,
+      6600
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-lunar-ceiling-fans.webp",
+        "width": 1942,
+        "height": 1502,
+        "xref": 477,
+        "source": "Supplied PDF native image",
+        "page": 27
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20019,
+    "model": "Orisys Premier",
+    "category": "Ceiling fans",
+    "sourcePage": 28,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      5499
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-orisys-premier-ceiling-fans.webp",
+        "width": 727,
+        "height": 423,
+        "xref": 537,
+        "source": "Supplied PDF native image",
+        "page": 28
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20020,
+    "model": "Orisys Posh",
+    "category": "Ceiling fans",
+    "sourcePage": 28,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4500
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-orisys-posh-ceiling-fans.webp",
+        "width": 607,
+        "height": 375,
+        "xref": 505,
+        "source": "Supplied PDF native image",
+        "page": 28
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20021,
+    "model": "Elegance Pro",
+    "category": "Ceiling fans",
+    "sourcePage": 29,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      6199
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-elegance-pro-ceiling-fans.webp",
+        "width": 714,
+        "height": 301,
+        "xref": 544,
+        "source": "Supplied PDF native image",
+        "page": 29
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20022,
+    "model": "Monarch",
+    "category": "Ceiling fans",
+    "sourcePage": 29,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-monarch-ceiling-fans.webp",
+        "width": 687,
+        "height": 339,
+        "xref": 546,
+        "source": "Supplied PDF native image",
+        "page": 29
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20023,
+    "model": "G-Flair",
+    "category": "Ceiling fans",
+    "sourcePage": 31,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3500
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-g-flair-ceiling-fans.webp",
+        "width": 705,
+        "height": 337,
+        "xref": 589,
+        "source": "Supplied PDF native image",
+        "page": 31
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20024,
+    "model": "G-Flair Pro",
+    "category": "Ceiling fans",
+    "sourcePage": 31,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-g-flair-pro-ceiling-fans.webp",
+        "width": 811,
+        "height": 456,
+        "xref": 587,
+        "source": "Supplied PDF native image",
+        "page": 31
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20025,
+    "model": "Nexa Pro",
+    "category": "Ceiling fans",
+    "sourcePage": 32,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3799
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-nexa-pro-ceiling-fans.webp",
+        "width": 777,
+        "height": 515,
+        "xref": 640,
+        "source": "Supplied PDF native image",
+        "page": 32
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20026,
+    "model": "Air Deco 400",
+    "category": "Ceiling fans",
+    "sourcePage": 32,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-deco-400-ceiling-fans.webp",
+        "width": 842,
+        "height": 473,
+        "xref": 672,
+        "source": "Supplied PDF native image",
+        "page": 32
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20027,
+    "model": "Air Deco 24",
+    "category": "Ceiling fans",
+    "sourcePage": 33,
+    "part": "ceiling",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      2999,
+      3099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-deco-24-ceiling-fans.webp",
+        "width": 520,
+        "height": 338,
+        "xref": 679,
+        "source": "Supplied PDF native image",
+        "page": 33
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20028,
+    "model": "Air Deco 36",
+    "category": "Ceiling fans",
+    "sourcePage": 33,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-deco-36-ceiling-fans.webp",
+        "width": 633,
+        "height": 381,
+        "xref": 753,
+        "source": "Supplied PDF native image",
+        "page": 33
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20029,
+    "model": "Excel 30",
+    "category": "Ceiling fans",
+    "sourcePage": 34,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-excel-30-ceiling-fans.webp",
+        "width": 710,
+        "height": 455,
+        "xref": 802,
+        "source": "Supplied PDF native image",
+        "page": 34
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20030,
+    "model": "Excel 28",
+    "category": "Ceiling fans",
+    "sourcePage": 34,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4700
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-excel-28-ceiling-fans.webp",
+        "width": 738,
+        "height": 393,
+        "xref": 760,
+        "source": "Supplied PDF native image",
+        "page": 34
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20031,
+    "model": "Excel 25",
+    "category": "Ceiling fans",
+    "sourcePage": 35,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      5099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-excel-25-ceiling-fans.webp",
+        "width": 805,
+        "height": 460,
+        "xref": 813,
+        "source": "Supplied PDF native image",
+        "page": 35
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20032,
+    "model": "G-Breeze Deco HS",
+    "category": "Ceiling fans",
+    "sourcePage": 35,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2799
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-g-breeze-deco-hs-ceiling-fans.webp",
+        "width": 796,
+        "height": 447,
+        "xref": 811,
+        "source": "Supplied PDF native image",
+        "page": 35
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20033,
+    "model": "Ryker",
+    "category": "Ceiling fans",
+    "sourcePage": 36,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3800
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-ryker-ceiling-fans.webp",
+        "width": 752,
+        "height": 525,
+        "xref": 876,
+        "source": "Supplied PDF native image",
+        "page": 36
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20034,
+    "model": "Ryker Metallic",
+    "category": "Ceiling fans",
+    "sourcePage": 36,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4499
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-ryker-metallic-ceiling-fans.webp",
+        "width": 649,
+        "height": 428,
+        "xref": 866,
+        "source": "Supplied PDF native image",
+        "page": 36
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20035,
+    "model": "G-Storm 400",
+    "category": "Ceiling fans",
+    "sourcePage": 37,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3200
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-g-storm-400-ceiling-fans.webp",
+        "width": 686,
+        "height": 341,
+        "xref": 930,
+        "source": "Supplied PDF native image",
+        "page": 37
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20036,
+    "model": "G-Air",
+    "category": "Ceiling fans",
+    "sourcePage": 37,
+    "part": "ceiling",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      2950,
+      3299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-g-air-ceiling-fans.webp",
+        "width": 711,
+        "height": 415,
+        "xref": 895,
+        "source": "Supplied PDF native image",
+        "page": 37
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20037,
+    "model": "Air Breeze 400",
+    "category": "Ceiling fans",
+    "sourcePage": 38,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-breeze-400-ceiling-fans.webp",
+        "width": 717,
+        "height": 462,
+        "xref": 981,
+        "source": "Supplied PDF native image",
+        "page": 38
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20038,
+    "model": "Air Breeze 24",
+    "category": "Ceiling fans",
+    "sourcePage": 38,
+    "part": "ceiling",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      2699,
+      2899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-breeze-24-ceiling-fans.webp",
+        "width": 550,
+        "height": 281,
+        "xref": 983,
+        "source": "Supplied PDF native image",
+        "page": 38
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20039,
+    "model": "Air Breeze 36",
+    "category": "Ceiling fans",
+    "sourcePage": 39,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-breeze-36-ceiling-fans.webp",
+        "width": 735,
+        "height": 451,
+        "xref": 1005,
+        "source": "Supplied PDF native image",
+        "page": 39
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20040,
+    "model": "Air Breeze 56",
+    "category": "Ceiling fans",
+    "sourcePage": 39,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3200
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-breeze-56-ceiling-fans.webp",
+        "width": 765,
+        "height": 493,
+        "xref": 1035,
+        "source": "Supplied PDF native image",
+        "page": 39
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20041,
+    "model": "Air Wind Plus 400",
+    "category": "Ceiling fans",
+    "sourcePage": 40,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-wind-plus-400-ceiling-fans.webp",
+        "width": 754,
+        "height": 424,
+        "xref": 1062,
+        "source": "Supplied PDF native image",
+        "page": 40
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20042,
+    "model": "Air Sonic 650",
+    "category": "Ceiling fans",
+    "sourcePage": 40,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2850
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-sonic-650-ceiling-fans.webp",
+        "width": 726,
+        "height": 457,
+        "xref": 1070,
+        "source": "Supplied PDF native image",
+        "page": 40
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20043,
+    "model": "Wind Star 36",
+    "category": "Ceiling fans",
+    "sourcePage": 41,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-wind-star-36-ceiling-fans.webp",
+        "width": 717,
+        "height": 403,
+        "xref": 1099,
+        "source": "Supplied PDF native image",
+        "page": 41
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20044,
+    "model": "Wind Star 48",
+    "category": "Ceiling fans",
+    "sourcePage": 41,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-wind-star-48-ceiling-fans.webp",
+        "width": 755,
+        "height": 425,
+        "xref": 1101,
+        "source": "Supplied PDF native image",
+        "page": 41
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20045,
+    "model": "G-Breeze 400 HS",
+    "category": "Ceiling fans",
+    "sourcePage": 42,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2499
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-g-breeze-400-hs-ceiling-fans.webp",
+        "width": 743,
+        "height": 457,
+        "xref": 1147,
+        "source": "Supplied PDF native image",
+        "page": 42
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20046,
+    "model": "Air 400",
+    "category": "Ceiling fans",
+    "sourcePage": 42,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-400-ceiling-fans.webp",
+        "width": 758,
+        "height": 482,
+        "xref": 1151,
+        "source": "Supplied PDF native image",
+        "page": 42
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20047,
+    "model": "Air Star 48",
+    "category": "Ceiling fans",
+    "sourcePage": 43,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-star-48-ceiling-fans.webp",
+        "width": 722,
+        "height": 524,
+        "xref": 1201,
+        "source": "Supplied PDF native image",
+        "page": 43
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20048,
+    "model": "Air Star 36",
+    "category": "Ceiling fans",
+    "sourcePage": 43,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-star-36-ceiling-fans.webp",
+        "width": 752,
+        "height": 423,
+        "xref": 1229,
+        "source": "Supplied PDF native image",
+        "page": 43
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20049,
+    "model": "Speedy",
+    "category": "Ceiling fans",
+    "sourcePage": 44,
+    "part": "ceiling",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      2500,
+      2600
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-speedy-ceiling-fans.webp",
+        "width": 519,
+        "height": 369,
+        "xref": 1292,
+        "source": "Supplied PDF native image",
+        "page": 44
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20050,
+    "model": "Speedo",
+    "category": "Ceiling fans",
+    "sourcePage": 44,
+    "part": "ceiling",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2699
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-speedo-ceiling-fans.webp",
+        "width": 693,
+        "height": 390,
+        "xref": 1290,
+        "source": "Supplied PDF native image",
+        "page": 44
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20051,
+    "model": "Flex Interio",
+    "category": "Ventilation fans",
+    "sourcePage": 47,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2499
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-flex-interio-ventilation-fans.webp",
+        "width": 641,
+        "height": 641,
+        "xref": 1326,
+        "source": "Supplied PDF native image",
+        "page": 47
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20052,
+    "model": "Euphony",
+    "category": "Ventilation fans",
+    "sourcePage": 47,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      5500
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-euphony-ventilation-fans.webp",
+        "width": 600,
+        "height": 575,
+        "xref": 1332,
+        "source": "Supplied PDF native image",
+        "page": 47
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20053,
+    "model": "Aer Bold",
+    "category": "Ventilation fans",
+    "sourcePage": 48,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1800,
+      1925
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aer-bold-ventilation-fans.webp",
+        "width": 960,
+        "height": 960,
+        "xref": 1348,
+        "source": "Supplied PDF native image",
+        "page": 48
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20054,
+    "model": "Eco Air",
+    "category": "Ventilation fans",
+    "sourcePage": 49,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1799,
+      1999,
+      2099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-eco-air-ventilation-fans.webp",
+        "width": 495,
+        "height": 523,
+        "xref": 1373,
+        "source": "Supplied PDF native image",
+        "page": 49
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20055,
+    "model": "Eco Air NR",
+    "category": "Ventilation fans",
+    "sourcePage": 49,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1599,
+      1699,
+      1899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-eco-air-nr-ventilation-fans.webp",
+        "width": 549,
+        "height": 549,
+        "xref": 1389,
+        "source": "Supplied PDF native image",
+        "page": 49
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20056,
+    "model": "Eco Air HS Plus",
+    "category": "Ventilation fans",
+    "sourcePage": 50,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1999,
+      2199
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-eco-air-hs-plus-ventilation-fans.webp",
+        "width": 400,
+        "height": 435,
+        "xref": 1410,
+        "source": "Supplied PDF native image",
+        "page": 50
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20057,
+    "model": "Eco Air SP",
+    "category": "Ventilation fans",
+    "sourcePage": 50,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1799,
+      2099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-eco-air-sp-ventilation-fans.webp",
+        "width": 263,
+        "height": 315,
+        "xref": 1430,
+        "source": "Supplied PDF native image",
+        "page": 50
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20058,
+    "model": "Eco Air Secure",
+    "category": "Ventilation fans",
+    "sourcePage": 50,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1675,
+      2250,
+      2500
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-eco-air-secure-ventilation-fans.webp",
+        "width": 240,
+        "height": 269,
+        "xref": 1434,
+        "source": "Supplied PDF native image",
+        "page": 50
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20059,
+    "model": "Eco Air Sprint HS",
+    "category": "Ventilation fans",
+    "sourcePage": 51,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      2099,
+      2299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-eco-air-sprint-hs-ventilation-fans.webp",
+        "width": 448,
+        "height": 520,
+        "xref": 1453,
+        "source": "Supplied PDF native image",
+        "page": 51
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20060,
+    "model": "Fluro",
+    "category": "Ventilation fans",
+    "sourcePage": 51,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      2299,
+      2600
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-fluro-ventilation-fans.webp",
+        "width": 472,
+        "height": 580,
+        "xref": 1451,
+        "source": "Supplied PDF native image",
+        "page": 51
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20061,
+    "model": "Aero",
+    "category": "Ventilation fans",
+    "sourcePage": 52,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1699,
+      1799,
+      1999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aero-ventilation-fans.webp",
+        "width": 399,
+        "height": 545,
+        "xref": 1530,
+        "source": "Supplied PDF native image",
+        "page": 52
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20062,
+    "model": "Fresho",
+    "category": "Ventilation fans",
+    "sourcePage": 52,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1400,
+      1499,
+      1550
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-fresho-ventilation-fans.webp",
+        "width": 394,
+        "height": 473,
+        "xref": 1528,
+        "source": "Supplied PDF native image",
+        "page": 52
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20063,
+    "model": "Ventilo DC",
+    "category": "Ventilation fans",
+    "sourcePage": 53,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2699
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-ventilo-dc-ventilation-fans.webp",
+        "width": 252,
+        "height": 302,
+        "xref": 1539,
+        "source": "Supplied PDF native image",
+        "page": 53
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20064,
+    "model": "Ventilo",
+    "category": "Ventilation fans",
+    "sourcePage": 53,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1699,
+      2199
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-ventilo-ventilation-fans.webp",
+        "width": 362,
+        "height": 362,
+        "xref": 1547,
+        "source": "Supplied PDF native image",
+        "page": 53
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20065,
+    "model": "Fresh Air",
+    "category": "Ventilation fans",
+    "sourcePage": 53,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1350,
+      1550
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-fresh-air-ventilation-fans.webp",
+        "width": 509,
+        "height": 509,
+        "xref": 1553,
+        "source": "Supplied PDF native image",
+        "page": 53
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20066,
+    "model": "Afresh",
+    "category": "Ventilation fans",
+    "sourcePage": 54,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1699,
+      1799,
+      2099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-afresh-ventilation-fans.webp",
+        "width": 565,
+        "height": 538,
+        "xref": 1590,
+        "source": "Supplied PDF native image",
+        "page": 54
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20067,
+    "model": "Afresh SP",
+    "category": "Ventilation fans",
+    "sourcePage": 54,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1799,
+      2099,
+      2199
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-afresh-sp-ventilation-fans.webp",
+        "width": 420,
+        "height": 417,
+        "xref": 1592,
+        "source": "Supplied PDF native image",
+        "page": 54
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20068,
+    "model": "Fresho Pro",
+    "category": "Ventilation fans",
+    "sourcePage": 55,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      1799
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-fresho-pro-ventilation-fans.webp",
+        "width": 366,
+        "height": 381,
+        "xref": 1627,
+        "source": "Supplied PDF native image",
+        "page": 55
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20069,
+    "model": "Fresho Plus",
+    "category": "Ventilation fans",
+    "sourcePage": 55,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      1799
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-fresho-plus-ventilation-fans.webp",
+        "width": 373,
+        "height": 421,
+        "xref": 1625,
+        "source": "Supplied PDF native image",
+        "page": 55
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20070,
+    "model": "Moonlight",
+    "category": "Ventilation fans",
+    "sourcePage": 55,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3750
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-moonlight-ventilation-fans.webp",
+        "width": 418,
+        "height": 418,
+        "xref": 1647,
+        "source": "Supplied PDF native image",
+        "page": 55
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20071,
+    "model": "Air Fresh",
+    "category": "Ventilation fans",
+    "sourcePage": 55,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-fresh-ventilation-fans.webp",
+        "width": 374,
+        "height": 251,
+        "xref": 1651,
+        "source": "Supplied PDF native image",
+        "page": 55
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20072,
+    "model": "Lumiere",
+    "category": "Ventilation fans",
+    "sourcePage": 56,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      6000
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-lumiere-ventilation-fans.webp",
+        "width": 617,
+        "height": 617,
+        "xref": 1664,
+        "source": "Supplied PDF native image",
+        "page": 56
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20073,
+    "model": "Aero Glow",
+    "category": "Ventilation fans",
+    "sourcePage": 56,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      5000
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aero-glow-ventilation-fans.webp",
+        "width": 532,
+        "height": 362,
+        "xref": 1656,
+        "source": "Supplied PDF native image",
+        "page": 56
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20074,
+    "model": "Fresho Interio Pro",
+    "category": "Ventilation fans",
+    "sourcePage": 58,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      1899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-fresho-interio-pro-ventilation-fans.webp",
+        "width": 373,
+        "height": 393,
+        "xref": 1682,
+        "source": "Supplied PDF native image",
+        "page": 58
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20075,
+    "model": "Fresho Interio Plus",
+    "category": "Ventilation fans",
+    "sourcePage": 58,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      1899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-fresho-interio-plus-ventilation-fans.webp",
+        "width": 376,
+        "height": 427,
+        "xref": 1680,
+        "source": "Supplied PDF native image",
+        "page": 58
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20076,
+    "model": "Xenix",
+    "category": "Ventilation fans",
+    "sourcePage": 58,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      2099,
+      2449
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-xenix-ventilation-fans.webp",
+        "width": 421,
+        "height": 421,
+        "xref": 1696,
+        "source": "Supplied PDF native image",
+        "page": 58
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20077,
+    "model": "Xenix HS",
+    "category": "Ventilation fans",
+    "sourcePage": 58,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-xenix-hs-ventilation-fans.webp",
+        "width": 421,
+        "height": 421,
+        "xref": 1696,
+        "source": "Supplied PDF native image",
+        "page": 58
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20078,
+    "model": "Xenix Ultra HS",
+    "category": "Ventilation fans",
+    "sourcePage": 59,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-xenix-ultra-hs-ventilation-fans.webp",
+        "width": 346,
+        "height": 391,
+        "xref": 1725,
+        "source": "Supplied PDF native image",
+        "page": 59
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20079,
+    "model": "Xenix 2 Way",
+    "category": "Ventilation fans",
+    "sourcePage": 59,
+    "part": "ventilation",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2499
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-xenix-2-way-ventilation-fans.webp",
+        "width": 305,
+        "height": 317,
+        "xref": 1727,
+        "source": "Supplied PDF native image",
+        "page": 59
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20080,
+    "model": "Xenix Pro",
+    "category": "Ventilation fans",
+    "sourcePage": 59,
+    "part": "ventilation",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      2899,
+      3199
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-xenix-pro-ventilation-fans.webp",
+        "width": 435,
+        "height": 435,
+        "xref": 1723,
+        "source": "Supplied PDF native image",
+        "page": 59
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20081,
+    "model": "Airmate Pro",
+    "category": "Pedestal fans",
+    "sourcePage": 61,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      20299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-airmate-pro-pedestal-fans-official.webp",
+        "width": 1500,
+        "height": 1500,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/AIRMATPRO1Black.jpg?v=1780654907",
+        "productUrl": "https://store.gmmodular.com/products/gm-airmate-pro-pedestal-fan-with-remote-black",
+        "referenceTitle": "GM Airmate Pro Pedestal Fan with Remote (Black)"
+      },
+      {
+        "path": "/assets/gm-fans/gm-airmate-pro-pedestal-fans.webp",
+        "width": 806,
+        "height": 1145,
+        "xref": 1752,
+        "source": "Supplied PDF native image",
+        "page": 61
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20082,
+    "model": "Airmate",
+    "category": "Pedestal fans",
+    "sourcePage": 61,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      8990
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-airmate-pedestal-fans.webp",
+        "width": 306,
+        "height": 730,
+        "xref": 1740,
+        "source": "Supplied PDF native image",
+        "page": 61
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20083,
+    "model": "Zephyr",
+    "category": "Pedestal fans",
+    "sourcePage": 62,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      12000
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-zephyr-pedestal-fans.webp",
+        "width": 246,
+        "height": 615,
+        "xref": 1779,
+        "source": "Supplied PDF native image",
+        "page": 62
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20084,
+    "model": "Maestro 360",
+    "category": "Pedestal fans",
+    "sourcePage": 62,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      16000
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-maestro-360-pedestal-fans.webp",
+        "width": 344,
+        "height": 747,
+        "xref": 1767,
+        "source": "Supplied PDF native image",
+        "page": 62
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20085,
+    "model": "Allure",
+    "category": "Pedestal fans",
+    "sourcePage": 63,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      8099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-allure-pedestal-fans.webp",
+        "width": 262,
+        "height": 726,
+        "xref": 1796,
+        "source": "Supplied PDF native image",
+        "page": 63
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20086,
+    "model": "Livo SP-M",
+    "category": "Pedestal fans",
+    "sourcePage": 63,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      5000
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-livo-sp-m-pedestal-fans.webp",
+        "width": 267,
+        "height": 743,
+        "xref": 1792,
+        "source": "Supplied PDF native image",
+        "page": 63
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20087,
+    "model": "Bloom",
+    "category": "Pedestal fans",
+    "sourcePage": 64,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-bloom-pedestal-fans.webp",
+        "width": 314,
+        "height": 862,
+        "xref": 1819,
+        "source": "Supplied PDF native image",
+        "page": 64
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20088,
+    "model": "Bloom HS",
+    "category": "Pedestal fans",
+    "sourcePage": 64,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      5249
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-bloom-hs-pedestal-fans.webp",
+        "width": 377,
+        "height": 876,
+        "xref": 1831,
+        "source": "Supplied PDF native image",
+        "page": 64
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20089,
+    "model": "Livo Plus",
+    "category": "Pedestal fans",
+    "sourcePage": 65,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-livo-plus-pedestal-fans.webp",
+        "width": 365,
+        "height": 849,
+        "xref": 1855,
+        "source": "Supplied PDF native image",
+        "page": 65
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20090,
+    "model": "Bolt Plus HS",
+    "category": "Pedestal fans",
+    "sourcePage": 65,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      5299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-bolt-plus-hs-pedestal-fans.webp",
+        "width": 375,
+        "height": 845,
+        "xref": 1837,
+        "source": "Supplied PDF native image",
+        "page": 65
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20091,
+    "model": "Air Storm",
+    "category": "Pedestal fans",
+    "sourcePage": 66,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4499
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-storm-pedestal-fans.webp",
+        "width": 352,
+        "height": 845,
+        "xref": 1870,
+        "source": "Supplied PDF native image",
+        "page": 66
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20092,
+    "model": "Aer Sway",
+    "category": "Pedestal fans",
+    "sourcePage": 66,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3600
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aer-sway-pedestal-fans.webp",
+        "width": 342,
+        "height": 871,
+        "xref": 1902,
+        "source": "Supplied PDF native image",
+        "page": 66
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20093,
+    "model": "Aer Sway HS",
+    "category": "Pedestal fans",
+    "sourcePage": 67,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3700
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aer-sway-hs-pedestal-fans.webp",
+        "width": 350,
+        "height": 884,
+        "xref": 1927,
+        "source": "Supplied PDF native image",
+        "page": 67
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20094,
+    "model": "Air Burst ABS Premium",
+    "category": "Pedestal fans",
+    "sourcePage": 67,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      6300
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-burst-abs-premium-pedestal-fans.webp",
+        "width": 399,
+        "height": 813,
+        "xref": 1931,
+        "source": "Supplied PDF native image",
+        "page": 67
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20095,
+    "model": "Air Burst Premium",
+    "category": "Pedestal fans",
+    "sourcePage": 68,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      7000
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-burst-premium-pedestal-fans.webp",
+        "width": 307,
+        "height": 772,
+        "xref": 1936,
+        "source": "Supplied PDF native image",
+        "page": 68
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20096,
+    "model": "Air Burst S",
+    "category": "Pedestal fans",
+    "sourcePage": 68,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      6599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-burst-s-pedestal-fans.webp",
+        "width": 302,
+        "height": 766,
+        "xref": 1942,
+        "source": "Supplied PDF native image",
+        "page": 68
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20097,
+    "model": "Air Burst D",
+    "category": "Pedestal fans",
+    "sourcePage": 68,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      6599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-burst-d-pedestal-fans.webp",
+        "width": 302,
+        "height": 766,
+        "xref": 1942,
+        "source": "Supplied PDF native image",
+        "page": 68
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20098,
+    "model": "Typhoon Farrata",
+    "category": "Pedestal fans",
+    "sourcePage": 69,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      6099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-typhoon-farrata-pedestal-fans.webp",
+        "width": 318,
+        "height": 727,
+        "xref": 1956,
+        "source": "Supplied PDF native image",
+        "page": 69
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20099,
+    "model": "Tempest Oscillator Farrata",
+    "category": "Pedestal fans",
+    "sourcePage": 69,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      7599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-tempest-oscillator-farrata-pedestal-fans.webp",
+        "width": 315,
+        "height": 732,
+        "xref": 1948,
+        "source": "Supplied PDF native image",
+        "page": 69
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20100,
+    "model": "Tempest Farrata SP",
+    "category": "Pedestal fans",
+    "sourcePage": 70,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      6699
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-tempest-farrata-sp-pedestal-fans.webp",
+        "width": 315,
+        "height": 732,
+        "xref": 1972,
+        "source": "Supplied PDF native image",
+        "page": 70
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20101,
+    "model": "Air Blast Farrata D",
+    "category": "Pedestal fans",
+    "sourcePage": 70,
+    "part": "pedestal-wall-table",
+    "priceStatus": "confirmation-needed",
+    "reviewedMrps": [],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-blast-farrata-d-pedestal-fans.webp",
+        "width": 315,
+        "height": 732,
+        "xref": 1972,
+        "source": "Supplied PDF native image",
+        "page": 70
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20102,
+    "model": "Livo Five",
+    "category": "Wall fans",
+    "sourcePage": 72,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      5599
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-livo-five-wall-fans.webp",
+        "width": 496,
+        "height": 648,
+        "xref": 1983,
+        "source": "Supplied PDF native image",
+        "page": 72
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20103,
+    "model": "Livo SP-M",
+    "category": "Wall fans",
+    "sourcePage": 73,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4900
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-livo-sp-m-wall-fans.webp",
+        "width": 370,
+        "height": 558,
+        "xref": 2010,
+        "source": "Supplied PDF native image",
+        "page": 73
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20104,
+    "model": "Livo Plus",
+    "category": "Wall fans",
+    "sourcePage": 73,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-livo-plus-wall-fans.webp",
+        "width": 322,
+        "height": 676,
+        "xref": 1996,
+        "source": "Supplied PDF native image",
+        "page": 73
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20105,
+    "model": "Air Burst D",
+    "category": "Wall fans",
+    "sourcePage": 74,
+    "part": "pedestal-wall-table",
+    "priceStatus": "confirmation-needed",
+    "reviewedMrps": [],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-burst-d-wall-fans.webp",
+        "width": 384,
+        "height": 596,
+        "xref": 2022,
+        "source": "Supplied PDF native image",
+        "page": 74
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20106,
+    "model": "Bolt Plus",
+    "category": "Wall fans",
+    "sourcePage": 74,
+    "part": "pedestal-wall-table",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      4199,
+      4899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-bolt-plus-wall-fans.webp",
+        "width": 389,
+        "height": 622,
+        "xref": 2038,
+        "source": "Supplied PDF native image",
+        "page": 74
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20107,
+    "model": "Bloom",
+    "category": "Wall fans",
+    "sourcePage": 75,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-bloom-wall-fans.webp",
+        "width": 420,
+        "height": 647,
+        "xref": 2063,
+        "source": "Supplied PDF native image",
+        "page": 75
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20108,
+    "model": "Aer Sway",
+    "category": "Wall fans",
+    "sourcePage": 75,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2850
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aer-sway-wall-fans.webp",
+        "width": 607,
+        "height": 607,
+        "xref": 2061,
+        "source": "Supplied PDF native image",
+        "page": 75
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20109,
+    "model": "Bloom HS",
+    "category": "Wall fans",
+    "sourcePage": 76,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-bloom-hs-wall-fans.webp",
+        "width": 635,
+        "height": 635,
+        "xref": 2095,
+        "source": "Supplied PDF native image",
+        "page": 76
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20110,
+    "model": "Aer Sway HS",
+    "category": "Wall fans",
+    "sourcePage": 76,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3200
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aer-sway-hs-wall-fans.webp",
+        "width": 628,
+        "height": 628,
+        "xref": 2083,
+        "source": "Supplied PDF native image",
+        "page": 76
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20111,
+    "model": "Bloom",
+    "category": "Table fans",
+    "sourcePage": 78,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-bloom-table-fans.webp",
+        "width": 388,
+        "height": 557,
+        "xref": 2103,
+        "source": "Supplied PDF native image",
+        "page": 78
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20112,
+    "model": "Livo Plus",
+    "category": "Table fans",
+    "sourcePage": 79,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-livo-plus-table-fans.webp",
+        "width": 334,
+        "height": 548,
+        "xref": 2121,
+        "source": "Supplied PDF native image",
+        "page": 79
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20113,
+    "model": "Aer Sway",
+    "category": "Table fans",
+    "sourcePage": 79,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2650
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aer-sway-table-fans.webp",
+        "width": 510,
+        "height": 510,
+        "xref": 2145,
+        "source": "Supplied PDF native image",
+        "page": 79
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20114,
+    "model": "Bloom HS",
+    "category": "Table fans",
+    "sourcePage": 80,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4699
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-bloom-hs-table-fans.webp",
+        "width": 544,
+        "height": 544,
+        "xref": 2165,
+        "source": "Supplied PDF native image",
+        "page": 80
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20115,
+    "model": "Aer Sway HS",
+    "category": "Table fans",
+    "sourcePage": 80,
+    "part": "pedestal-wall-table",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3000
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aer-sway-hs-table-fans.webp",
+        "width": 580,
+        "height": 580,
+        "xref": 2163,
+        "source": "Supplied PDF native image",
+        "page": 80
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20116,
+    "model": "Air Spin",
+    "category": "Personal fans",
+    "sourcePage": 82,
+    "part": "personal-industrial",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3400
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-spin-personal-fans.webp",
+        "width": 303,
+        "height": 303,
+        "xref": 2171,
+        "source": "Supplied PDF native image",
+        "page": 82
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20117,
+    "model": "Cabi Air",
+    "category": "Personal fans",
+    "sourcePage": 82,
+    "part": "personal-industrial",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-cabi-air-personal-fans.webp",
+        "width": 269,
+        "height": 273,
+        "xref": 2177,
+        "source": "Supplied PDF native image",
+        "page": 82
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20118,
+    "model": "Cabin Air",
+    "category": "Personal fans",
+    "sourcePage": 82,
+    "part": "personal-industrial",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-cabin-air-personal-fans.webp",
+        "width": 269,
+        "height": 273,
+        "xref": 2177,
+        "source": "Supplied PDF native image",
+        "page": 82
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20119,
+    "model": "Quadrangle Pro",
+    "category": "Personal fans",
+    "sourcePage": 82,
+    "part": "personal-industrial",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      8299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-quadrangle-pro-personal-fans.webp",
+        "width": 719,
+        "height": 326,
+        "xref": 2191,
+        "source": "Supplied PDF native image",
+        "page": 82
+      }
+    ],
+    "technicalDispute": true
+  },
+  {
+    "id": 20120,
+    "model": "Blizzard",
+    "category": "Personal fans",
+    "sourcePage": 83,
+    "part": "personal-industrial",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3099
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-blizzard-personal-fans.webp",
+        "width": 631,
+        "height": 631,
+        "xref": 2195,
+        "source": "Supplied PDF native image",
+        "page": 83
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20121,
+    "model": "Air Buddy",
+    "category": "Personal fans",
+    "sourcePage": 84,
+    "part": "personal-industrial",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-buddy-personal-fans.webp",
+        "width": 312,
+        "height": 312,
+        "xref": 2237,
+        "source": "Supplied PDF native image",
+        "page": 84
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20122,
+    "model": "Air Buddy Pro",
+    "category": "Personal fans",
+    "sourcePage": 84,
+    "part": "personal-industrial",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      3899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-buddy-pro-personal-fans.webp",
+        "width": 306,
+        "height": 306,
+        "xref": 2235,
+        "source": "Supplied PDF native image",
+        "page": 84
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20123,
+    "model": "Air Buddy Max",
+    "category": "Personal fans",
+    "sourcePage": 84,
+    "part": "personal-industrial",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      4199
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-air-buddy-max-personal-fans.webp",
+        "width": 260,
+        "height": 342,
+        "xref": 2209,
+        "source": "Supplied PDF native image",
+        "page": 84
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20124,
+    "model": "Dynamo HS",
+    "category": "Personal fans",
+    "sourcePage": 84,
+    "part": "personal-industrial",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      2300
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-dynamo-hs-personal-fans.webp",
+        "width": 219,
+        "height": 270,
+        "xref": 2239,
+        "source": "Supplied PDF native image",
+        "page": 84
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20125,
+    "model": "Dynamite Pedestal",
+    "category": "Industrial fans",
+    "sourcePage": 86,
+    "part": "personal-industrial",
+    "priceStatus": "confirmation-needed",
+    "reviewedMrps": [],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-dynamite-pedestal-industrial-fans.webp",
+        "width": 683,
+        "height": 1026,
+        "xref": 2245,
+        "source": "Supplied PDF native image",
+        "page": 86
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20126,
+    "model": "Dynamite Wall",
+    "category": "Industrial fans",
+    "sourcePage": 86,
+    "part": "personal-industrial",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      12799,
+      16299,
+      19299
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-dynamite-wall-industrial-fans.webp",
+        "width": 258,
+        "height": 430,
+        "xref": 2271,
+        "source": "Supplied PDF native image",
+        "page": 86
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20127,
+    "model": "Xenix R",
+    "category": "Industrial fans",
+    "sourcePage": 86,
+    "part": "personal-industrial",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      5199,
+      6199,
+      8699,
+      20999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-xenix-r-industrial-fans.webp",
+        "width": 294,
+        "height": 286,
+        "xref": 2253,
+        "source": "Supplied PDF native image",
+        "page": 86
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20128,
+    "model": "Evon",
+    "category": "Dry & steam irons",
+    "sourcePage": 90,
+    "part": "appliances",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      949
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-evon-dry-steam-irons.webp",
+        "width": 693,
+        "height": 693,
+        "xref": 2305,
+        "source": "Supplied PDF native image",
+        "page": 90
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20129,
+    "model": "Artin",
+    "category": "Dry & steam irons",
+    "sourcePage": 90,
+    "part": "appliances",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      990
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-artin-dry-steam-irons-official.webp",
+        "width": 1500,
+        "height": 1800,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/artin5Green.jpg?v=1791399122",
+        "productUrl": "https://store.gmmodular.com/products/artin-iron",
+        "referenceTitle": "Artin – Iron"
+      },
+      {
+        "path": "/assets/gm-fans/gm-artin-dry-steam-irons.webp",
+        "width": 552,
+        "height": 559,
+        "xref": 2303,
+        "source": "Supplied PDF native image",
+        "page": 90
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20130,
+    "model": "Alpha",
+    "category": "Dry & steam irons",
+    "sourcePage": 91,
+    "part": "appliances",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      1199
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-alpha-dry-steam-irons.webp",
+        "width": 794,
+        "height": 657,
+        "xref": 2310,
+        "source": "Supplied PDF native image",
+        "page": 91
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20131,
+    "model": "G-Cruise",
+    "category": "Dry & steam irons",
+    "sourcePage": 91,
+    "part": "appliances",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      1390
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-g-cruise-dry-steam-irons-official.webp",
+        "width": 1500,
+        "height": 1500,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/G-Cruise-1copy.jpg?v=1749632757",
+        "productUrl": "https://store.gmmodular.com/products/g-cruise-1000-watt-dry-iron-red",
+        "referenceTitle": "G-Cruise Dry Iron 1000W - Fast Heating (RED)"
+      },
+      {
+        "path": "/assets/gm-fans/gm-g-cruise-dry-steam-irons.webp",
+        "width": 794,
+        "height": 637,
+        "xref": 2312,
+        "source": "Supplied PDF native image",
+        "page": 91
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20132,
+    "model": "G-Wave",
+    "category": "Dry & steam irons",
+    "sourcePage": 92,
+    "part": "appliances",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      1490
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-g-wave-dry-steam-irons-official.webp",
+        "width": 1500,
+        "height": 1500,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/G-Wave-1red.jpg?v=1749632150",
+        "productUrl": "https://store.gmmodular.com/products/g-wave-1000-watt-dry-iron-red",
+        "referenceTitle": "G-Wave 1000 Watt Dry Iron (Red) - Overheat Protection"
+      },
+      {
+        "path": "/assets/gm-fans/gm-g-wave-dry-steam-irons.webp",
+        "width": 768,
+        "height": 768,
+        "xref": 2335,
+        "source": "Supplied PDF native image",
+        "page": 92
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20133,
+    "model": "Orca",
+    "category": "Dry & steam irons",
+    "sourcePage": 92,
+    "part": "appliances",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      1590
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-orca-dry-steam-irons-official.webp",
+        "width": 1280,
+        "height": 1280,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/OrcaRed.jpg?v=1749632443",
+        "productUrl": "https://store.gmmodular.com/products/orca-1100-watt-dry-iron-red",
+        "referenceTitle": "ORCA 1100 WATT DRY IRON (RED) - Overheat protection"
+      },
+      {
+        "path": "/assets/gm-fans/gm-orca-dry-steam-irons.webp",
+        "width": 629,
+        "height": 537,
+        "xref": 2325,
+        "source": "Supplied PDF native image",
+        "page": 92
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20134,
+    "model": "Ferro",
+    "category": "Dry & steam irons",
+    "sourcePage": 93,
+    "part": "appliances",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      1990
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-ferro-dry-steam-irons-official.webp",
+        "width": 1500,
+        "height": 1500,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/Ferro-1copy.jpg?v=1749632853",
+        "productUrl": "https://store.gmmodular.com/products/ferro-1200-watt-heavyweight-dry-iron-or",
+        "referenceTitle": "Ferro 1200 Watt Heavyweight Dry Iron - Overheat Protection"
+      },
+      {
+        "path": "/assets/gm-fans/gm-ferro-dry-steam-irons.webp",
+        "width": 561,
+        "height": 493,
+        "xref": 2348,
+        "source": "Supplied PDF native image",
+        "page": 93
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20135,
+    "model": "G-Swift",
+    "category": "Dry & steam irons",
+    "sourcePage": 93,
+    "part": "appliances",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      1899
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-g-swift-dry-steam-irons.webp",
+        "width": 591,
+        "height": 591,
+        "xref": 2346,
+        "source": "Supplied PDF native image",
+        "page": 93
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20136,
+    "model": "Rix",
+    "category": "Storage water heaters",
+    "sourcePage": 97,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      16900,
+      18500,
+      20950
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-rix-storage-water-heaters.webp",
+        "width": 443,
+        "height": 504,
+        "xref": 2392,
+        "source": "Supplied PDF native image",
+        "page": 97
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20137,
+    "model": "Nue Plus",
+    "category": "Storage water heaters",
+    "sourcePage": 97,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      13500,
+      15895,
+      16990,
+      18995
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-nue-plus-storage-water-heaters.webp",
+        "width": 518,
+        "height": 518,
+        "xref": 2390,
+        "source": "Supplied PDF native image",
+        "page": 97
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20138,
+    "model": "Aeris Plus",
+    "category": "Storage water heaters",
+    "sourcePage": 98,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      10990,
+      14800,
+      15750,
+      17900,
+      24250,
+      27790
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-aeris-plus-storage-water-heaters.webp",
+        "width": 384,
+        "height": 546,
+        "xref": 2402,
+        "source": "Supplied PDF native image",
+        "page": 98
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20139,
+    "model": "Oro Plus",
+    "category": "Storage water heaters",
+    "sourcePage": 98,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      13000,
+      13990,
+      15500
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-oro-plus-storage-water-heaters.webp",
+        "width": 328,
+        "height": 493,
+        "xref": 2400,
+        "source": "Supplied PDF native image",
+        "page": 98
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20140,
+    "model": "Numo",
+    "category": "Storage water heaters",
+    "sourcePage": 99,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      16990,
+      19990
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-numo-storage-water-heaters.webp",
+        "width": 538,
+        "height": 431,
+        "xref": 2434,
+        "source": "Supplied PDF native image",
+        "page": 99
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20141,
+    "model": "Oro",
+    "category": "Storage water heaters",
+    "sourcePage": 99,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      12500,
+      13490,
+      15000,
+      22990,
+      25999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-oro-storage-water-heaters.webp",
+        "width": 520,
+        "height": 545,
+        "xref": 2426,
+        "source": "Supplied PDF native image",
+        "page": 99
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20142,
+    "model": "Zesty",
+    "category": "Instant water heaters",
+    "sourcePage": 100,
+    "part": "appliances",
+    "priceStatus": "single-reference",
+    "reviewedMrps": [
+      14990
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-zesty-instant-water-heaters.webp",
+        "width": 396,
+        "height": 584,
+        "xref": 2453,
+        "source": "Supplied PDF native image",
+        "page": 100
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20143,
+    "model": "Capeo",
+    "category": "Instant water heaters",
+    "sourcePage": 100,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      4249,
+      4749,
+      5749
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-capeo-instant-water-heaters.webp",
+        "width": 573,
+        "height": 670,
+        "xref": 2458,
+        "source": "Supplied PDF native image",
+        "page": 100
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20144,
+    "model": "Kipi",
+    "category": "Instant water heaters",
+    "sourcePage": 101,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      4490,
+      4990
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-kipi-instant-water-heaters.webp",
+        "width": 513,
+        "height": 746,
+        "xref": 2465,
+        "source": "Supplied PDF native image",
+        "page": 101
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20145,
+    "model": "Quix",
+    "category": "Instant water heaters",
+    "sourcePage": 101,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      5590,
+      5890
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-quix-instant-water-heaters.webp",
+        "width": 639,
+        "height": 639,
+        "xref": 2476,
+        "source": "Supplied PDF native image",
+        "page": 101
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20146,
+    "model": "Kalp",
+    "category": "Instant water heaters",
+    "sourcePage": 102,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      5289,
+      6689
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-kalp-instant-water-heaters-official.webp",
+        "width": 1500,
+        "height": 1800,
+        "source": "https://cdn.shopify.com/s/files/1/0557/7611/6905/files/KALP-1copy.jpg?v=1791398599",
+        "productUrl": "https://store.gmmodular.com/products/kalp-instant-geyser-3ltr",
+        "referenceTitle": "Kalp – Instant Geyser (3 Litre)"
+      },
+      {
+        "path": "/assets/gm-fans/gm-kalp-instant-water-heaters.webp",
+        "width": 612,
+        "height": 612,
+        "xref": 2484,
+        "source": "Supplied PDF native image",
+        "page": 102
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20147,
+    "model": "HotPro",
+    "category": "Immersion heaters",
+    "sourcePage": 102,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      850,
+      925
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-hotpro-immersion-heaters.webp",
+        "width": 149,
+        "height": 727,
+        "xref": 2490,
+        "source": "Supplied PDF native image",
+        "page": 102
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20148,
+    "model": "HotPro Forge",
+    "category": "Immersion heaters",
+    "sourcePage": 103,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      899,
+      949,
+      999
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-hotpro-forge-immersion-heaters.webp",
+        "width": 231,
+        "height": 832,
+        "xref": 2502,
+        "source": "Supplied PDF native image",
+        "page": 103
+      }
+    ],
+    "technicalDispute": false
+  },
+  {
+    "id": 20149,
+    "model": "HotPro Steady",
+    "category": "Immersion heaters",
+    "sourcePage": 103,
+    "part": "appliances",
+    "priceStatus": "varies-by-selection",
+    "reviewedMrps": [
+      1049,
+      1099,
+      1149
+    ],
+    "images": [
+      {
+        "path": "/assets/gm-fans/gm-hotpro-steady-immersion-heaters.webp",
+        "width": 281,
+        "height": 881,
+        "xref": 2516,
+        "source": "Supplied PDF native image",
+        "page": 103
+      }
+    ],
+    "technicalDispute": false
+  }
+]
