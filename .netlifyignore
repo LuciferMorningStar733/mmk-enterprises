@@ -1,0 +1,12 @@
+.git/
+.sites-runtime/
+.wrangler/
+.netlify/
+node_modules/
+dist/
+outputs/
+tests/
+docs/
+.env*
+.dev.vars*
+data/
