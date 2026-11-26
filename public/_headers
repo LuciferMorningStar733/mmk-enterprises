@@ -4,4 +4,24 @@
   Cross-Origin-Resource-Policy: same-origin
   X-DNS-Prefetch-Control: off
   X-Permitted-Cross-Domain-Policies: none
+
+/admin
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/orders
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/preview-info
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/preview-mobile
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/api/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/media/*
   X-Robots-Tag: noindex, nofollow, noarchive
