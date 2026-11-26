@@ -6,14 +6,14 @@
 - [x] Install pinned dependencies (`corepack pnpm install --frozen-lockfile`)
 - [x] Run baseline regression suite (`35/35` passing)
 - [x] Record baseline `tsc --noEmit` status (9 pre-existing errors in `lib/store-api.ts`)
-- [ ] Initialize Git repository with baseline commit
-- [ ] Verify `corepack pnpm build`
-- [ ] Apply local D1 migrations in journal order (`0000`–`0005`) and verify local dev server
+- [x] Initialize Git repository with baseline commit
+- [x] Verify `corepack pnpm build`
+- [x] Apply local D1 migrations in journal order (`0000`–`0005`) and verify local dev server
 
 ## P1 — Concrete Blockers
-- [ ] Fix `lib/store-api.ts` TypeScript errors (`tsc --noEmit` clean)
-- [ ] Fix Google indexing blockers (`app/store.html` meta robots + `lib/security.ts` `X-Robots-Tag` split for public vs admin/private routes + `lib/page-shell.ts`)
-- [ ] Add initial server-rendered product metadata/content for `/products/[slug]` (SEO-03)
+- [x] Fix `lib/store-api.ts` TypeScript errors (`tsc --noEmit` clean)
+- [x] Fix Google indexing blockers (`app/store.html` meta robots + `lib/security.ts` `X-Robots-Tag` split for public vs admin/private routes + `lib/page-shell.ts`)
+- [x] Add initial server-rendered product metadata/content for `/products/[slug]` (SEO-03) and dynamic `/robots.txt` + `/sitemap.xml`
 - [ ] Verify mobile/accessibility/390px layout on local dev
 
 ## P2 — Daily Administration & Independent Owner Auth

@@ -29,7 +29,7 @@ const worker = {
       const assets=(env as Cloudflare.Env & {ASSETS?:Fetcher}).ASSETS;
       // Apply the response policy when the host routes assets through the Worker.
       // Some managed hosts serve them first and do not forward custom headers.
-      const staticPath=/^\/(?:assets|fonts|vendor)\//.test(path)||/^\/(?:store|theme|switch-builder|switch-builder-model|scene|admin|manager|manager-auth|website-editor|atelier)\.(?:css|js)$/.test(path)||/^\/(?:favicon|fan-poster|table-poster)\.svg$/.test(path)||/^\/catalogues\/(?:gmagic-oct-2026|gm-fans-aug-2026-(?:signature|ceiling|ventilation|pedestal-wall-table|personal-industrial|appliances|reference))\.pdf$/.test(path)||path==='/robots.txt';
+      const staticPath=/^\/(?:assets|fonts|vendor)\//.test(path)||/^\/(?:store|theme|switch-builder|switch-builder-model|scene|admin|manager|manager-auth|website-editor|atelier)\.(?:css|js)$/.test(path)||/^\/(?:favicon|fan-poster|table-poster)\.svg$/.test(path)||/^\/catalogues\/(?:gmagic-oct-2026|gm-fans-aug-2026-(?:signature|ceiling|ventilation|pedestal-wall-table|personal-industrial|appliances|reference))\.pdf$/.test(path);
       if(assets&&staticPath&&['GET','HEAD'].includes(request.method))return hardenResponse(request,await assets.fetch(request));
       return hardenResponse(request,await handler.fetch(request, env, ctx));
     });

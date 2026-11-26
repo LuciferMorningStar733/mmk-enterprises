@@ -177,7 +177,7 @@ export async function handle(req: Request) {
         }
         if(path.startsWith('/api/admin/catalogues')){const result=await handleCatalogues(req,settings(),db(),admin,allProducts,body,response);if(result)return result}
         if (path === '/api/config' && req.method === 'GET') {
-            return response({catalogues:(await catalogueDocuments(db())).filter(doc=>doc.published).map(({id,title,brand,url,section,collection,originalFirstPage,originalLastPage})=>({id,title,brand,url,...(collection?{section,collection,originalFirstPage,originalLastPage}:{})})), business: { ...Object.fromEntries(Object.keys(presentationDefaults).map(key=>[key,business[key]])), name: business.name, city: business.city, address: business.address, phone: business.phone, whatsapp: business.whatsapp, email: business.email, shippingPolicy: business.shippingPolicy, returnsPolicy: business.returnsPolicy, privacyContact: business.privacyContact, about: business.about, terms: business.terms, retentionPolicy: business.retentionPolicy }, payments: ready(catalogue, business), products: catalogue.map(({ revision, inventoryVersion, persisted, ...p }) => ({ ...p, image: p.image.startsWith('/') ? p.image : '/' + p.image })), shippingPaise: business.shippingPaise, shippingConfigured: business.shippingConfigured, taxConfirmed: business.taxConfirmed, pricesIncludeTax: business.pricesIncludeTax, pricesConfirmed: catalogue.every(p => p.approvedForSale) });
+            return response({catalogues:(await catalogueDocuments(db())).filter((doc:any)=>doc.published).map((doc:any)=>({id:doc.id,title:doc.title,brand:doc.brand,url:doc.url,...(doc.collection?{section:doc.section,collection:doc.collection,originalFirstPage:doc.originalFirstPage,originalLastPage:doc.originalLastPage}:{})})), business: { ...Object.fromEntries(Object.keys(presentationDefaults).map(key=>[key,business[key]])), name: business.name, city: business.city, address: business.address, phone: business.phone, whatsapp: business.whatsapp, email: business.email, shippingPolicy: business.shippingPolicy, returnsPolicy: business.returnsPolicy, privacyContact: business.privacyContact, about: business.about, terms: business.terms, retentionPolicy: business.retentionPolicy }, payments: ready(catalogue, business), products: catalogue.map(({ revision, inventoryVersion, persisted, ...p }) => ({ ...p, image: p.image.startsWith('/') ? p.image : '/' + p.image })), shippingPaise: business.shippingPaise, shippingConfigured: business.shippingConfigured, taxConfirmed: business.taxConfirmed, pricesIncludeTax: business.pricesIncludeTax, pricesConfirmed: catalogue.every(p => p.approvedForSale) });
         }
         if (path === '/api/admin/products' && req.method === 'GET')
             return response({ products: allProducts });
@@ -255,7 +255,10 @@ export async function handle(req: Request) {
                 bytes.set(c, offset);
                 offset += c.length;
             }
-            const photo = sanitizeImage(bytes, req.headers.get('content-type')), key = crypto.randomUUID() + '.' + photo.ext;
+            const photo = sanitizeImage(bytes, req.headers.get('content-type'));
+            if (!photo)
+                throw new InputError('Use a complete, non-animated JPEG, PNG or WebP photo.');
+            const key = crypto.randomUUID() + '.' + photo.ext;
             await settings().BUCKET.put(key, photo.bytes, { httpMetadata: { contentType: photo.type, cacheControl: 'private, no-store' } });
             return response({ url: '/media/' + key, width: photo.width, height: photo.height });
         }
