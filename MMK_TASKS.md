@@ -19,7 +19,7 @@
 ## P2 — Daily Administration & Independent Owner Auth
 - [x] Design & implement independent owner authentication (no spoofable `oai-authenticated-*` headers; atomic single-owner bootstrap via `STORE_OWNER_BOOTSTRAP_SECRET`)
 - [x] Audit & update `.env.example` completeness (`STORE_DATA_ENCRYPTION_KEY`, `STORE_HOSTED_AUTH`, `STORE_OWNER_BOOTSTRAP_SECRET`)
-- [ ] Write `docs/OWNER_RUNBOOK.md` and `docs/DAD_MANAGER_GUIDE.md` after final UI/hosting changes
+- [x] Write `docs/OWNER_RUNBOOK.md` and `docs/DAD_MANAGER_GUIDE.md`
 
 ## P3 — Quotations & Catalogue Usability
 - [x] Dedicated item-name/model/SKU autocomplete (`#searchSuggestions` ARIA combobox in `app/store.html` + `public/store.js`)
@@ -30,7 +30,8 @@
 ## P4 — Affordable Hosting Proof (<= INR 159/month)
 - [x] Benchmark PBKDF2 600k iterations (`1126 ms` hash / `1215 ms` verify) vs Cloudflare Workers Free 10 ms CPU budget
 - [x] Compare verified month-by-month plans <= INR 159 incl. tax (`docs/ARCHITECTURE.md`)
-- [ ] Prepare portable staging build, backup/restore test, and DNS cutover plan
+- [x] Create portable Turso/libSQL & S3/R2 adapters (`lib/portable-db.mjs`, `lib/portable-r2.mjs`) and live-override importer (`scripts/import-live-overrides.mjs`)
+- [ ] Deploy staging build to Netlify + Turso + R2 and run backup/restore + DNS cutover plan
 
 ## P5/P6 — Razorpay TEST & Approved LIVE Release
 - [ ] Real Razorpay TEST transaction & webhook acceptance (secrets configured by owner)
