@@ -17,8 +17,9 @@
 - [ ] Verify mobile/accessibility/390px layout on local dev
 
 ## P2 — Daily Administration & Independent Owner Auth
-- [ ] Design & implement independent owner authentication (no spoofable `oai-authenticated-*` headers)
-- [ ] Audit & verify Dad's manual product/PDF/settings workflows and `.env.example` completeness (`STORE_DATA_ENCRYPTION_KEY`)
+- [x] Design & implement independent owner authentication (no spoofable `oai-authenticated-*` headers; atomic single-owner bootstrap via `STORE_OWNER_BOOTSTRAP_SECRET`)
+- [x] Audit & update `.env.example` completeness (`STORE_DATA_ENCRYPTION_KEY`, `STORE_HOSTED_AUTH`, `STORE_OWNER_BOOTSTRAP_SECRET`)
+- [ ] Write `docs/OWNER_RUNBOOK.md` and `docs/DAD_MANAGER_GUIDE.md` after final UI/hosting changes
 
 ## P3 — Quotations & Catalogue Usability
 - [ ] Dedicated item-name/model/SKU autocomplete

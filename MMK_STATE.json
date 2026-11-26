@@ -6,7 +6,7 @@
   "sourceArchiveSha256": "7fcb4d4d2d6c6f45c2487021e5f9c473be5478876aaa8e01e1cc654e3651da2f",
   "sourceSnapshot": "d7c7fc04ad3e5f7f6d0e3f608f4c20b716c883f6",
   "version": 19,
-  "phase": "P1_BLOCKERS",
+  "phase": "P4_HOSTING_AND_P3_QUOTATIONS",
   "runtime": {
     "os": "Windows",
     "node": "v24.19.0",
@@ -30,7 +30,7 @@
   "baselineChecks": {
     "date": "2026-11-26",
     "pnpmInstallFrozenLockfile": "passed (262 packages, 30.4s)",
-    "testsSuite": "passed (35/35 in tests/*.test.mjs)",
+    "testsSuite": "passed (36/36 in tests/*.test.mjs)",
     "tscNoEmit": "passed (0 errors)",
     "localBuild": "passed (corepack pnpm build -> dist/server/wrangler.json + dist/server/index.js)",
     "localMigrations": "passed (0000-0005 applied to .wrangler/state; 11 tables verified)"
@@ -46,9 +46,11 @@
     "P1-01_FIX_TSC",
     "P1-02_SEO_NOINDEX_SPLIT",
     "P1-03_SSR_PRODUCT_META",
-    "P1-04_ROBOTS_SITEMAP"
+    "P1-04_ROBOTS_SITEMAP",
+    "P2-01_INDEPENDENT_OWNER_AUTH",
+    "P2-02_ENV_EXAMPLE_AUDIT"
   ],
-  "currentTask": "P2_ADMIN_AND_INDEPENDENT_OWNER_AUTH",
+  "currentTask": "P4_HOSTING_COST_AND_CPU_PROOF",
   "liveCheckAddendum": {
     "checkedAt": "2026-11-26",
     "ordersCount": 0,

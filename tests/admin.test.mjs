@@ -20,7 +20,7 @@ test('manual admin lifecycle enforces invitations, roles, CSRF, publishing, reco
  for(const entry of JSON.parse(readFileSync(new URL('../drizzle/meta/_journal.json',import.meta.url))).entries)sqlite.exec(readFileSync(new URL('../drizzle/'+entry.tag+'.sql',import.meta.url),'utf8'));
  class Statement{constructor(sql,args=[]){this.sql=sql;this.args=args}bind(...args){return new Statement(this.sql,args)}async first(){return sqlite.prepare(this.sql).get(...this.args)||null}async all(){return{results:sqlite.prepare(this.sql).all(...this.args)}}async run(){return sqlite.prepare(this.sql).run(...this.args)}}
  const db={prepare:sql=>new Statement(sql),batch:async list=>{sqlite.exec('BEGIN');try{const r=[];for(const s of list)r.push(await s.run());sqlite.exec('COMMIT');return r}catch(e){sqlite.exec('ROLLBACK');throw e}}};
- const files=new Map(),env={DB:db,STORE_OWNER_USER_ID:'test-owner',STORE_LIVE_ENABLED:'false',BUCKET:{put:async(key,bytes)=>{files.set(key,bytes)},get:async key=>files.has(key)?{body:files.get(key)}:null}};
+ const files=new Map(),env={DB:db,STORE_HOSTED_AUTH:'chatgpt',STORE_OWNER_USER_ID:'test-owner',STORE_LIVE_ENABLED:'false',BUCKET:{put:async(key,bytes)=>{files.set(key,bytes)},get:async key=>files.has(key)?{body:files.get(key)}:null}};
  globalThis.__mmkAdminEnv=env;globalThis.__mmkAdminCatalogue=JSON.parse(readFileSync(new URL('../catalogue.json',import.meta.url)));globalThis.__mmkAdminBusiness=JSON.parse(readFileSync(new URL('../business.json',import.meta.url)));
  let source=readFileSync(new URL('../lib/store-api.ts',import.meta.url),'utf8').replace("import { env } from 'cloudflare:workers';","const env=globalThis.__mmkAdminEnv;").replace("import fallbackCatalogue from '../catalogue.json';","const fallbackCatalogue=globalThis.__mmkAdminCatalogue;").replace("import fallbackBusiness from '../business.json';","const fallbackBusiness=globalThis.__mmkAdminBusiness;").replace("import { securityHeaders } from './security';","const securityHeaders={'X-Content-Type-Options':'nosniff'};").replace(/'\.\/(payment-core|session|image-validation|customer-vault|admin-auth|catalogue-docs|website-editor)\.mjs'/g,(_,name)=>JSON.stringify(new URL('../lib/'+name+'.mjs',import.meta.url).href));
  mkdirSync(new URL('../outputs',import.meta.url),{recursive:true});const generated=new URL('../outputs/admin-api-test.mjs',import.meta.url);writeFileSync(generated,ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText);const{handle}=await import(generated.href);
@@ -126,4 +126,52 @@ test('Escape on a fresh confirmation cannot reuse a previous accepted dialog res
  const context=vm.createContext({$:()=>dialog,E:value=>String(value)});vm.runInContext(source.slice(node.pos,node.end),context);
  const first=vm.runInContext("confirmAction('Hide product?','Review this change.','Hide')",context);assert.equal(dialog.returnValue,'');dialog.close('confirm');assert.equal(await first,true);
  const second=vm.runInContext("confirmAction('Disable account?','Review this change.','Disable')",context);assert.equal(dialog.returnValue,'');dialog.close();assert.equal(await second,false);
+});
+
+test('independent owner bootstrap rejects spoofed ChatGPT headers, enforces single owner, and blocks manager escalation',async()=>{
+ const sqlite=new DatabaseSync(':memory:');
+ for(const entry of JSON.parse(readFileSync(new URL('../drizzle/meta/_journal.json',import.meta.url))).entries)sqlite.exec(readFileSync(new URL('../drizzle/'+entry.tag+'.sql',import.meta.url),'utf8'));
+ class Statement{constructor(sql,args=[]){this.sql=sql;this.args=args}bind(...args){return new Statement(this.sql,args)}async first(){return sqlite.prepare(this.sql).get(...this.args)||null}async all(){return{results:sqlite.prepare(this.sql).all(...this.args)}}async run(){return sqlite.prepare(this.sql).run(...this.args)}}
+ const db={prepare:sql=>new Statement(sql),batch:async list=>{sqlite.exec('BEGIN');try{const r=[];for(const s of list)r.push(await s.run());sqlite.exec('COMMIT');return r}catch(e){sqlite.exec('ROLLBACK');throw e}}};
+ const secret='independent-bootstrap-secret-32chars-minimum';
+ const env={DB:db,STORE_HOSTED_AUTH:'independent',STORE_OWNER_USER_ID:'spoofed-id',STORE_OWNER_EMAIL:'owner@example.test',STORE_OWNER_BOOTSTRAP_SECRET:secret,STORE_LIVE_ENABLED:'false'};
+ globalThis.__mmkAdminEnv=env;globalThis.__mmkAdminCatalogue=JSON.parse(readFileSync(new URL('../catalogue.json',import.meta.url)));globalThis.__mmkAdminBusiness=JSON.parse(readFileSync(new URL('../business.json',import.meta.url)));
+ const generated=new URL('../outputs/admin-api-test.mjs',import.meta.url);
+ const{handle}=await import(generated.href+'?independent='+Date.now());
+ const call=async(who,path,method='GET',data,extra={})=>{
+  const r=await handle(new Request(ORIGIN+path,{method,headers:{...(who.headers||{}),Cookie:who.cookie||'',...(method==='GET'?{}:{Origin:ORIGIN,'Content-Type':'application/json',...(who.csrf?{'X-MMK-CSRF':who.csrf}:{})}),...extra},...(data!==undefined?{body:JSON.stringify(data)}:{})}));
+  const set=r.headers.get('set-cookie');if(set?.startsWith('__Host-mmk_admin='))who.cookie=set.split(';')[0];
+  const type=r.headers.get('content-type');return{status:r.status,body:type?.includes('json')?await r.json():await r.text(),headers:r.headers};
+ };
+ try{
+  // Spoofed ChatGPT headers must be rejected on independent hosting even if STORE_OWNER_* are set.
+  assert.equal((await call({headers:{'oai-authenticated-user-id':'spoofed-id','oai-authenticated-user-email':'owner@example.test'}},'/api/admin/accounts')).status,401);
+  assert.equal((await call({headers:{'oai-authenticated-user-id':'spoofed-id','oai-authenticated-user-email':'owner@example.test'}},'/api/admin/orders')).status,403);
+  // Wrong bootstrap secret rejected.
+  assert.equal((await call({},'/api/admin/auth/bootstrap-owner','POST',{secret:'wrong-secret',name:'Owner',username:'mmk.owner',password:PASSWORD})).status,403);
+  // Valid bootstrap creates the single owner and sets session cookie.
+  const ownerClient={cookie:'',csrf:''};
+  const boot=await call(ownerClient,'/api/admin/auth/bootstrap-owner','POST',{secret,name:'MMK Owner',username:'mmk.owner',password:PASSWORD});
+  assert.equal(boot.status,200);
+  const me=await call(ownerClient,'/api/admin/auth/me');ownerClient.csrf=me.body.csrfToken;
+  assert.equal(me.body.user.role,'owner');assert.equal(me.body.user.mode,'password');assert.equal(me.body.capabilities.team,true);assert.equal(me.body.capabilities.export,true);
+  // Second bootstrap attempt is permanently blocked (409) even with the valid secret.
+  assert.equal((await call({},'/api/admin/auth/bootstrap-owner','POST',{secret,name:'Attacker',username:'attacker',password:PASSWORD})).status,409);
+  // Owner can invite a manager, and manager cannot create an owner or modify/disable the owner account.
+  const inv=await call(ownerClient,'/api/admin/accounts','POST',{name:'Dad',username:'amjad-9160',role:'manager'});assert.equal(inv.status,200);
+  const token=inv.body.setupPath.split('=')[1];
+  const dad={cookie:'',csrf:''};
+  assert.equal((await call(dad,'/api/admin/auth/activate','POST',{token,password:PASSWORD})).status,200);
+  const dadMe=await call(dad,'/api/admin/auth/me');dad.csrf=dadMe.body.csrfToken;
+  assert.equal(dadMe.body.user.role,'manager');
+  assert.equal((await call(dad,'/api/admin/accounts','POST',{name:'Rogue',username:'rogue',role:'owner'})).status,403);
+  const ownerRow=sqlite.prepare("SELECT id,version FROM admin_users WHERE role='owner'").get();
+  assert.equal((await call(ownerClient,'/api/admin/accounts/'+ownerRow.id,'POST',{version:ownerRow.version,action:'disable'})).status,403);
+  // Owner can export and change own password in password mode.
+  assert.equal((await call(ownerClient,'/api/admin/export')).status,200);
+  const newPass='test-only Independent owner 99!';
+  assert.equal((await call(ownerClient,'/api/admin/auth/password','POST',{currentPassword:PASSWORD,newPassword:newPass})).status,200);
+  ownerClient.csrf=(await call(ownerClient,'/api/admin/auth/me')).body.csrfToken;
+  const out=await call(ownerClient,'/api/admin/auth/logout','POST',{});assert.equal(out.status,200);assert.equal(out.body.ownerSignOut,null);
+ }finally{sqlite.close();delete globalThis.__mmkAdminEnv;delete globalThis.__mmkAdminCatalogue;delete globalThis.__mmkAdminBusiness}
 });
