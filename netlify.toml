@@ -2,10 +2,12 @@
 
 [build]
   publish = "public"
-  command = "corepack pnpm install --frozen-lockfile && node scripts/build-netlify.mjs"
+  command = "node scripts/build-netlify.mjs"
 
 [build.environment]
   NODE_VERSION = "22"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+  COREPACK_ENABLE_DOWNLOAD_PROMPT = "0"
 
 [functions]
   directory = "netlify/functions"
