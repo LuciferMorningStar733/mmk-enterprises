@@ -31,7 +31,9 @@
 - [x] Benchmark PBKDF2 600k iterations (`1126 ms` hash / `1215 ms` verify) vs Cloudflare Workers Free 10 ms CPU budget
 - [x] Compare verified month-by-month plans <= INR 159 incl. tax (`docs/ARCHITECTURE.md`)
 - [x] Create portable Turso/libSQL & S3/R2 adapters (`lib/portable-db.mjs`, `lib/portable-r2.mjs`) and live-override importer (`scripts/import-live-overrides.mjs`)
-- [ ] Deploy staging build to Netlify + Turso + R2 and run backup/restore + DNS cutover plan
+- [x] Deploy staging build to Netlify + Turso + Blobs (`https://mmk-enterprises.netlify.app`, `products=559`, `/admin/bootstrap` locked)
+- [ ] Re-upload 3 photos (`1392`, `1393`, `1394`) and 2 PDFs (`CUBA`, `FOUR FIVE`) + invite Dad (`amjad-9160`)
+- [ ] Cut over `mmkenterprises.in` DNS from ChatGPT Sites to Netlify when ready
 
 ## P5/P6 — Razorpay TEST & Approved LIVE Release
 - [ ] Real Razorpay TEST transaction & webhook acceptance (secrets configured by owner)

@@ -6,7 +6,18 @@
   "sourceArchiveSha256": "7fcb4d4d2d6c6f45c2487021e5f9c473be5478876aaa8e01e1cc654e3651da2f",
   "sourceSnapshot": "d7c7fc04ad3e5f7f6d0e3f608f4c20b716c883f6",
   "version": 19,
-  "phase": "P4_HOSTING_AND_P3_QUOTATIONS",
+  "phase": "P4_NETLIFY_LIVE_STAGING_VERIFIED",
+  "hosting": {
+    "provider": "Netlify Free",
+    "siteName": "mmk-enterprises",
+    "siteId": "70a38d41-4c81-49da-8b85-651b03e0f1b8",
+    "liveStagingUrl": "https://mmk-enterprises.netlify.app",
+    "githubRepo": "https://github.com/LuciferMorningStar733/mmk-enterprises",
+    "database": "Turso Free (libsql://mmk-prod-mabdul5.aws-ap-south-1.turso.io)",
+    "storage": "Netlify Blobs (mmk-uploads)",
+    "ownerAccountBootstrapped": true,
+    "customDomainCutover": "pending (mmkenterprises.in still on ChatGPT Sites)"
+  },
   "runtime": {
     "os": "Windows",
     "node": "v24.19.0",
@@ -53,9 +64,11 @@
     "P3-02_ITEM_SKU_AUTOCOMPLETE",
     "P3-03_CART_DISCOUNT_QUOTE_REQUEST",
     "P4-01_PBKDF2_CPU_BENCHMARK",
-    "P4-02_HOSTING_BUDGET_ARCHITECTURE"
+    "P4-02_HOSTING_BUDGET_ARCHITECTURE",
+    "P4-03_NETLIFY_TURSO_LIVE_DEPLOY",
+    "P4-04_OWNER_BOOTSTRAP_LOCKED"
   ],
-  "currentTask": "P4-03_PORTABLE_STAGING_AND_P5_RAZORPAY_TEST",
+  "currentTask": "P5_DOMAIN_CUTOVER_AND_RAZORPAY_TEST",
   "liveCheckAddendum": {
     "checkedAt": "2026-11-26",
     "ordersCount": 0,
