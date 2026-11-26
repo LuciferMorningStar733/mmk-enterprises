@@ -22,13 +22,14 @@
 - [ ] Write `docs/OWNER_RUNBOOK.md` and `docs/DAD_MANAGER_GUIDE.md` after final UI/hosting changes
 
 ## P3 — Quotations & Catalogue Usability
-- [ ] Dedicated item-name/model/SKU autocomplete
-- [ ] Cart estimated quote + special-discount request (WhatsApp/email)
-- [ ] Clarified Option 2 quote builder
+- [x] Dedicated item-name/model/SKU autocomplete (`#searchSuggestions` ARIA combobox in `app/store.html` + `public/store.js`)
+- [x] Cart estimated quote + special-discount request (WhatsApp/email draft, zero PII in URLs, explicit unapproved-estimate status)
+- [x] Brand filter normalization (`GM`, `GM Modular`, `GM Modular Private limited` matched under `GM Modular` without altering stored D1 data)
+- [ ] Clarified Option 2 quote builder (pending owner confirmation of exact UX)
 
 ## P4 — Affordable Hosting Proof (<= INR 159/month)
-- [ ] Benchmark PBKDF2 600k iterations vs Cloudflare Workers Free CPU budget
-- [ ] Compare verified month-by-month plans <= INR 159 incl. tax
+- [x] Benchmark PBKDF2 600k iterations (`1126 ms` hash / `1215 ms` verify) vs Cloudflare Workers Free 10 ms CPU budget
+- [x] Compare verified month-by-month plans <= INR 159 incl. tax (`docs/ARCHITECTURE.md`)
 - [ ] Prepare portable staging build, backup/restore test, and DNS cutover plan
 
 ## P5/P6 — Razorpay TEST & Approved LIVE Release
