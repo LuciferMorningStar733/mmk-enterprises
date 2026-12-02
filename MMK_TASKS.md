@@ -25,7 +25,7 @@
 - [x] Dedicated item-name/model/SKU autocomplete (`#searchSuggestions` ARIA combobox in `app/store.html` + `public/store.js`)
 - [x] Cart estimated quote + special-discount request (WhatsApp/email draft, zero PII in URLs, explicit unapproved-estimate status)
 - [x] Brand filter normalization (`GM`, `GM Modular`, `GM Modular Private limited` matched under `GM Modular` without altering stored D1 data)
-- [ ] Clarified Option 2 quote builder (pending owner confirmation of exact UX)
+- [x] Clarified Option 2 quote builder (`showQuickQuoteBuilder()` — quick manual item/SKU/variant list builder with live subtotal & `pricePending` separation)
 
 ## P4 — Affordable Hosting Proof (<= INR 159/month)
 - [x] Benchmark PBKDF2 600k iterations (`1126 ms` hash / `1215 ms` verify) vs Cloudflare Workers Free 10 ms CPU budget
