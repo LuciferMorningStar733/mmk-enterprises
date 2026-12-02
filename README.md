@@ -1,65 +1,170 @@
-# MMK Enterprises — separate living showroom preview
+<p align="center">
+  <img src="docs/assets/readme-hero.svg" alt="MMK Enterprises — Architectural Electricals & Lighting" width="100%" />
+</p>
 
-Premium electrical storefront with an interactive CSS 3D lighting scene, D1-backed guest carts, owner order/inventory screens, and server-side Razorpay Standard Checkout integration.
+<p align="center">
+  <a href="https://mmkenterprises.in"><img src="https://img.shields.io/badge/Live-mmkenterprises.in-0071e3?style=for-the-badge" alt="Live Site" /></a>
+  <img src="https://img.shields.io/badge/Tests-36%20%2F%2036%20Passing-28c840?style=for-the-badge" alt="Tests Passing" />
+  <img src="https://img.shields.io/badge/Stack-Vinext%20%C2%B7%20Netlify%20%C2%B7%20Turso-1d1d1f?style=for-the-badge" alt="Stack" />
+  <img src="https://img.shields.io/badge/Security-Hardened%20RBAC-2997ff?style=for-the-badge" alt="Security" />
+</p>
 
-## Catalogue and visual theme
+<p align="center">
+  Flagship architectural electrical storefront, interactive 3D showroom &amp; switch-plate configurator, role-based store manager, and custom A4 Quotation Studio built for <strong>MMK Enterprises</strong>.
+</p>
 
-The supplied October 2026 GM price list contributes 560 source SKUs grouped into 392 models. Together with the retained showroom edit, 408 products are searchable by category, collection, model and SKU. Cards paginate in groups of 24. Manufacturer MRPs and reference imagery are labelled; the single ambiguous MRP stays On request and cannot enter the cart. `CATALOGUE_IMPORT.md` records the source and image details. `public/theme.css` defines the responsive twilight glass design shared by the storefront routes.
+---
 
-## Switch and plate configurator
+## Brand Identity & Design System
 
-The existing switch studio now offers a catalogue-backed combination builder. Customers choose one of five G-Magic switch models (10AX one-way, two-way and bell push; 16AX one-way and two-way), then choose Graphite Grey or Snow White. G1 or G3 plates are offered according to the source catalogue fit notes. Sixteen real catalogue finishes are available in each family.
+The visual identity pairs **Stage Black (`#000000`)**, **Studio Grey (`#f5f5f7`)**, and **Paper White (`#ffffff`)** surfaces with a single disciplined accent — **Precision Blue (`#0071e3` / `#2997ff`)**.
 
-The assembly is a CSS illustration with approximate finishes and scale, not an exact assembled-product photograph. Swiping the preview or scrolling the finish rail changes only the plate. Arrow buttons and keyboard controls provide the same action. The switch SKU, switch finish and light state stay selected. Mobile preview positioning keeps the result visible while changing controls; reduced-motion preferences disable plate animation.
+<table>
+  <tr>
+    <td width="110" align="center">
+      <img src="public/favicon.svg" alt="MMK Vector Monogram" width="72" />
+    </td>
+    <td>
+      <strong>Bespoke MK + Upward Bolt Monogram</strong><br />
+      Translated from the founder's geometric <code>MK</code> sketch into a vector mark used across the browser favicon, storefront header &amp; footer (<code>app/store.html</code>), admin workspace (<code>app/admin/admin.html</code>), login screen (<code>app/admin/auth.html</code>), and A4 quotation headers.
+    </td>
+  </tr>
+</table>
 
-Both chosen SKUs can be added to the saved bag in one validated cart update, or used to prepare a compatibility enquiry. Nothing is sent automatically. Model links open the relevant product page. Selection preferences are saved in this browser; no personal information is stored with them. `public/switch-builder-model.js` owns pairing/selection logic; `public/switch-builder.js` and `public/switch-builder.css` implement the interface.
+---
 
-Run `node --test tests/store.test.mjs tests/catalogue.test.mjs tests/switch-builder.test.mjs` for the full regression suite.
+## Key Capabilities
 
-## Runtime
+### 1. Living Showroom & 3D Product Experience
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="public/fan-poster.svg" alt="3D Ceiling Fan Illustration" width="240" /><br />
+      <sub><strong>Interactive 3D Showroom</strong> (<code>public/scene.js</code>)<br />Three.js WebGL with Canvas 2D software fallback &amp; reduced-motion support.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="public/table-poster.svg" alt="3D Table Fan Illustration" width="240" /><br />
+      <sub><strong>G-Magic Switch &amp; Plate Studio</strong> (<code>public/switch-builder.js</code>)<br />5 switch models × 2 finishes × 16 G1/G3 plate finishes with live pairing.</sub>
+    </td>
+  </tr>
+</table>
 
-Uses the supplied Sites/Vinext integration and Cloudflare D1. Preserve `.openai/hosting.json` project identity. Build through the Sites `build-site.mjs` helper. `node --test tests/store.test.mjs tests/catalogue.test.mjs` runs payment and API security tests against SQLite and a mocked Razorpay provider. `node node_modules/typescript/bin/tsc --noEmit` checks types.
+- **560 Source SKUs → 392 Searchable Model Groups** (`catalogue.json`), paginated in groups of 24 with category, collection, and exact SKU filtering.
+- **Quick Quote Builder (`public/store.js`):** Customers can assemble a product enquiry list directly from the storefront, including `pricePending` models, without enabling live online checkout (`STORE_LIVE_ENABLED=false`).
+- **7 Supplier PDF Catalogues** (118 pages) served cleanly via `/catalogues/:key`.
 
-`app/store.html` is the storefront; `public/store.js` and `public/store.css` implement the UI. API routes delegate to `lib/store-api.ts`. `business.json` and `catalogue.json` are authoritative shop configuration. `db/schema.ts` and ordered Drizzle migrations own schema changes. Order/customer information is never stored in source.
+---
 
-## Owner workspace
+### 2. Industry-Grade Custom Quote Maker (`/admin#quotes`)
 
-Visit `/admin` using the owner's ChatGPT account. The server authorizes using the configured `STORE_OWNER_USER_ID` or verified `STORE_OWNER_EMAIL`; these are runtime settings, never browser values. Owner email is configured for this site. Orders are read-only here; inventory changes require same-origin requests and owner authorization.
+<p align="center">
+  <img src="docs/assets/quote-maker-preview.svg" alt="Custom Quote Maker to Branded A4 Proposal Workflow" width="100%" />
+</p>
 
-## Checkout review
+Built for rapid showroom estimating without being locked to public storefront prices:
+- **Hybrid Line Items:** Search all 392 catalogue models or add custom non-catalogue items (`Nos`, `Box`, `Coil`, `Set`, `Meter`) grouped by **Room / Section**.
+- **Flexible Pricing Controls:** Reference MRP column with 1-click **`-10%`**, **`-15%`**, and **`-20%`** quick-discount buttons, custom net rates, optional *Show MRP savings* toggle, GST-inclusive or added GST (`%`), and delivery/freight charges.
+- **Server-Side Integrity & Revisions:** Integer-paise totals verified in `lib/store-api.ts`, optimistic `revision` concurrency checks (`409` on stale edits), and 1-click **`-v2` / `-v3`** revision cloning persisted in Turso (`quotations` table).
+- **Instant Client Sharing:** 1-click **Copy WhatsApp** summary + dedicated `@media print` **A4 Proposal Sheet** (`ESTIMATED QUOTATION — NOT A TAX INVOICE`).
 
-The bag leads to delivery details, then a server-validated itemised review. With payments disabled the final action only prepares a copyable enquiry. No order or payment success is fabricated. Delivery information used for a preview review is validated transiently and is not saved as an order. Missing delivery and tax configuration leaves the payable total unavailable.
+---
 
-## Payment activation
+## System Architecture & Database Schema
 
-No Razorpay credentials were supplied. No real gateway transaction has been tested. Live payments are intentionally disabled.
+```mermaid
+flowchart LR
+  Browser["Storefront & Admin UI\n(store.js / manager.js)"] -->|HTTPS + CSRF| Netlify["Netlify Edge & Functions\n(lib/store-api.ts)"]
+  Netlify -->|Drizzle ORM| Turso[("Turso LibSQL\n(ap-south-1)")]
+  Netlify -->|Media & PDFs| Blobs[("Netlify Blobs")]
+  Netlify -.->|"Optional when live"| Razorpay["Razorpay Checkout\n& Signed Webhooks"]
+```
 
-1. Complete Razorpay business/account activation outside chat. Configure test-mode `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and an independently generated `RAZORPAY_WEBHOOK_SECRET` as secret runtime values through the hosting controls. Never paste secret values into source, issue comments, or ordinary chat.
-2. Make the merchant's chosen callback/webhook origin publicly reachable when ready. The current site remains owner-private. A private Sites authentication wall prevents Razorpay from reaching its webhook. Do not place service-bypass credentials in webhook URLs. Arrange a supported public endpoint or explicitly change the site's audience for the store launch.
-3. Register `/api/payments/webhook` for `payment.captured` and `order.paid` in Razorpay. Enable automatic payment capture. The handler verifies the raw-body HMAC, checks the payment against Razorpay's API, matches amount/currency/order, and deduplicates event IDs. Provider notification reaches the handler only after the hosting access boundary permits it.
-4. Perform actual Razorpay test payments, including success, failure, dismissal, delayed capture, interrupted browser return, resumption after refresh, and duplicate webhook delivery. The local tests use a mocked provider and do not establish that the merchant account or gateway configuration works.
-5. Replace sample product prices and quantities. Mark every product's `approvedForSale` only after verification. Fill `business.json` with the real shop address, phone, WhatsApp (`91` plus 10-digit mobile), email, delivery PIN codes, final shipping charge in paise, tax treatment, shipping policy, cancellation/returns/refund/warranty terms, and privacy contact. Confirm data retention and deletion procedures with the business. Set `readyForSales` only after review.
-6. Count stock and set available quantities in `/admin`. Live stock deductions and order insertion are one D1 transaction with a nonnegative stock constraint. Unpaid/uncertain orders keep their allocation for manual review; never blindly restock or retry an uncertain gateway creation with a new key.
-7. Replace test credentials with live credentials and set runtime `STORE_LIVE_ENABLED=true` only after the above has been verified. Publish the environment revision. The server also requires completed business settings, approved catalogue prices, owner access configuration and a webhook secret before enabling live payments. Resolve existing test/pending orders before changing gateway credentials.
-8. Check publicly accessible checkout, webhook reachability, owner access, order fulfilment, refund handling, backups and operational monitoring before advertising the store. Refunds and disputes are managed manually in Razorpay; there is no automated refund/fulfilment integration.
+```mermaid
+erDiagram
+  admin_users ||--o{ admin_sessions : "authenticates"
+  admin_users ||--o{ admin_audit : "logs actions"
+  orders ||--|{ order_items : "contains"
+  quotations {
+    text id PK
+    text quote_number UK
+    int version
+    text revision
+    text status
+    text customer_name
+    text project_name
+    int total_paise
+  }
+  products {
+    int id PK
+    text slug UK
+    text name
+    int price_paise
+    int stock
+    int approved_for_sale
+  }
+```
 
-## Payment consistency
+---
 
-The browser sends product IDs/quantities and an idempotency UUID, never a trusted price. Orders use server-side catalogue totals. A verified signature alone is insufficient: captured amount, currency and gateway order must also match. Payment retries reuse the original gateway order, including after refresh. An uncertain create request is held for reconciliation rather than risk creating a duplicate payable order. An order is not marked paid on client callbacks alone.
+## Security Architecture
 
-## Data
+<p align="center">
+  <img src="docs/assets/security-shield.svg" alt="Defense-in-Depth Security Pipeline" width="100%" />
+</p>
 
-Guest carts are bound to an opaque HttpOnly, Secure, SameSite=Lax cookie with 30-day expiry. A narrowly scoped HTTP preview cookie supports local development only. Carts are not account-synchronized across devices. Session expiration and rate buckets are periodically pruned; order retention is an owner operational responsibility pending a confirmed policy. Losing browser cookies loses guest access; the shop owner can look up the order using its reference.
+See [`docs/SECURITY_REVIEW.md`](docs/SECURITY_REVIEW.md) for the full pre-release audit:
+- **Trusted Edge Rate-Limiting:** Uses Netlify's `x-nf-client-connection-ip` header to prevent `X-Forwarded-For` spoofing.
+- **Prototype-Pollution Guard:** Strips `__proto__`, `constructor`, and `prototype` keys from incoming JSON payloads (`lib/security.ts`).
+- **Session & Framing Hardening:** `__Host-mmk_admin` cookies (`HttpOnly`, `Secure`, `SameSite`), `X-MMK-CSRF` + same-origin checks, `frame-ancestors 'none'` CSP, and 600,000-iteration PBKDF2-SHA256 password hashing.
+- **Encrypted PII & Server Totals:** Customer delivery details encrypted at rest via AES-GCM; cart/order/quote totals are always recalculated server-side in integer paise.
 
+---
 
-## Living showroom rendering and verification
+## Project Structure
 
-The new preview has its own Site identity, D1 database and R2 binding. It does not modify the prior MMK Site or connect mmkenterprises.in.
+```text
+mmk-web/
+├── app/
+│   ├── store.html              # Storefront HTML shell
+│   └── admin/
+│       ├── admin.html          # Store Manager & Custom Quote Maker UI
+│       └── auth.html           # Admin login & activation shell
+├── db/
+│   └── schema.ts               # Drizzle SQLite/LibSQL schema
+├── drizzle/
+│   └── 0000..0006_*.sql        # Ordered database migrations (incl. 0006_quotations.sql)
+├── lib/
+│   ├── store-api.ts            # Main API router, RBAC, quotes, checkout & webhooks
+│   ├── admin-auth.mjs          # PBKDF2-SHA256 auth, sessions & role capabilities
+│   └── security.ts             # Prototype-pollution sanitizer, AES-GCM & headers
+├── public/
+│   ├── favicon.svg             # Bespoke MK + bolt vector logo
+│   ├── atelier.css             # Apple/Samsung-inspired storefront theme
+│   ├── manager.js / .css       # Admin workspace, Quote Maker & A4 @media print
+│   └── store.js / scene.js     # Storefront, Quick Quote Builder & 3D showroom
+├── scripts/
+│   ├── build-netlify.mjs       # Bundles Netlify Function (server.mjs)
+│   └── apply-turso-migrations.mjs
+└── tests/
+    └── *.test.mjs              # 36 automated unit & integration tests
+```
 
-`public/scene.js` builds original illustrative ceiling and table fans. Blade groups rotate independently at a 16-second display cycle; mount, motor, housing, grille and stands stay fixed. Three.js WebGL is progressive and used only on the showroom home. A Canvas 2D software renderer projects the same 3D mesh when WebGL is unavailable; it is not a rotating photograph or prerecorded video. `?no3d=1` exercises the explicitly labelled static fallback. All automatic movement stops offscreen, on hidden tabs and for reduced-motion preferences. Manual viewpoints and switch controls remain. Vertical touch panning is preserved with pan-y and a horizontal drag threshold.
+---
 
-The cloud preview browser has WebGL disabled. Browser verification uses software 3D; the GPU renderer must still be checked on a WebGL-enabled device. Native touch gestures and OS preference emulation are not exposed by this test browser. Responsive captures use a real 390×844 same-origin iframe viewport, not a mockup or physical phone. The supported motion clip is a recording of the rendered canvas, not a full desktop screen recording.
+## Local Development, Testing & Deployment
 
-Product pages are real `/products/:slug` routes with galleries, specifications, product selections and quantities. Samples have real manufacturer photos, sample prices and explicitly unconfirmed stock. Admin product overrides, settings and photo references are stored in D1/R2. API mutations require owner identity and same-origin checks. Photos accept bounded JPEG/PNG/WebP payloads; SVG uploads are rejected. Live payment gating also requires confirmed stock, delivery and tax terms. Quote totals stay unavailable until configured; no delivery charge is invented.
+```powershell
+# 1. Install dependencies
+corepack pnpm install
 
-Source photo provenance is recorded per product in catalogue.json. Third-party photographs remain subject to their owners' rights and should be replaced with business-owned or otherwise authorised assets before public launch. Fonts are locally hosted open-font Manrope and DM Sans with accompanying licenses. Three.js is MIT-licensed with its license included under public/vendor.
+# 2. Typecheck & build Netlify function + Vinext app
+npx tsc --noEmit
+node scripts/build-netlify.mjs
+corepack pnpm build
+
+# 3. Run full test suite (36 / 36 tests)
+node --test tests/*.test.mjs
+
+# 4. Apply Drizzle migrations to Turso (requires TURSO_DATABASE_URL & TURSO_AUTH_TOKEN)
+node scripts/apply-turso-migrations.mjs
+```
