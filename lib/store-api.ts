@@ -28,7 +28,11 @@ async function body(req: Request, max = 16384) { const length = Number(req.heade
     all.set(c, offset);
     offset += c.length;
 } const raw = new TextDecoder().decode(all); try {
-    const data = JSON.parse(raw);
+    const data = JSON.parse(raw, (k, v) => {
+        if (k === '__proto__' || k === 'constructor' || k === 'prototype')
+            throw new InputError('Invalid property name.');
+        return v;
+    });
     if (!data || typeof data !== 'object' || Array.isArray(data))
         throw new Error();
     return { data, raw };
@@ -99,7 +103,7 @@ function cleanBusiness(b: any) { const out: any = {}; for (const k of ['name', '
 } return {...out,...cleanPresentation(Object.fromEntries(Object.keys(presentationDefaults).filter(key=>Object.hasOwn(b,key)).map(key=>[key,b[key]])))}; }
 function quote(items: any[], business: any, pin: string) { const subtotal = cartAmount(items), tax = business.pricesIncludeTax ? 0 : Math.round(subtotal * (business.taxRateBps || 0) / 10000), deliveryAvailable = business.deliveryPincodes.includes(pin), configured = business.shippingConfigured && business.taxConfirmed; return { subtotal, tax: business.taxConfirmed ? tax : null, shipping: configured && deliveryAvailable ? business.shippingPaise : null, total: configured && deliveryAvailable ? subtotal + tax + business.shippingPaise : null, deliveryAvailable, taxIncluded: business.pricesIncludeTax, reason: !configured ? 'Delivery and tax terms await shop confirmation.' : !deliveryAvailable ? 'Delivery is not configured for this PIN code.' : '' }; }
 function ready(catalogue: any[], business: any) { const e = settings(), key = e.RAZORPAY_KEY_ID || '', mode = key.startsWith('rzp_live_') ? 'live' : key.startsWith('rzp_test_') ? 'test' : 'disabled'; const connected = mode !== 'disabled' && Boolean(e.RAZORPAY_KEY_SECRET) && hasCustomerKey(e.STORE_DATA_ENCRYPTION_KEY); const ownerConfigured = e.STORE_HOSTED_AUTH === 'chatgpt' ? Boolean(e.STORE_OWNER_USER_ID || e.STORE_OWNER_EMAIL) : true; const liveReady = connected && mode === 'live' && e.STORE_LIVE_ENABLED === 'true' && Boolean(e.RAZORPAY_WEBHOOK_SECRET) && ownerConfigured && business.readyForSales && business.shippingConfigured && business.taxConfirmed && Boolean(business.address && business.phone && business.email && business.returnsPolicy && business.shippingPolicy && business.privacyContact && business.terms && business.retentionPolicy) && business.deliveryPincodes.length > 0 && catalogue.every(p => p.approvedForSale && p.stockConfirmed && !p.pricePending); return { mode, enabled: mode === 'test' ? connected : liveReady, liveReady }; }
-async function rate(req: Request, scope: string, limit: number) { const ip = (req.headers.get('cf-connecting-ip') || 'local') + ':' + (req.headers.get('oai-authenticated-user-id') || 'guest'), bucket = Math.floor(Date.now() / 60000), id = await digest(scope + ':' + ip + ':' + bucket); const result = await db().prepare('INSERT INTO limits(id,count,expires) VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET count=count+1 RETURNING count').bind(id, Date.now() + 120000).first<any>(); if (result.count > limit)
+async function rate(req: Request, scope: string, limit: number) { const clientIp = req.headers.get('x-nf-client-connection-ip') || req.headers.get('cf-connecting-ip') || 'local'; const ip = clientIp + ':' + (settings().STORE_HOSTED_AUTH === 'chatgpt' ? (req.headers.get('oai-authenticated-user-id') || 'guest') : 'guest'), bucket = Math.floor(Date.now() / 60000), id = await digest(scope + ':' + ip + ':' + bucket); const result = await db().prepare('INSERT INTO limits(id,count,expires) VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET count=count+1 RETURNING count').bind(id, Date.now() + 120000).first<any>(); if (result.count > limit)
     throw new InputError('Too many requests. Please wait a minute.', 429); if (Math.random() < .02)
     await db().batch([db().prepare('DELETE FROM limits WHERE expires<?').bind(Date.now()), db().prepare('DELETE FROM sessions WHERE expires<?').bind(Date.now())]); }
 async function razor(path: string, method = 'GET', data?: any) { const e = settings(); let r; try {
