@@ -169,7 +169,7 @@ export async function handle(req: Request) {
             if(authReply)return authReply;
             admin=await resolveAdmin(req,settings(),db());
             if(!admin)return response({error:'Sign in to store management.'},403);
-            const capability=path.startsWith('/api/admin/settings')?'settings':path.startsWith('/api/admin/orders')?'orders':path.startsWith('/api/admin/export')?'export':path.startsWith('/api/admin/catalogues')?'catalogues':'products';
+            const capability=path.startsWith('/api/admin/settings')?'settings':(path.startsWith('/api/admin/orders')||path.startsWith('/api/admin/quotes'))?'orders':path.startsWith('/api/admin/export')?'export':path.startsWith('/api/admin/catalogues')?'catalogues':'products';
             requireAdminCapability(admin,capability);requireAdminCsrf(req,admin);
         }
         await rate(req,path.startsWith('/api/admin/')?'admin':'store',path.startsWith('/api/admin/')?120:90);
@@ -283,6 +283,85 @@ export async function handle(req: Request) {
         if (path === '/api/admin/orders' && req.method === 'GET') {
             const rows = await db().prepare('SELECT id,amount,currency,status,items,customer,mode,gateway_id,payment_id,created_at FROM orders ORDER BY created_at DESC LIMIT 100').all();
             return response({ orders: await revealOrders(rows.results) });
+        }
+        if (path === '/api/admin/quotes' && req.method === 'GET') {
+            const rows = await db().prepare('SELECT id,quote_number,version,revision,status,customer_name,customer_phone,project_name,valid_until,total_paise,created_by,created_at,updated_at FROM quotations ORDER BY updated_at DESC LIMIT 100').all<any>();
+            return response({ quotes: rows.results });
+        }
+        const quoteMatch = path.match(/^\/api\/admin\/quotes\/([a-f0-9-]{36})(\/revise)?$/);
+        if (quoteMatch && req.method === 'GET' && !quoteMatch[2]) {
+            const row = await db().prepare('SELECT * FROM quotations WHERE id=?').bind(quoteMatch[1]).first<any>();
+            if (!row) return response({ error: 'Quotation not found.' }, 404);
+            return response({ quote: { ...row, data: JSON.parse(row.data) } });
+        }
+        if (quoteMatch && quoteMatch[2] === '/revise' && req.method === 'POST') {
+            const existing = await db().prepare('SELECT * FROM quotations WHERE id=?').bind(quoteMatch[1]).first<any>();
+            if (!existing) return response({ error: 'Quotation not found.' }, 404);
+            const baseNum = existing.quote_number.replace(/-v\d+$/, '');
+            const maxRow = await db().prepare('SELECT MAX(version) AS max_v FROM quotations WHERE quote_number=? OR quote_number LIKE ?').bind(baseNum, baseNum + '-v%').first<any>();
+            const nextVer = (maxRow?.max_v ?? existing.version ?? 1) + 1;
+            const id = crypto.randomUUID(), revision = crypto.randomUUID(), now = Date.now();
+            const quoteNumber = `${baseNum}-v${nextVer}`;
+            await db().prepare('INSERT INTO quotations(id,quote_number,version,revision,status,customer_name,customer_phone,project_name,valid_until,data,total_paise,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+                .bind(id, quoteNumber, nextVer, revision, 'draft', existing.customer_name, existing.customer_phone, existing.project_name, existing.valid_until, existing.data, existing.total_paise, admin.name || admin.username || 'manager', now, now).run();
+            await auditAdmin(db(), admin, 'Revised quotation', quoteNumber);
+            return response({ quote: { id, quote_number: quoteNumber, version: nextVer, revision, status: 'draft', customer_name: existing.customer_name, customer_phone: existing.customer_phone, project_name: existing.project_name, valid_until: existing.valid_until, data: JSON.parse(existing.data), total_paise: existing.total_paise, created_at: now, updated_at: now } });
+        }
+        if (path === '/api/admin/quotes' && req.method === 'POST') {
+            const { data: q } = await body(req, 60000);
+            const customerName = typeof q.customerName === 'string' ? q.customerName.trim() : '';
+            if (customerName.length < 2 || customerName.length > 140) throw new InputError('Enter a customer or company name (2–140 characters).');
+            const customerPhone = typeof q.customerPhone === 'string' ? q.customerPhone.trim().slice(0, 30) : '';
+            const projectName = typeof q.projectName === 'string' ? q.projectName.trim().slice(0, 180) : '';
+            const validUntil = typeof q.validUntil === 'string' ? q.validUntil.trim().slice(0, 20) : '';
+            const status = ['draft', 'sent', 'approved', 'expired'].includes(q.status) ? q.status : 'draft';
+            if (!Array.isArray(q.items) || q.items.length < 1 || q.items.length > 100) throw new InputError('Add 1 to 100 line items to the quotation.');
+            const cleanItems = q.items.map((it: any) => {
+                const name = typeof it.name === 'string' ? it.name.trim().slice(0, 180) : '';
+                if (!name) throw new InputError('Each quotation item needs a name.');
+                const qty = Number(it.qty);
+                if (!Number.isFinite(qty) || qty <= 0 || qty > 100000) throw new InputError('Check item quantities.');
+                const ratePaise = Math.round(Number(it.ratePaise));
+                if (!Number.isInteger(ratePaise) || ratePaise < 0 || ratePaise > 1000000000) throw new InputError('Check quoted item rates.');
+                const mrpPaise = Number.isInteger(Number(it.mrpPaise)) && Number(it.mrpPaise) >= 0 ? Math.round(Number(it.mrpPaise)) : 0;
+                const unit = ['Nos', 'Box', 'Coil', 'Set', 'Meter'].includes(it.unit) ? it.unit : 'Nos';
+                const section = typeof it.section === 'string' ? it.section.trim().slice(0, 60) || 'General' : 'General';
+                const sku = typeof it.sku === 'string' ? it.sku.trim().slice(0, 80) : '';
+                const image = safeImage(it.image) ? it.image : '';
+                return { name, sku, section, unit, qty, mrpPaise, ratePaise, image };
+            });
+            const deliveryPaise = Number.isInteger(Number(q.deliveryPaise)) && Number(q.deliveryPaise) >= 0 && Number(q.deliveryPaise) <= 100000000 ? Math.round(Number(q.deliveryPaise)) : 0;
+            const gstMode = q.gstMode === 'add' ? 'add' : 'inclusive';
+            const gstBps = gstMode === 'add' && Number.isInteger(Number(q.gstBps)) && Number(q.gstBps) >= 0 && Number(q.gstBps) <= 2800 ? Number(q.gstBps) : 0;
+            const showMrp = q.showMrp === true;
+            const notes = typeof q.notes === 'string' ? q.notes.trim().slice(0, 1500) : '';
+            const terms = typeof q.terms === 'string' ? q.terms.trim().slice(0, 1500) : '';
+            const subtotalPaise = cleanItems.reduce((sum: number, it: any) => sum + Math.round(it.ratePaise * it.qty), 0);
+            const taxPaise = gstMode === 'add' ? Math.round(subtotalPaise * gstBps / 10000) : 0;
+            const totalPaise = subtotalPaise + taxPaise + deliveryPaise;
+            const payload = { items: cleanItems, showMrp, gstMode, gstBps, deliveryPaise, subtotalPaise, taxPaise, totalPaise, notes, terms };
+            const now = Date.now(), revision = crypto.randomUUID();
+            const isNew = !q.id;
+            if (isNew) {
+                const id = crypto.randomUUID();
+                const year = new Date().getFullYear();
+                const countRow = await db().prepare('SELECT count(*) AS n FROM quotations').first<any>();
+                const seq = String((countRow?.n ?? 0) + 1).padStart(4, '0');
+                const quoteNumber = `MMK-QT-${year}-${seq}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+                await db().prepare('INSERT INTO quotations(id,quote_number,version,revision,status,customer_name,customer_phone,project_name,valid_until,data,total_paise,created_by,created_at,updated_at) VALUES(?,?,1,?,?,?,?,?,?,?,?,?,?,?)')
+                    .bind(id, quoteNumber, revision, status, customerName, customerPhone, projectName, validUntil, JSON.stringify(payload), totalPaise, admin.name || admin.username || 'manager', now, now).run();
+                await auditAdmin(db(), admin, 'Created quotation', quoteNumber);
+                return response({ quote: { id, quote_number: quoteNumber, version: 1, revision, status, customer_name: customerName, customer_phone: customerPhone, project_name: projectName, valid_until: validUntil, data: payload, total_paise: totalPaise, created_at: now, updated_at: now } });
+            } else {
+                const existing = await db().prepare('SELECT * FROM quotations WHERE id=?').bind(q.id).first<any>();
+                if (!existing) return response({ error: 'Quotation not found.' }, 404);
+                if (q.revision !== existing.revision) throw new InputError('This quotation changed. Reload before saving.', 409);
+                const updated = await db().prepare('UPDATE quotations SET revision=?,status=?,customer_name=?,customer_phone=?,project_name=?,valid_until=?,data=?,total_paise=?,updated_at=? WHERE id=? AND revision=?')
+                    .bind(revision, status, customerName, customerPhone, projectName, validUntil, JSON.stringify(payload), totalPaise, now, q.id, existing.revision).run();
+                if ((updated.meta?.changes ?? (updated as any).changes) !== 1) throw new InputError('This quotation changed. Reload before saving.', 409);
+                await auditAdmin(db(), admin, 'Updated quotation', existing.quote_number);
+                return response({ quote: { ...existing, revision, status, customer_name: customerName, customer_phone: customerPhone, project_name: projectName, valid_until: validUntil, data: payload, total_paise: totalPaise, updated_at: now } });
+            }
         }
         if (path === '/api/session/reset' && req.method === 'POST') {
             const fresh=await session(req,true);

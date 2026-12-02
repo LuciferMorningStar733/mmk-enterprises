@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=rupees=>'₹'+Number(rupees||0).toLocaleString('en-IN',{minimumFractionDigits:Number(rupees)%1?2:0,maximumFractionDigits:2});
 let auth=null,products=[],documents=[],settings=null,payments={enabled:false,mode:'disabled'},accounts=[],currentSection='overview',pageSize=40,editor=null,photos=[],variants=[],specs=[],baseline='',uploading=false,saving=false,slugEdited=false,settingsBaseline='',orderEpoch=0,leaving=false,lastActivity=Date.now(),toastTimer;
-const labels={overview:'Your store, at a glance.',products:'A considered collection.',catalogues:'Supplier catalogues.',orders:'Your orders.',editor:'Your website, your words.',settings:'Your shop details.',team:'Team & security.',account:'Your account.',help:'The everyday quick guide.'};
+const labels={overview:'Your store, at a glance.',products:'A considered collection.',catalogues:'Supplier catalogues.',orders:'Your orders.',quotes:'Custom quotations.',editor:'Your website, your words.',settings:'Your shop details.',team:'Team & security.',account:'Your account.',help:'The everyday quick guide.'};
 function toast(text){$('#managerToast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#managerToast').textContent='',5000)}
 function expire(){leaving=true;$('#ordersList').replaceChildren();$('#actionDialog').replaceChildren();$$('input[type=password]').forEach(el=>el.value='');location.replace('/admin/login?expired=1')}
 async function api(path,{method='GET',body,headers={},timeout=20000}={}){let response;try{response=await fetch(path,{method,body,credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json',...(auth?.csrfToken?{'X-MMK-CSRF':auth.csrfToken}:{}),...headers},signal:AbortSignal.timeout(timeout)})}catch(error){throw Error(error.name==='TimeoutError'?'Connection took too long. Retry to check the current saved state.':'Connection interrupted. Please try again.')}let result;try{result=await response.json()}catch{throw Error('The store is temporarily unavailable. Try again.')}if(leaving)throw Error('This page has closed.');if(response.status===401){expire();throw Error('Your session ended.')}if(!response.ok){const error=Error(result.error||'Please try again.');error.status=response.status;throw error}return result}
@@ -18,7 +18,7 @@ $('#actionDialog').addEventListener('cancel',event=>{if($('#actionDialog').datas
 function confirmAction(title,text,button='Continue'){const dialog=$('#actionDialog');return new Promise(resolve=>{dialog.innerHTML=`<button class="close-button" data-close-action aria-label="Cancel">×</button><h2 id="actionTitle">${E(title)}</h2><p>${E(text)}</p><form method="dialog"><div class="button-row"><button class="secondary" value="cancel">Keep it as it is</button><button class="primary" value="confirm">${E(button)}</button></div></form>`;dialog.addEventListener('close',()=>{const accepted=dialog.returnValue==='confirm';dialog.replaceChildren();resolve(accepted)},{once:true});dialog.returnValue='';dialog.showModal()})}
 function formAction(title,html,button,handler){const dialog=$('#actionDialog');return new Promise(resolve=>{let result=null;dialog.innerHTML=`<button class="close-button" data-close-action aria-label="Close dialog">×</button><h2 id="actionTitle">${E(title)}</h2><form id="actionForm">${html}<p class="form-message" role="status"></p><div class="button-row"><button type="button" class="secondary" data-close-action>Cancel</button><button class="primary" type="submit">${E(button)}</button></div></form>`;const form=$('#actionForm');form.onsubmit=async event=>{event.preventDefault();if(!form.reportValidity())return;const submit=form.querySelector('[type=submit]');submit.disabled=true;dialog.dataset.busy='true';form.querySelector('.form-message').textContent='Saving…';try{result=await handler(new FormData(form));dialog.dataset.busy='false';dialog.close('saved')}catch(error){form.querySelector('.form-message').textContent=error.message}finally{submit.disabled=false;dialog.dataset.busy='false'}};dialog.addEventListener('close',()=>{dialog.replaceChildren();resolve(result)},{once:true});dialog.returnValue='';dialog.showModal();form.querySelector('input,select,textarea')?.focus()})}
 function showSetup(result){const dialog=$('#actionDialog');dialog.innerHTML='<button class="close-button" data-close-action aria-label="Close setup link">×</button><p class="overline">ONE-TIME ACCOUNT SETUP</p><h2 id="actionTitle">Ready for the right hands.</h2><p>Share this link directly with the intended manager. They choose their own password. The link works once and expires in 24 hours.</p><label>Private setup link<input id="setupLink" class="setup-link" readonly aria-label="Private one-time setup link"></label><div class="button-row"><button id="copySetup" class="primary">Copy setup link</button><button class="secondary" data-close-action>Done</button></div><p class="form-message" id="setupMessage" role="status"></p><p class="small-copy">The link is shown only here. If it is lost, choose Reset access for this account to create a fresh one.</p>';$('#setupLink').value=new URL(result.setupPath,location.origin).href;dialog.addEventListener('close',()=>dialog.replaceChildren(),{once:true});dialog.returnValue='';dialog.showModal();$('#copySetup').onclick=async()=>{try{await navigator.clipboard.writeText($('#setupLink').value);$('#setupMessage').textContent='Setup link copied. Share it privately with the manager.'}catch{$('#setupLink').select();$('#setupMessage').textContent='Select and copy the link above.'}}}
-async function showSection(name,{initial=false}={}){if(!labels[name])name='overview';if(['orders','settings','team'].includes(name)&&!auth?.capabilities[name]){toast('Your account does not have access to that section.');return}if(!initial&&name!==currentSection&&sessionDirty()&&!await confirmAction('Leave without saving?','Your editor has unsaved changes.','Discard changes'))return;if(name!==currentSection){orderEpoch++;$('#ordersList').replaceChildren()}currentSection=name;for(const panel of $$('[data-panel]'))panel.hidden=panel.dataset.panel!==name;for(const button of $$('#sidebar [data-section]')){if(button.dataset.section===name)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')}$('#sectionTitle').textContent=labels[name];$('#sidebar').classList.remove('open');$('#sidebarToggle').setAttribute('aria-expanded','false');history.replaceState(null,'','#'+name);if(!initial)$('#workspace').focus({preventScroll:true});if(name==='orders')loadOrders();if(name==='team')loadTeam();if(name==='account'){$('#accountHeading').textContent=auth.user.name;$('#accountDescription').textContent=auth.user.role==='catalogue'?'Catalogue editor · products and supplier PDFs':auth.user.role==='manager'?'Store manager · products, catalogues, settings and orders':'Owner · team, recovery and store management';$('#passwordForm').hidden=auth.user.mode!=='password';$('#ownerAccountNote').hidden=auth.user.mode!=='owner'}}
+async function showSection(name,{initial=false}={}){if(!labels[name])name='overview';if(['orders','quotes','settings','team'].includes(name)){const cap=name==='quotes'?'orders':name;if(!auth?.capabilities[cap]){toast('Your account does not have access to that section.');return}}if(!initial&&name!==currentSection&&sessionDirty()&&!await confirmAction('Leave without saving?','Your editor has unsaved changes.','Discard changes'))return;if(name!==currentSection){orderEpoch++;$('#ordersList').replaceChildren()}currentSection=name;for(const panel of $$('[data-panel]'))panel.hidden=panel.dataset.panel!==name;for(const button of $$('#sidebar [data-section]')){if(button.dataset.section===name)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')}$('#sectionTitle').textContent=labels[name];$('#sidebar').classList.remove('open');$('#sidebarToggle').setAttribute('aria-expanded','false');history.replaceState(null,'','#'+name);if(!initial)$('#workspace').focus({preventScroll:true});if(name==='orders')loadOrders();if(name==='quotes')loadQuotes();if(name==='team')loadTeam();if(name==='account'){$('#accountHeading').textContent=auth.user.name;$('#accountDescription').textContent=auth.user.role==='catalogue'?'Catalogue editor · products and supplier PDFs':auth.user.role==='manager'?'Store manager · products, catalogues, settings and orders':'Owner · team, recovery and store management';$('#passwordForm').hidden=auth.user.mode!=='password';$('#ownerAccountNote').hidden=auth.user.mode!=='owner'}}
 function renderOverview(){const listed=products.filter(isListed).length,drafts=products.filter(p=>p.draft&&!p.archived).length,checked=products.filter(p=>isListed(p)&&p.approvedForSale&&p.stockConfirmed).length;$('#navProductCount').textContent=products.length;$('#statsGrid').innerHTML=[[listed,'Listed products','Visible in the shop'],[drafts,'Product drafts','Ready when you are'],[documents.filter(d=>d.published).length,'Published catalogues','Supplier PDFs'],[checked,'Prices & stock checked','Reviewed for sale']].map(([value,title,note])=>`<div class="stat-card"><span>${title}</span><b>${value}</b><small>${note}</small></div>`).join('');$('#recentProducts').innerHTML=[...products.filter(p=>p.draft&&!p.archived),...products.filter(p=>!p.draft&&!p.archived)].slice(0,5).map(p=>`<button class="recent-row" data-edit="${p.id}">${thumbnail(p)}<span><strong>${E(p.name)}</strong><small>${E(p.brand||'Brand to add')} · ${money(p.price)}</small></span>${badge(p)}</button>`).join('')||'<p>No products yet. Start your first listing above.</p>';$('#launchNotice').textContent=payments.enabled?(payments.mode==='test'?'Razorpay test mode is configured. Test orders are not fulfilment orders.':'Payment processing is configured. Check verified payment status before fulfilment.'):'Online payments are off. Customers can build a bag and prepare an enquiry. Publishing a product does not turn on payments.';$('#paymentStatus').textContent=payments.enabled?payments.mode==='test'?'Test payments':'Payments configured':'Payments off'}
 function renderOptions(){const brandList=[...new Set(products.map(p=>p.brand).filter(Boolean))].sort(),categories=[...new Set(products.map(p=>p.category).filter(Boolean))].sort();$('#brandOptions').innerHTML=brandList.map(s=>`<option value="${E(s)}"></option>`).join('');$('#categoryOptions').innerHTML=categories.map(s=>`<option value="${E(s)}"></option>`).join('');const selected=$('#productCategoryFilter').value;$('#productCategoryFilter').innerHTML='<option value="all">All categories</option>'+categories.map(s=>`<option value="${E(s)}">${E(s)}</option>`).join('');if(categories.includes(selected))$('#productCategoryFilter').value=selected;$('#pCatalogue').innerHTML='<option value="">No catalogue reference</option>'+documents.map(d=>`<option value="${E(d.id)}">${E(d.title)}${d.published?'':' · draft PDF'}</option>`).join('')}
 function renderProducts(append=false){if(!append)pageSize=40;else pageSize+=40;const term=$('#productSearch').value.trim().toLowerCase(),status=$('#productStatusFilter').value,category=$('#productCategoryFilter').value;const filtered=products.filter(p=>(category==='all'||p.category===category)&&(status==='all'||status==='needs-check'&&(!p.approvedForSale||!p.stockConfirmed)||state(p)===status)&&(!term||[p.name,p.brand,p.category,p.catalogueCode,...(p.variants||[]).map(v=>v.sku+' '+v.id+' '+v.label)].join(' ').toLowerCase().includes(term)));$('#productResultCount').textContent=filtered.length+' products';$('#productRows').innerHTML=filtered.slice(0,pageSize).map(p=>`<tr><td><div class="table-product">${thumbnail(p)}<span><b>${E(p.name)}</b><small>${E(p.brand||'Brand to add')}${p.catalogueCode?' · '+E(p.catalogueCode):''}</small></span></div></td><td>${p.pricePending?'To confirm':money(p.price)}${p.variants?.length>1?'<span class="stock-line">'+p.variants.length+' selections</span>':''}</td><td>${p.stockConfirmed?Number(p.stock)+' available':'To confirm'}</td><td>${badge(p)}</td><td><button class="edit-button" data-edit="${p.id}" aria-label="Edit ${E(p.name)}">Edit</button></td></tr>`).join('');$('#productEmpty').hidden=filtered.length>0;$('.product-table').hidden=!filtered.length;$('#moreProducts').hidden=pageSize>=filtered.length;$('#productPageStatus').textContent=filtered.length?'Showing '+Math.min(pageSize,filtered.length)+' of '+filtered.length:''}
@@ -50,7 +50,7 @@ async function accountAction(id,action){const account=accounts.find(item=>item.i
 $('#passwordForm').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const data=new FormData(form);if(data.get('newPassword')!==data.get('confirmPassword')){$('#passwordMessage').textContent='The new passwords do not match.';return}const button=form.querySelector('[type=submit]');button.disabled=true;$('#passwordMessage').textContent='Updating your password…';try{await post('/api/admin/auth/password',{currentPassword:data.get('currentPassword'),newPassword:data.get('newPassword')});auth=await api('/api/admin/auth/me');form.reset();$('#passwordMessage').textContent='Password changed. Other devices have been signed out.';$('#passwordMessage').classList.add('success')}catch(error){$('#passwordMessage').textContent=error.message;$('#passwordMessage').classList.remove('success')}finally{button.disabled=false}});
 function downloadProductList(){const cell=value=>{let text=String(value??'');if(/^[=+\-@\t\r]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"'};const rows=[['Product','Brand','Category','Model code','Price INR','Quantity','Stock confirmed','Status'],...products.map(p=>[p.name,p.brand,p.category,p.catalogueCode,p.price,p.stock,p.stockConfirmed?'Yes':'No',state(p)])];const blob=new Blob(['\ufeff'+rows.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='mmk-product-list.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function logout(){if(uploading||saving){toast('Wait for the current save or upload to finish.');return}if((productDirty()||sessionDirty())&&!await confirmAction('Sign out without saving?','Your latest unsaved edits will be discarded.','Sign out'))return;try{const result=await post('/api/admin/auth/logout',{});leaving=true;$('#ordersList').replaceChildren();$('#actionDialog').replaceChildren();if(result.ownerSignOut)location.assign(result.ownerSignOut);else location.replace('/admin/login')}catch(error){toast(error.message)}}
-document.addEventListener('click',event=>{const button=event.target.closest('button,a');if(!button)return;if(button.id==='ownerLogout'&&(productDirty()||sessionDirty()||uploading||saving)){event.preventDefault();toast('Save or discard your current edits before signing out.');return}if(button.hasAttribute('data-close-action')){event.preventDefault();dialogClose();return}if(button.dataset.section){event.preventDefault();showSection(button.dataset.section);return}if(button.hasAttribute('data-new-product')){event.preventDefault();openProduct();return}if(button.dataset.edit!==undefined){openProduct(Number(button.dataset.edit));return}if(button.dataset.editCatalogue){editCatalogue(button.dataset.editCatalogue);return}if(button.dataset.resetAccount){accountAction(button.dataset.resetAccount,'reset');return}if(button.dataset.disableAccount){accountAction(button.dataset.disableAccount,'disable');return}if(button.dataset.roleAccount){accountAction(button.dataset.roleAccount,'role');return}for(const [attribute,delta]of [['photoUp',-1],['photoDown',1]])if(button.dataset[attribute]!==undefined){const i=Number(button.dataset[attribute]),other=i+delta;[photos[i],photos[other]]=[photos[other],photos[i]];renderPhotos();return}if(button.dataset.photoRemove!==undefined){photos.splice(Number(button.dataset.photoRemove),1);renderPhotos();return}if(button.dataset.variantRemove!==undefined){syncVariants();variants.splice(Number(button.dataset.variantRemove),1);renderVariants();updatePreview();return}if(button.dataset.specRemove!==undefined){syncSpecs();specs.splice(Number(button.dataset.specRemove),1);renderSpecs();return}switch(button.id){case 'closeEditor':closeProduct();break;case 'archiveProduct':archiveProduct();break;case 'duplicateProduct':openProduct(editor?.id,{copy:true});break;case 'addVariant':syncVariants();if(variants.length>=12){toast('Use up to 12 selections per product.');break}variants.push({id:'v-'+crypto.randomUUID().replaceAll('-','').slice(0,16),label:'',sku:'',price:Number($('#pPrice').value)||0});renderVariants();break;case 'addSpec':syncSpecs();if(specs.length>=20){toast('Use up to 20 specifications.');break}specs.push({key:'',value:''});renderSpecs();break;case 'moreProducts':renderProducts(true);break;case 'resetProductFilters':$('#productSearch').value='';$('#productStatusFilter').value=$('#productCategoryFilter').value='all';renderProducts();break;case 'refreshOrders':loadOrders();break;case 'newAccount':case 'firstAccount':newAccount();break;case 'refreshActivity':loadActivity();break;case 'downloadProducts':downloadProductList();break;case 'logoutButton':logout();break;case 'sidebarToggle':const open=$('#sidebar').classList.toggle('open');button.setAttribute('aria-expanded',String(open));break;case 'printGuide':window.print();break;case 'retryLoad':init();break}});
+document.addEventListener('click',event=>{const button=event.target.closest('button,a');if(!button)return;if(button.id==='ownerLogout'&&(productDirty()||sessionDirty()||uploading||saving)){event.preventDefault();toast('Save or discard your current edits before signing out.');return}if(button.hasAttribute('data-close-action')){event.preventDefault();dialogClose();return}if(button.dataset.section){event.preventDefault();showSection(button.dataset.section);return}if(button.hasAttribute('data-new-product')){event.preventDefault();openProduct();return}if(button.dataset.edit!==undefined){openProduct(Number(button.dataset.edit));return}if(button.dataset.editCatalogue){editCatalogue(button.dataset.editCatalogue);return}if(button.dataset.resetAccount){accountAction(button.dataset.resetAccount,'reset');return}if(button.dataset.disableAccount){accountAction(button.dataset.disableAccount,'disable');return}if(button.dataset.roleAccount){accountAction(button.dataset.roleAccount,'role');return}for(const [attribute,delta]of [['photoUp',-1],['photoDown',1]])if(button.dataset[attribute]!==undefined){const i=Number(button.dataset[attribute]),other=i+delta;[photos[i],photos[other]]=[photos[other],photos[i]];renderPhotos();return}if(button.dataset.photoRemove!==undefined){photos.splice(Number(button.dataset.photoRemove),1);renderPhotos();return}if(button.dataset.variantRemove!==undefined){syncVariants();variants.splice(Number(button.dataset.variantRemove),1);renderVariants();updatePreview();return}if(button.dataset.specRemove!==undefined){syncSpecs();specs.splice(Number(button.dataset.specRemove),1);renderSpecs();return}if(button.dataset.quoteOpen){openQuote(button.dataset.quoteOpen);return}if(button.dataset.quoteDel!==undefined){quoteItems.splice(Number(button.dataset.quoteDel),1);renderQuoteItems();return}if(button.dataset.quoteDisc!==undefined){const [idx,pct]=button.dataset.quoteDisc.split(':').map(Number);const item=quoteItems[idx];if(item&&item.mrpPaise>0){item.ratePaise=Math.round(item.mrpPaise*(100-pct)/100);renderQuoteItems()}return}if(button.dataset.catPick!==undefined){addQuoteProduct(Number(button.dataset.catPick));return}switch(button.id){case 'closeEditor':closeProduct();break;case 'archiveProduct':archiveProduct();break;case 'duplicateProduct':openProduct(editor?.id,{copy:true});break;case 'addVariant':syncVariants();if(variants.length>=12){toast('Use up to 12 selections per product.');break}variants.push({id:'v-'+crypto.randomUUID().replaceAll('-','').slice(0,16),label:'',sku:'',price:Number($('#pPrice').value)||0});renderVariants();break;case 'addSpec':syncSpecs();if(specs.length>=20){toast('Use up to 20 specifications.');break}specs.push({key:'',value:''});renderSpecs();break;case 'moreProducts':renderProducts(true);break;case 'resetProductFilters':$('#productSearch').value='';$('#productStatusFilter').value=$('#productCategoryFilter').value='all';renderProducts();break;case 'refreshOrders':loadOrders();break;case 'refreshQuotes':loadQuotes(activeQuote?.id);break;case 'newQuote':newQuoteDraft();break;case 'qAddCustomBtn':addCustomQuoteItem();break;case 'qSaveBtn':saveQuote();break;case 'qReviseBtn':reviseQuote();break;case 'qCopyWaBtn':copyQuoteWhatsApp();break;case 'qPrintBtn':printQuote();break;case 'newAccount':case 'firstAccount':newAccount();break;case 'refreshActivity':loadActivity();break;case 'downloadProducts':downloadProductList();break;case 'logoutButton':logout();break;case 'sidebarToggle':const open=$('#sidebar').classList.toggle('open');button.setAttribute('aria-expanded',String(open));break;case 'printGuide':document.body.classList.remove('printing-quote');window.print();break;case 'retryLoad':init();break}});
 $('#productForm').addEventListener('input',event=>{if(event.target.id==='pName'&&!slugEdited)$('#pSlug').value=slugify(event.target.value)||'product-'+crypto.randomUUID().slice(0,8);if(event.target.id==='pSlug')slugEdited=true;if(event.target.id==='pPrice'&&variants.length<=1){if(variants[0])variants[0].price=Number(event.target.value)||0;renderVariants()}if(event.target.dataset.variantPrice==='0')$('#pPrice').value=event.target.value;updatePreview()});
 $('#pPricePending').addEventListener('change',()=>{$('#pPrice').min=$('#pPricePending').checked?'0':'1';if($('#pPricePending').checked&&!$('#pPrice').value)$('#pPrice').value='0';syncVariants();renderVariants();if($('#pPricePending').checked)$('#pApproved').checked=false});
 $('#productSearch').addEventListener('input',()=>renderProducts());$('#productStatusFilter').addEventListener('change',()=>renderProducts());$('#productCategoryFilter').addEventListener('change',()=>renderProducts());$('#photoUpload').addEventListener('change',event=>uploadPhotos([...event.target.files]));
@@ -62,3 +62,174 @@ const heartbeat=setInterval(async()=>{if(leaving||!auth)return;if(Date.now()-las
 addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#sidebar').classList.contains('open')){$('#sidebar').classList.remove('open');$('#sidebarToggle').setAttribute('aria-expanded','false');$('#sidebarToggle').focus()}});
 addEventListener('pagehide',()=>{leaving=true;orderEpoch++;clearInterval(heartbeat);$('#ordersList').replaceChildren();$('#actionDialog').replaceChildren();$$('input[type=password]').forEach(field=>field.value='')});addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
 async function init(){leaving=false;$('#loadingState').hidden=false;$('#loadError').hidden=true;$('#workspaceContent').hidden=true;try{auth=await api('/api/admin/auth/me');$('#ownerLogout').hidden=auth.user.mode!=='owner';$('#logoutButton').hidden=auth.user.mode==='owner';for(const el of $$('[data-capability]'))el.hidden=!auth.capabilities[el.dataset.capability];$('#signedInName').textContent=auth.user.name;const [catalogue,docs,shop]=await Promise.all([api('/api/admin/products'),api('/api/admin/catalogues'),api(auth.capabilities.settings?'/api/admin/settings':'/api/config')]);products=catalogue.products;documents=docs.catalogues;settings=shop.business;payments=shop.payments;window.MMKWebsiteEditor?.init({api,auth,products,settings,onSettingsSaved:business=>{settings=business;fillSettings();renderOverview()},onProductSaved:product=>{products=products.map(p=>p.id===product.id?product:p);renderOptions();renderProducts();renderOverview()}});renderOptions();renderOverview();renderProducts();renderCatalogues();if(auth.capabilities.settings)fillSettings();$('#workspaceContent').hidden=false;$('#loadingState').hidden=true;const section=location.hash.slice(1);await showSection(labels[section]?section:'overview',{initial:true})}catch(error){if(leaving)return;$('#loadingState').hidden=true;$('#loadErrorText').textContent=error.message;$('#loadError').hidden=false}}init();
+
+/* Industry-Grade Custom Quote Maker */
+let quotesCache=[],activeQuote=null,quoteItems=[];
+const defaultValidUntil=()=>{const d=new Date(Date.now()+14*864e5);return d.toISOString().slice(0,10)};
+const paiseToRupees=p=>Math.round(Number(p||0))/100;
+const rupeesToPaise=r=>Math.max(0,Math.round((Number(r)||0)*100));
+function quoteTotals(){
+  const subtotalPaise=quoteItems.reduce((s,it)=>s+Math.round(Math.max(0,Number(it.qty)||0)*Math.max(0,Number(it.ratePaise)||0)),0);
+  const mrpTotalPaise=quoteItems.reduce((s,it)=>s+Math.round(Math.max(0,Number(it.qty)||0)*Math.max(0,Number(it.mrpPaise||it.ratePaise)||0)),0);
+  const gstMode=$('#qGstMode')?.value==='add'?'add':'inclusive';
+  const gstBps=gstMode==='add'?Math.round(Math.max(0,Math.min(28,Number($('#qGstPct')?.value||0)))*100):0;
+  const deliveryPaise=rupeesToPaise($('#qDelivery')?.value||0);
+  const taxPaise=gstMode==='add'?Math.round(subtotalPaise*gstBps/10000):0;
+  const totalPaise=subtotalPaise+taxPaise+deliveryPaise;
+  const savingsPaise=Math.max(0,mrpTotalPaise-subtotalPaise);
+  return {subtotalPaise,mrpTotalPaise,gstMode,gstBps,deliveryPaise,taxPaise,totalPaise,savingsPaise};
+}
+function renderQuoteSummary(){
+  const t=quoteTotals();
+  const rows=[`<div class="quote-summary-row"><span>Items subtotal (${quoteItems.length})</span><strong>${money(paiseToRupees(t.subtotalPaise))}</strong></div>`];
+  if($('#qShowMrp')?.checked&&t.savingsPaise>0)rows.push(`<div class="quote-summary-row"><span>Reference MRP savings</span><strong>−${money(paiseToRupees(t.savingsPaise))}</strong></div>`);
+  rows.push(t.gstMode==='add'?`<div class="quote-summary-row"><span>GST (${(t.gstBps/100).toFixed(t.gstBps%100?1:0)}%)</span><strong>${money(paiseToRupees(t.taxPaise))}</strong></div>`:`<div class="quote-summary-row"><span>GST</span><span>Included in rates</span></div>`);
+  if(t.deliveryPaise>0)rows.push(`<div class="quote-summary-row"><span>Delivery / Freight</span><strong>${money(paiseToRupees(t.deliveryPaise))}</strong></div>`);
+  rows.push(`<div class="quote-summary-row total"><span>Estimated Total</span><span>${money(paiseToRupees(t.totalPaise))}</span></div>`);
+  $('#qTotalsSummary').innerHTML=rows.join('');
+}
+function renderQuoteItems(){
+  const units=['Nos','Box','Coil','Set','Meter'];
+  if(!quoteItems.length){$('#qItemsBody').innerHTML='<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">Search catalogue above or click "+ Custom item" to start building this quote.</td></tr>';renderQuoteSummary();return}
+  $('#qItemsBody').innerHTML=quoteItems.map((it,i)=>{
+    const linePaise=Math.round(Math.max(0,Number(it.qty)||0)*Math.max(0,Number(it.ratePaise)||0));
+    const mrp=paiseToRupees(it.mrpPaise);
+    const disc=it.mrpPaise>0?`<div class="quote-disc-row"><button type="button" data-quote-disc="${i}:10">-10%</button><button type="button" data-quote-disc="${i}:15">-15%</button><button type="button" data-quote-disc="${i}:20">-20%</button></div>`:'';
+    return `<tr data-qrow="${i}"><td><input data-qf="section" value="${E(it.section||'')}" placeholder="General / Room"></td><td><input data-qf="name" value="${E(it.name||'')}" placeholder="Item name"><input data-qf="sku" value="${E(it.sku||'')}" placeholder="SKU / spec (optional)" style="margin-top:4px;font-size:11px"></td><td style="width:74px"><input data-qf="qty" type="number" min="0.01" step="0.01" value="${Number(it.qty)||1}"></td><td style="width:88px"><select data-qf="unit">${units.map(u=>`<option value="${u}"${it.unit===u?' selected':''}>${u}</option>`).join('')}</select></td><td style="width:105px"><input data-qf="mrp" type="number" min="0" step="0.01" value="${mrp}">${disc}</td><td style="width:110px"><input data-qf="rate" type="number" min="0" step="0.01" value="${paiseToRupees(it.ratePaise)}"></td><td style="white-space:nowrap;font-weight:600;padding-top:12px">${money(paiseToRupees(linePaise))}</td><td><button type="button" class="quote-remove-btn" data-quote-del="${i}" aria-label="Remove item">×</button></td></tr>`;
+  }).join('');
+  renderQuoteSummary();
+}
+function addQuoteProduct(productId){
+  const p=products.find(x=>x.id===productId);if(!p)return;
+  const v=p.variants?.[0];
+  const mrpPaise=rupeesToPaise(v?.price??p.price??0);
+  quoteItems.push({section:'General',name:p.name+(v?.label&&p.variants?.length>1?' — '+v.label:''),sku:v?.sku||p.catalogueCode||'',unit:'Nos',qty:1,mrpPaise,ratePaise:mrpPaise,image:p.image||''});
+  $('#qCatSearch').value='';$('#qCatResults').hidden=true;
+  renderQuoteItems();
+}
+function addCustomQuoteItem(){
+  quoteItems.push({section:'General',name:'',sku:'',unit:'Nos',qty:1,mrpPaise:0,ratePaise:0,image:''});
+  renderQuoteItems();
+  $(`#qItemsBody [data-qrow="${quoteItems.length-1}"] [data-qf="name"]`)?.focus();
+}
+function newQuoteDraft(){
+  activeQuote=null;quoteItems=[];
+  $('#qBadgeNumber').textContent='New Draft';$('#qBadgeVersion').textContent='v1';$('#qReviseBtn').hidden=true;
+  $('#qCustomerName').value='';$('#qCustomerPhone').value='';$('#qProjectName').value='';
+  $('#qValidUntil').value=defaultValidUntil();$('#qStatus').value='draft';
+  $('#qGstMode').value='inclusive';$('#qGstPct').value='18';$('#qDelivery').value='0';$('#qShowMrp').checked=true;
+  $('#qNotes').value='';$('#qTerms').value='Prices valid until expiry date. Goods supplied against confirmed advance.';
+  renderQuotesList();renderQuoteItems();
+}
+function renderQuotesList(){
+  const box=$('#quotesList');
+  if(!quotesCache.length){box.innerHTML='<p style="font-size:13px;color:var(--muted);margin:0">No saved quotations yet. Create your first custom quote.</p>';return}
+  box.innerHTML=quotesCache.map(q=>`<button type="button" class="quote-list-item" data-quote-open="${E(q.id)}"${activeQuote?.id===q.id?' aria-current="true"':''}><strong><span>${E(q.quote_number)}</span><span class="quote-pill ${E(q.status)}">${E(q.status)}</span></strong><span>${E(q.customer_name||'Unnamed client')}${q.project_name?' · '+E(q.project_name):''}</span><small><span>v${Number(q.version||1)}</span><b>${money(paiseToRupees(q.total_paise))}</b></small></button>`).join('');
+}
+async function loadQuotes(selectId){
+  try{
+    const res=await api('/api/admin/quotes');
+    quotesCache=res.quotes||[];
+    renderQuotesList();
+    if(selectId)await openQuote(selectId);
+    else if(!activeQuote&&quotesCache.length)await openQuote(quotesCache[0].id);
+    else if(!activeQuote)newQuoteDraft();
+  }catch(e){toast(e.message)}
+}
+async function openQuote(id){
+  try{
+    const res=await api('/api/admin/quotes/'+encodeURIComponent(id));
+    const q=res.quote,d=q.data||{};
+    activeQuote=q;
+    quoteItems=Array.isArray(d.items)?d.items.map(it=>({...it})):[];
+    $('#qBadgeNumber').textContent=q.quote_number;$('#qBadgeVersion').textContent='v'+Number(q.version||1);$('#qReviseBtn').hidden=false;
+    $('#qCustomerName').value=q.customer_name||'';$('#qCustomerPhone').value=q.customer_phone||'';$('#qProjectName').value=q.project_name||'';
+    $('#qValidUntil').value=q.valid_until||defaultValidUntil();$('#qStatus').value=q.status||'draft';
+    $('#qGstMode').value=d.gstMode==='add'?'add':'inclusive';$('#qGstPct').value=d.gstBps?String(d.gstBps/100):'18';
+    $('#qDelivery').value=String(paiseToRupees(d.deliveryPaise||0));$('#qShowMrp').checked=d.showMrp!==false;
+    $('#qNotes').value=d.notes||'';$('#qTerms').value=d.terms||'';
+    renderQuotesList();renderQuoteItems();
+  }catch(e){toast(e.message)}
+}
+function collectQuotePayload(){
+  const t=quoteTotals();
+  return {
+    id:activeQuote?.id,
+    revision:activeQuote?.revision,
+    customerName:$('#qCustomerName').value.trim(),
+    customerPhone:$('#qCustomerPhone').value.trim(),
+    projectName:$('#qProjectName').value.trim(),
+    validUntil:$('#qValidUntil').value,
+    status:$('#qStatus').value,
+    showMrp:$('#qShowMrp').checked,
+    gstMode:t.gstMode,
+    gstBps:t.gstBps,
+    deliveryPaise:t.deliveryPaise,
+    notes:$('#qNotes').value.trim(),
+    terms:$('#qTerms').value.trim(),
+    items:quoteItems.filter(it=>it.name.trim()||it.ratePaise>0).map(it=>({section:it.section||'General',name:it.name.trim()||'Custom item',sku:it.sku||'',unit:it.unit||'Nos',qty:Math.max(0.01,Number(it.qty)||1),mrpPaise:Math.max(0,Number(it.mrpPaise)||0),ratePaise:Math.max(0,Number(it.ratePaise)||0),image:it.image||''}))
+  };
+}
+async function saveQuote(){
+  const payload=collectQuotePayload();
+  if(!payload.items.length){toast('Add at least one item before saving.');return}
+  try{
+    $('#qSaveBtn').disabled=true;
+    const res=await post('/api/admin/quotes',payload);
+    activeQuote=res.quote;
+    toast(`Saved ${res.quote.quote_number}.`);
+    await loadQuotes(res.quote.id);
+  }catch(e){toast(e.message)}finally{$('#qSaveBtn').disabled=false}
+}
+async function reviseQuote(){
+  if(!activeQuote?.id)return;
+  try{
+    $('#qReviseBtn').disabled=true;
+    const res=await post(`/api/admin/quotes/${encodeURIComponent(activeQuote.id)}/revise`,{});
+    toast(`Created revision ${res.quote.quote_number}.`);
+    await loadQuotes(res.quote.id);
+  }catch(e){toast(e.message)}finally{$('#qReviseBtn').disabled=false}
+}
+async function copyQuoteWhatsApp(){
+  const t=quoteTotals(),cust=$('#qCustomerName').value.trim()||'Client',proj=$('#qProjectName').value.trim(),num=activeQuote?.quote_number||'Draft Quote';
+  const lines=[`*MMK ENTERPRISES — ${num}*`,cust+(proj?` (${proj})`:''),'',...quoteItems.map((it,i)=>`${i+1}. ${it.name||'Item'} — ${it.qty} ${it.unit} × ${money(paiseToRupees(it.ratePaise))} = ${money(paiseToRupees(Math.round(it.qty*it.ratePaise)))}`),'',`Estimated Total: *${money(paiseToRupees(t.totalPaise))}* (${t.gstMode==='add'?'incl. GST':'rates incl. GST'})`];
+  if($('#qValidUntil').value)lines.push(`Valid until: ${$('#qValidUntil').value}`);
+  try{await navigator.clipboard.writeText(lines.join('\n'));toast('WhatsApp quote summary copied.')}catch{toast('Could not copy automatically.')}
+}
+function renderQuotePrintSheet(){
+  const t=quoteTotals(),showMrp=$('#qShowMrp').checked,biz=settings||{};
+  const num=activeQuote?.quote_number||'DRAFT QUOTE',ver='v'+Number(activeQuote?.version||1);
+  const groups=[];for(const it of quoteItems){const sec=(it.section||'General').trim()||'General';let g=groups.find(x=>x.sec===sec);if(!g){g={sec,rows:[]};groups.push(g)}g.rows.push(it)}
+  const rowsHtml=groups.map(g=>`<tr class="qp-sec-row"><td colspan="${showMrp?6:5}">${E(g.sec)}</td></tr>`+g.rows.map((it,idx)=>{
+    const linePaise=Math.round(Math.max(0,Number(it.qty)||0)*Math.max(0,Number(it.ratePaise)||0));
+    return `<tr><td>${idx+1}</td><td><strong>${E(it.name||'Item')}</strong>${it.sku?`<br><small style="color:#6e6e73">${E(it.sku)}</small>`:''}</td><td class="qp-num">${Number(it.qty)||1} ${E(it.unit||'Nos')}</td>${showMrp?`<td class="qp-num" style="color:#6e6e73">${it.mrpPaise>0?money(paiseToRupees(it.mrpPaise)):'—'}</td>`:''}<td class="qp-num">${money(paiseToRupees(it.ratePaise))}</td><td class="qp-num"><strong>${money(paiseToRupees(linePaise))}</strong></td></tr>`;
+  }).join('')).join('');
+  $('#quotePrintSheet').innerHTML=`<div class="qp-head"><div class="qp-brand"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#0a0b0e"/><path d="M11 49V15h7.5L28 31.5 37.5 15H45v15.5l-6 5.5V26.2L29.5 41h-3L17 26.2V49H11Z" fill="#fff"/><path d="M39 36.5 46.2 49H53L43.5 32.5 39 36.5Z" fill="#fff" fill-opacity=".88"/><path d="M26 45.5 47.5 24l-4.5-1.4L55 15l-4.2 13.8-2.4-4-20.4 23.2-2-2.5Z" fill="#0071e3"/></svg><div><h1>MMK ENTERPRISES</h1><small>${E(biz.tagline||'ARCHITECTURAL ELECTRICALS & LIGHTING')}</small><p style="margin:4px 0 0;font-size:9px;color:#555">${E([biz.address,biz.phone,biz.email].filter(Boolean).join(' · '))}</p></div></div><div class="qp-doc-meta"><span class="qp-doc-tag">ESTIMATED QUOTATION — NOT A TAX INVOICE</span><h2>${E(num)} · ${E(ver)}</h2><p>Date: ${new Date().toLocaleDateString('en-IN')}</p><p>Valid Until: ${E($('#qValidUntil').value||'—')}</p></div></div><div class="qp-client-grid"><div><h4>Prepared For</h4><p><strong>${E($('#qCustomerName').value||'Valued Client')}</strong></p><p>${E($('#qCustomerPhone').value||'')}</p></div><div><h4>Project / Site Reference</h4><p><strong>${E($('#qProjectName').value||'Custom Electrical & Lighting Supply')}</strong></p><p>Status: ${E($('#qStatus').value.toUpperCase())}</p></div></div><table class="qp-table"><thead><tr><th style="width:28px">#</th><th>Description &amp; Specification</th><th class="qp-num">Qty</th>${showMrp?'<th class="qp-num">Ref. MRP</th>':''}<th class="qp-num">Quoted Rate</th><th class="qp-num">Amount</th></tr></thead><tbody>${rowsHtml}</tbody></table><div class="qp-foot-grid"><div class="qp-notes">${$('#qNotes').value.trim()?`<h4>Project Notes</h4><p>${E($('#qNotes').value)}</p>`:''}${$('#qTerms').value.trim()?`<h4>Terms &amp; Conditions</h4><p>${E($('#qTerms').value)}</p>`:''}</div><div class="qp-totals"><div class="qp-tot-row"><span>Items Subtotal</span><span>${money(paiseToRupees(t.subtotalPaise))}</span></div><div class="qp-tot-row"><span>GST</span><span>${t.gstMode==='add'?money(paiseToRupees(t.taxPaise))+' ('+(t.gstBps/100)+'%)':'Included'}</span></div>${t.deliveryPaise>0?`<div class="qp-tot-row"><span>Delivery / Freight</span><span>${money(paiseToRupees(t.deliveryPaise))}</span></div>`:''}<div class="qp-tot-row grand"><span>Estimated Total</span><span>${money(paiseToRupees(t.totalPaise))}</span></div>${showMrp&&t.savingsPaise>0?`<div class="qp-savings"><span>Total Savings vs. MRP</span><span>${money(paiseToRupees(t.savingsPaise))}</span></div>`:''}</div></div><div class="qp-sign"><span>Prepared by MMK Enterprises</span><span>Authorized Signatory</span></div>`;
+}
+function printQuote(){
+  if(!quoteItems.length){toast('Add at least one item before printing.');return}
+  renderQuotePrintSheet();
+  document.body.classList.add('printing-quote');
+  window.print();
+  setTimeout(()=>document.body.classList.remove('printing-quote'),500);
+}
+$('#qCatSearch')?.addEventListener('input',event=>{
+  const term=event.target.value.trim().toLowerCase(),box=$('#qCatResults');
+  if(!term){box.hidden=true;box.replaceChildren();return}
+  const matches=products.filter(p=>[p.name,p.brand,p.category,p.catalogueCode].join(' ').toLowerCase().includes(term)).slice(0,8);
+  box.innerHTML=matches.length?matches.map(p=>`<button type="button" class="quote-cat-row" data-cat-pick="${p.id}"><span><strong>${E(p.name)}</strong><small>${E(p.brand||'MMK')}${p.catalogueCode?' · '+E(p.catalogueCode):''}</small></span><b>${money(p.variants?.[0]?.price??p.price??0)}</b></button>`).join(''):'<div style="padding:10px 13px;font-size:12px;color:var(--muted)">No catalogue match — use "+ Custom item".</div>';
+  box.hidden=false;
+});
+$('#qItemsBody')?.addEventListener('input',event=>{
+  const row=event.target.closest('tr[data-qrow]');if(!row)return;
+  const it=quoteItems[Number(row.dataset.qrow)],f=event.target.dataset.qf;if(!it||!f)return;
+  if(f==='section'||f==='name'||f==='sku'||f==='unit')it[f]=event.target.value;
+  else if(f==='qty')it.qty=Math.max(0,Number(event.target.value)||0);
+  else if(f==='mrp')it.mrpPaise=rupeesToPaise(event.target.value);
+  else if(f==='rate')it.ratePaise=rupeesToPaise(event.target.value);
+  const lineCell=row.children[6];
+  if(lineCell)lineCell.textContent=money(paiseToRupees(Math.round(Math.max(0,it.qty)*Math.max(0,it.ratePaise))));
+  renderQuoteSummary();
+});
+$('#qItemsBody')?.addEventListener('change',event=>{if(event.target.dataset.qf==='unit'){const row=event.target.closest('tr[data-qrow]');if(row&&quoteItems[Number(row.dataset.qrow)])quoteItems[Number(row.dataset.qrow)].unit=event.target.value}});
+for(const id of ['#qGstMode','#qGstPct','#qDelivery','#qShowMrp'])$(id)?.addEventListener('input',renderQuoteSummary);

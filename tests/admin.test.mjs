@@ -167,6 +167,17 @@ test('independent owner bootstrap rejects spoofed ChatGPT headers, enforces sing
   assert.equal((await call(dad,'/api/admin/accounts','POST',{name:'Rogue',username:'rogue',role:'owner'})).status,403);
   const ownerRow=sqlite.prepare("SELECT id,version FROM admin_users WHERE role='owner'").get();
   assert.equal((await call(ownerClient,'/api/admin/accounts/'+ownerRow.id,'POST',{version:ownerRow.version,action:'disable'})).status,403);
+  // Manager (Dad) can create, update with optimistic revision, and revise custom quotes; catalogue role is blocked (403).
+  const q1=await call(dad,'/api/admin/quotes','POST',{customerName:'Prestige Villa',customerPhone:'+91 9800000000',projectName:'3BHK Wiring',validUntil:'2026-12-31',status:'draft',showMrp:true,gstMode:'add',gstBps:1800,deliveryPaise:50000,items:[{section:'Living Room',name:'Legrand Switch 6A',sku:'LG-6A',unit:'Nos',qty:10,mrpPaise:10000,ratePaise:8000}]});
+  assert.equal(q1.status,200);assert.equal(q1.body.quote.total_paise,144400);assert.equal(q1.body.quote.version,1);
+  assert.equal((await call(dad,'/api/admin/quotes','POST',{id:q1.body.quote.id,revision:'stale-rev',customerName:'Prestige Villa',items:[{name:'X',qty:1,ratePaise:100}]})).status,409);
+  const q2=await call(dad,'/api/admin/quotes/'+q1.body.quote.id+'/revise','POST',{});
+  assert.equal(q2.status,200);assert.equal(q2.body.quote.version,2);assert.ok(q2.body.quote.quote_number.endsWith('-v2'));
+  const catInv=await call(ownerClient,'/api/admin/accounts','POST',{name:'Cat',username:'cat-editor',role:'catalogue'});
+  const cat={cookie:'',csrf:''};
+  await call(cat,'/api/admin/auth/activate','POST',{token:catInv.body.setupPath.split('=')[1],password:PASSWORD});
+  cat.csrf=(await call(cat,'/api/admin/auth/me')).body.csrfToken;
+  assert.equal((await call(cat,'/api/admin/quotes')).status,403);
   // Owner can export and change own password in password mode.
   assert.equal((await call(ownerClient,'/api/admin/export')).status,200);
   const newPass='test-only Independent owner 99!';

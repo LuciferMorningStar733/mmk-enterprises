@@ -10,7 +10,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button,a{
 .header.is-scrolled{background:rgba(16,18,23,.88);border-color:rgba(255,255,255,.18);box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .header nav a,.orders-link{font-size:13px;min-height:44px;display:inline-flex;align-items:center;position:relative;color:#d2d2d7}.header nav a:hover,.orders-link:hover{color:#fff}
 .header nav a:after{content:'';position:absolute;left:0;right:0;bottom:7px;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}.header nav a:hover:after,.header nav a[aria-current]:after{transform:scaleX(1)}.header nav a[aria-current]{color:#fff}
-.logo-mark{color:#f5f5f7;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06);box-shadow:none}
+.logo-mark{color:#f5f5f7;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06);box-shadow:none}.mmk-mark{width:20px;height:20px;display:block}
 .bag{font-size:13px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#f5f5f7;transition:background .2s,transform .2s}.bag span{background:#0071e3;color:#fff;font-size:11px}.bag:hover{background:rgba(255,255,255,.14);box-shadow:none}.menu-toggle{border-radius:12px}
 .hero{padding-top:56px;padding-bottom:78px;gap:clamp(24px,4vw,68px)}.hero-copy:before{display:none}
 .hero h1{font-size:clamp(54px,6.2vw,90px);line-height:1.04;letter-spacing:-.05em;text-shadow:none;color:#f5f5f7}

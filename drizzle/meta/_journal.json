@@ -43,6 +43,13 @@
       "when": 1793957635016,
       "tag": "0005_silly_shape",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796248000000,
+      "tag": "0006_quotations",
+      "breakpoints": true
     }
   ]
 }
