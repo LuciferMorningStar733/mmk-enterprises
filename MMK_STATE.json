@@ -16,7 +16,7 @@
     "database": "Turso Free (libsql://mmk-prod-mabdul5.aws-ap-south-1.turso.io)",
     "storage": "Netlify Blobs (mmk-uploads)",
     "ownerAccountBootstrapped": true,
-    "customDomainCutover": "pending (mmkenterprises.in still on ChatGPT Sites)"
+    "customDomainCutover": "completed (2026-12-03: mmkenterprises.in -> Netlify 75.2.60.5, SSL active, Server: Netlify)"
   },
   "runtime": {
     "os": "Windows",
