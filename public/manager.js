@@ -52,7 +52,7 @@ async function accountAction(id,action){const account=accounts.find(item=>item.i
 $('#passwordForm').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const data=new FormData(form);if(data.get('newPassword')!==data.get('confirmPassword')){$('#passwordMessage').textContent='The new passwords do not match.';return}const button=form.querySelector('[type=submit]');button.disabled=true;$('#passwordMessage').textContent='Updating your password…';try{await post('/api/admin/auth/password',{currentPassword:data.get('currentPassword'),newPassword:data.get('newPassword')});auth=await api('/api/admin/auth/me');form.reset();$('#passwordMessage').textContent='Password changed. Other devices have been signed out.';$('#passwordMessage').classList.add('success')}catch(error){$('#passwordMessage').textContent=error.message;$('#passwordMessage').classList.remove('success')}finally{button.disabled=false}});
 function downloadProductList(){const cell=value=>{let text=String(value??'');if(/^[=+\-@\t\r]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"'};const rows=[['Product','Brand','Category','Model code','Price INR','Quantity','Stock confirmed','Status'],...products.map(p=>[p.name,p.brand,p.category,p.catalogueCode,p.price,p.stock,p.stockConfirmed?'Yes':'No',state(p)])];const blob=new Blob(['\ufeff'+rows.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='mmk-product-list.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function logout(){if(uploading||saving){toast('Wait for the current save or upload to finish.');return}if((productDirty()||sessionDirty())&&!await confirmAction('Sign out without saving?','Your latest unsaved edits will be discarded.','Sign out'))return;try{const result=await post('/api/admin/auth/logout',{});leaving=true;$('#ordersList').replaceChildren();$('#actionDialog').replaceChildren();if(result.ownerSignOut)location.assign(result.ownerSignOut);else location.replace('/admin/login')}catch(error){toast(error.message)}}
-document.addEventListener('click',event=>{const button=event.target.closest('button,a');if(!button)return;if(button.id==='ownerLogout'&&(productDirty()||sessionDirty()||uploading||saving)){event.preventDefault();toast('Save or discard your current edits before signing out.');return}if(button.hasAttribute('data-close-action')){event.preventDefault();dialogClose();return}if(button.dataset.section){event.preventDefault();showSection(button.dataset.section);return}if(button.hasAttribute('data-new-product')){event.preventDefault();openProduct();return}if(button.dataset.edit!==undefined){openProduct(Number(button.dataset.edit));return}if(button.dataset.editCatalogue){editCatalogue(button.dataset.editCatalogue);return}if(button.dataset.resetAccount){accountAction(button.dataset.resetAccount,'reset');return}if(button.dataset.disableAccount){accountAction(button.dataset.disableAccount,'disable');return}if(button.dataset.roleAccount){accountAction(button.dataset.roleAccount,'role');return}for(const [attribute,delta]of [['photoUp',-1],['photoDown',1]])if(button.dataset[attribute]!==undefined){const i=Number(button.dataset[attribute]),other=i+delta;[photos[i],photos[other]]=[photos[other],photos[i]];renderPhotos();return}if(button.dataset.photoRemove!==undefined){photos.splice(Number(button.dataset.photoRemove),1);renderPhotos();return}if(button.dataset.variantRemove!==undefined){syncVariants();variants.splice(Number(button.dataset.variantRemove),1);renderVariants();updatePreview();return}if(button.dataset.specRemove!==undefined){syncSpecs();specs.splice(Number(button.dataset.specRemove),1);renderSpecs();return}if(button.dataset.quoteOpen){openQuote(button.dataset.quoteOpen);return}if(button.dataset.quoteDel!==undefined){quoteItems.splice(Number(button.dataset.quoteDel),1);renderQuoteItems();return}if(button.dataset.quoteDisc!==undefined){const [idx,pct]=button.dataset.quoteDisc.split(':').map(Number);const item=quoteItems[idx];if(item&&item.mrpPaise>0){item.ratePaise=Math.round(item.mrpPaise*(100-pct)/100);renderQuoteItems()}return}if(button.dataset.catPick!==undefined){addQuoteProduct(Number(button.dataset.catPick));return}switch(button.id){case 'closeEditor':closeProduct();break;case 'archiveProduct':archiveProduct();break;case 'duplicateProduct':openProduct(editor?.id,{copy:true});break;case 'addVariant':syncVariants();if(variants.length>=12){toast('Use up to 12 selections per product.');break}variants.push({id:'v-'+crypto.randomUUID().replaceAll('-','').slice(0,16),label:'',sku:'',price:Number($('#pPrice').value)||0});renderVariants();break;case 'addSpec':syncSpecs();if(specs.length>=20){toast('Use up to 20 specifications.');break}specs.push({key:'',value:''});renderSpecs();break;case 'moreProducts':renderProducts(true);break;case 'resetProductFilters':$('#productSearch').value='';$('#productStatusFilter').value=$('#productCategoryFilter').value='all';renderProducts();break;case 'refreshOrders':loadOrders();break;case 'refreshQuotes':loadQuotes(activeQuote?.id);break;case 'newQuote':newQuoteDraft();break;case 'qAddCustomBtn':addCustomQuoteItem();break;case 'qSaveBtn':saveQuote();break;case 'qReviseBtn':reviseQuote();break;case 'qCopyWaBtn':copyQuoteWhatsApp();break;case 'qPrintBtn':printQuote();break;case 'newAccount':case 'firstAccount':newAccount();break;case 'refreshActivity':loadActivity();break;case 'downloadProducts':downloadProductList();break;case 'logoutButton':logout();break;case 'sidebarToggle':const open=$('#sidebar').classList.toggle('open');button.setAttribute('aria-expanded',String(open));break;case 'printGuide':document.body.classList.remove('printing-quote');window.print();break;case 'retryLoad':init();break}});
+document.addEventListener('click',event=>{const button=event.target.closest('button,a');if(!button)return;if(button.id==='ownerLogout'&&(productDirty()||sessionDirty()||uploading||saving)){event.preventDefault();toast('Save or discard your current edits before signing out.');return}if(button.hasAttribute('data-close-action')){event.preventDefault();dialogClose();return}if(button.dataset.section){event.preventDefault();showSection(button.dataset.section);return}if(button.hasAttribute('data-new-product')){event.preventDefault();openProduct();return}if(button.dataset.edit!==undefined){openProduct(Number(button.dataset.edit));return}if(button.dataset.editCatalogue){editCatalogue(button.dataset.editCatalogue);return}if(button.dataset.resetAccount){accountAction(button.dataset.resetAccount,'reset');return}if(button.dataset.disableAccount){accountAction(button.dataset.disableAccount,'disable');return}if(button.dataset.roleAccount){accountAction(button.dataset.roleAccount,'role');return}for(const [attribute,delta]of [['photoUp',-1],['photoDown',1]])if(button.dataset[attribute]!==undefined){const i=Number(button.dataset[attribute]),other=i+delta;[photos[i],photos[other]]=[photos[other],photos[i]];renderPhotos();return}if(button.dataset.photoRemove!==undefined){photos.splice(Number(button.dataset.photoRemove),1);renderPhotos();return}if(button.dataset.variantRemove!==undefined){syncVariants();variants.splice(Number(button.dataset.variantRemove),1);renderVariants();updatePreview();return}if(button.dataset.specRemove!==undefined){syncSpecs();specs.splice(Number(button.dataset.specRemove),1);renderSpecs();return}if(button.dataset.quoteOpen){openQuote(button.dataset.quoteOpen);return}if(button.dataset.quoteDel!==undefined){quoteItems.splice(Number(button.dataset.quoteDel),1);renderQuoteItems();return}if(button.dataset.quoteDisc!==undefined){const [idx,pct]=button.dataset.quoteDisc.split(':').map(Number);const item=quoteItems[idx];if(item&&item.mrpPaise>0){item.ratePaise=Math.round(item.mrpPaise*(100-pct)/100);renderQuoteItems()}return}if(button.dataset.catPick!==undefined){addQuoteProduct(Number(button.dataset.catPick));return}switch(button.id){case 'closeEditor':closeProduct();break;case 'archiveProduct':archiveProduct();break;case 'duplicateProduct':openProduct(editor?.id,{copy:true});break;case 'addVariant':syncVariants();if(variants.length>=12){toast('Use up to 12 selections per product.');break}variants.push({id:'v-'+crypto.randomUUID().replaceAll('-','').slice(0,16),label:'',sku:'',price:Number($('#pPrice').value)||0});renderVariants();break;case 'addSpec':syncSpecs();if(specs.length>=20){toast('Use up to 20 specifications.');break}specs.push({key:'',value:''});renderSpecs();break;case 'moreProducts':renderProducts(true);break;case 'resetProductFilters':$('#productSearch').value='';$('#productStatusFilter').value=$('#productCategoryFilter').value='all';renderProducts();break;case 'refreshOrders':loadOrders();break;case 'refreshQuotes':loadQuotes(activeQuote?.id);break;case 'newQuote':newQuoteDraft();break;case 'qDuplicateBtn':duplicateQuoteDraft();break;case 'qAddCustomBtn':addCustomQuoteItem();break;case 'qSaveBtn':saveQuote();break;case 'qReviseBtn':reviseQuote();break;case 'qCopyWaBtn':copyQuoteWhatsApp();break;case 'qSendWaBtn':sendQuoteWhatsApp();break;case 'qRound100Btn':roundQuoteTo100();break;case 'qApplyTargetBtn':applyQuoteTargetTotal();break;case 'qPrintBtn':printQuote();break;case 'newAccount':case 'firstAccount':newAccount();break;case 'refreshActivity':loadActivity();break;case 'downloadProducts':downloadProductList();break;case 'logoutButton':logout();break;case 'sidebarToggle':const open=$('#sidebar').classList.toggle('open');button.setAttribute('aria-expanded',String(open));break;case 'printGuide':document.body.classList.remove('printing-quote');window.print();break;case 'retryLoad':init();break}});
 $('#productForm').addEventListener('input',event=>{if(event.target.id==='pName'&&!slugEdited)$('#pSlug').value=slugify(event.target.value)||'product-'+crypto.randomUUID().slice(0,8);if(event.target.id==='pSlug')slugEdited=true;if(event.target.id==='pPrice'&&variants.length<=1){if(variants[0])variants[0].price=Number(event.target.value)||0;renderVariants()}if(event.target.dataset.variantPrice==='0')$('#pPrice').value=event.target.value;updatePreview()});
 $('#pPricePending').addEventListener('change',()=>{$('#pPrice').min=$('#pPricePending').checked?'0':'1';if($('#pPricePending').checked&&!$('#pPrice').value)$('#pPrice').value='0';syncVariants();renderVariants();if($('#pPricePending').checked)$('#pApproved').checked=false});
 $('#productSearch').addEventListener('input',()=>renderProducts());$('#productStatusFilter').addEventListener('change',()=>renderProducts());$('#productCategoryFilter').addEventListener('change',()=>renderProducts());$('#photoUpload').addEventListener('change',event=>uploadPhotos([...event.target.files]));
@@ -77,18 +77,49 @@ function quoteTotals(){
   const gstBps=gstMode==='add'?Math.round(Math.max(0,Math.min(28,Number($('#qGstPct')?.value||0)))*100):0;
   const deliveryPaise=rupeesToPaise($('#qDelivery')?.value||0);
   const taxPaise=gstMode==='add'?Math.round(subtotalPaise*gstBps/10000):0;
-  const totalPaise=subtotalPaise+taxPaise+deliveryPaise;
-  const savingsPaise=Math.max(0,mrpTotalPaise-subtotalPaise);
-  return {subtotalPaise,mrpTotalPaise,gstMode,gstBps,deliveryPaise,taxPaise,totalPaise,savingsPaise};
+  const grossPaise=subtotalPaise+taxPaise+deliveryPaise;
+  const extraDiscountPaise=Math.min(grossPaise,rupeesToPaise($('#qExtraDiscount')?.value||0));
+  const totalPaise=grossPaise-extraDiscountPaise;
+  const savingsPaise=Math.max(0,mrpTotalPaise-subtotalPaise)+extraDiscountPaise;
+  return {subtotalPaise,mrpTotalPaise,gstMode,gstBps,deliveryPaise,taxPaise,grossPaise,extraDiscountPaise,totalPaise,savingsPaise};
 }
 function renderQuoteSummary(){
   const t=quoteTotals();
   const rows=[`<div class="quote-summary-row"><span>Items subtotal (${quoteItems.length})</span><strong>${money(paiseToRupees(t.subtotalPaise))}</strong></div>`];
-  if($('#qShowMrp')?.checked&&t.savingsPaise>0)rows.push(`<div class="quote-summary-row"><span>Reference MRP savings</span><strong>−${money(paiseToRupees(t.savingsPaise))}</strong></div>`);
+  if($('#qShowMrp')?.checked&&t.savingsPaise>0)rows.push(`<div class="quote-summary-row"><span>Total client savings</span><strong>−${money(paiseToRupees(t.savingsPaise))}</strong></div>`);
   rows.push(t.gstMode==='add'?`<div class="quote-summary-row"><span>GST (${(t.gstBps/100).toFixed(t.gstBps%100?1:0)}%)</span><strong>${money(paiseToRupees(t.taxPaise))}</strong></div>`:`<div class="quote-summary-row"><span>GST</span><span>Included in rates</span></div>`);
   if(t.deliveryPaise>0)rows.push(`<div class="quote-summary-row"><span>Delivery / Freight</span><strong>${money(paiseToRupees(t.deliveryPaise))}</strong></div>`);
+  if(t.extraDiscountPaise>0)rows.push(`<div class="quote-summary-row"><span>Trade Discount / Round-off</span><strong>−${money(paiseToRupees(t.extraDiscountPaise))}</strong></div>`);
   rows.push(`<div class="quote-summary-row total"><span>Estimated Total</span><span>${money(paiseToRupees(t.totalPaise))}</span></div>`);
   $('#qTotalsSummary').innerHTML=rows.join('');
+}
+function roundQuoteTo100(){
+  $('#qExtraDiscount').value='0';
+  const t=quoteTotals();
+  const remainder=t.grossPaise%10000;
+  if(remainder>0)$('#qExtraDiscount').value=String(paiseToRupees(remainder));
+  $('#qTargetTotal').value='';
+  renderQuoteSummary();
+}
+function applyQuoteTargetTotal(){
+  const target=rupeesToPaise($('#qTargetTotal')?.value||0);
+  if(!target)return;
+  $('#qExtraDiscount').value='0';
+  const t=quoteTotals();
+  const disc=Math.max(0,t.grossPaise-target);
+  $('#qExtraDiscount').value=String(paiseToRupees(disc));
+  renderQuoteSummary();
+}
+function renderFrequentItems(){
+  const bar=$('#qFrequentBar');if(!bar)return;
+  const picks=products.filter(p=>isListed(p)&&!p.pricePending).slice(0,8);
+  bar.innerHTML=picks.map(p=>`<button type="button" class="quote-freq-chip" data-cat-pick="${p.id}">+ ${E((p.catalogueCode||p.name).slice(0,26))}</button>`).join('');
+}
+function renderSavedClients(){
+  const dl=$('#qClientList');if(!dl)return;
+  const seen=new Map();
+  for(const q of quotesCache){const name=(q.customer_name||'').trim();if(name&&!seen.has(name.toLowerCase()))seen.set(name.toLowerCase(),{name,phone:q.customer_phone||''})}
+  dl.innerHTML=[...seen.values()].map(c=>`<option value="${E(c.name)}">${c.phone?E(c.phone):''}</option>`).join('');
 }
 function renderQuoteItems(){
   const units=['Nos','Box','Coil','Set','Meter'];
@@ -116,12 +147,20 @@ function addCustomQuoteItem(){
 }
 function newQuoteDraft(){
   activeQuote=null;quoteItems=[];
-  $('#qBadgeNumber').textContent='New Draft';$('#qBadgeVersion').textContent='v1';$('#qReviseBtn').hidden=true;
+  $('#qBadgeNumber').textContent='New Draft';$('#qBadgeVersion').textContent='v1';$('#qReviseBtn').hidden=true;$('#qDuplicateBtn').hidden=true;
   $('#qCustomerName').value='';$('#qCustomerPhone').value='';$('#qProjectName').value='';
   $('#qValidUntil').value=defaultValidUntil();$('#qStatus').value='draft';
-  $('#qGstMode').value='inclusive';$('#qGstPct').value='18';$('#qDelivery').value='0';$('#qShowMrp').checked=true;
+  $('#qGstMode').value='inclusive';$('#qGstPct').value='18';$('#qDelivery').value='0';$('#qExtraDiscount').value='0';$('#qTargetTotal').value='';$('#qShowMrp').checked=true;
   $('#qNotes').value='';$('#qTerms').value='Prices valid until expiry date. Goods supplied against confirmed advance.';
   renderQuotesList();renderQuoteItems();
+}
+function duplicateQuoteDraft(){
+  activeQuote=null;
+  $('#qBadgeNumber').textContent='New Draft';$('#qBadgeVersion').textContent='v1';$('#qReviseBtn').hidden=true;$('#qDuplicateBtn').hidden=true;
+  $('#qCustomerName').value='';$('#qCustomerPhone').value='';$('#qStatus').value='draft';$('#qValidUntil').value=defaultValidUntil();
+  renderQuotesList();renderQuoteItems();
+  toast('Copied items into a fresh draft — enter the new client name.');
+  $('#qCustomerName')?.focus();
 }
 function renderQuotesList(){
   const box=$('#quotesList');
@@ -130,9 +169,10 @@ function renderQuotesList(){
 }
 async function loadQuotes(selectId){
   try{
+    renderFrequentItems();
     const res=await api('/api/admin/quotes');
     quotesCache=res.quotes||[];
-    renderQuotesList();
+    renderQuotesList();renderSavedClients();
     if(selectId)await openQuote(selectId);
     else if(!activeQuote&&quotesCache.length)await openQuote(quotesCache[0].id);
     else if(!activeQuote)newQuoteDraft();
@@ -144,11 +184,11 @@ async function openQuote(id){
     const q=res.quote,d=q.data||{};
     activeQuote=q;
     quoteItems=Array.isArray(d.items)?d.items.map(it=>({...it})):[];
-    $('#qBadgeNumber').textContent=q.quote_number;$('#qBadgeVersion').textContent='v'+Number(q.version||1);$('#qReviseBtn').hidden=false;
+    $('#qBadgeNumber').textContent=q.quote_number;$('#qBadgeVersion').textContent='v'+Number(q.version||1);$('#qReviseBtn').hidden=false;$('#qDuplicateBtn').hidden=false;
     $('#qCustomerName').value=q.customer_name||'';$('#qCustomerPhone').value=q.customer_phone||'';$('#qProjectName').value=q.project_name||'';
     $('#qValidUntil').value=q.valid_until||defaultValidUntil();$('#qStatus').value=q.status||'draft';
     $('#qGstMode').value=d.gstMode==='add'?'add':'inclusive';$('#qGstPct').value=d.gstBps?String(d.gstBps/100):'18';
-    $('#qDelivery').value=String(paiseToRupees(d.deliveryPaise||0));$('#qShowMrp').checked=d.showMrp!==false;
+    $('#qDelivery').value=String(paiseToRupees(d.deliveryPaise||0));$('#qExtraDiscount').value=String(paiseToRupees(d.extraDiscountPaise||0));$('#qTargetTotal').value='';$('#qShowMrp').checked=d.showMrp!==false;
     $('#qNotes').value=d.notes||'';$('#qTerms').value=d.terms||'';
     renderQuotesList();renderQuoteItems();
   }catch(e){toast(e.message)}
@@ -167,6 +207,7 @@ function collectQuotePayload(){
     gstMode:t.gstMode,
     gstBps:t.gstBps,
     deliveryPaise:t.deliveryPaise,
+    extraDiscountPaise:t.extraDiscountPaise,
     notes:$('#qNotes').value.trim(),
     terms:$('#qTerms').value.trim(),
     items:quoteItems.filter(it=>it.name.trim()||it.ratePaise>0).map(it=>({section:it.section||'General',name:it.name.trim()||'Custom item',sku:it.sku||'',unit:it.unit||'Nos',qty:Math.max(0.01,Number(it.qty)||1),mrpPaise:Math.max(0,Number(it.mrpPaise)||0),ratePaise:Math.max(0,Number(it.ratePaise)||0),image:it.image||''}))
@@ -192,11 +233,23 @@ async function reviseQuote(){
     await loadQuotes(res.quote.id);
   }catch(e){toast(e.message)}finally{$('#qReviseBtn').disabled=false}
 }
-async function copyQuoteWhatsApp(){
+function buildQuoteWhatsAppText(){
   const t=quoteTotals(),cust=$('#qCustomerName').value.trim()||'Client',proj=$('#qProjectName').value.trim(),num=activeQuote?.quote_number||'Draft Quote';
-  const lines=[`*MMK ENTERPRISES — ${num}*`,cust+(proj?` (${proj})`:''),'',...quoteItems.map((it,i)=>`${i+1}. ${it.name||'Item'} — ${it.qty} ${it.unit} × ${money(paiseToRupees(it.ratePaise))} = ${money(paiseToRupees(Math.round(it.qty*it.ratePaise)))}`),'',`Estimated Total: *${money(paiseToRupees(t.totalPaise))}* (${t.gstMode==='add'?'incl. GST':'rates incl. GST'})`];
+  const lines=[`*MMK ENTERPRISES — ${num}*`,cust+(proj?` (${proj})`:''),'',...quoteItems.map((it,i)=>`${i+1}. ${it.name||'Item'} — ${it.qty} ${it.unit} × ${money(paiseToRupees(it.ratePaise))} = ${money(paiseToRupees(Math.round(it.qty*it.ratePaise)))}`),''];
+  if(t.extraDiscountPaise>0)lines.push(`Special Trade Discount: −${money(paiseToRupees(t.extraDiscountPaise))}`);
+  lines.push(`Estimated Total: *${money(paiseToRupees(t.totalPaise))}* (${t.gstMode==='add'?'incl. GST':'rates incl. GST'})`);
   if($('#qValidUntil').value)lines.push(`Valid until: ${$('#qValidUntil').value}`);
-  try{await navigator.clipboard.writeText(lines.join('\n'));toast('WhatsApp quote summary copied.')}catch{toast('Could not copy automatically.')}
+  return lines.join('\n');
+}
+async function copyQuoteWhatsApp(){
+  try{await navigator.clipboard.writeText(buildQuoteWhatsAppText());toast('WhatsApp quote summary copied.')}catch{toast('Could not copy automatically.')}
+}
+function sendQuoteWhatsApp(){
+  if(!quoteItems.length){toast('Add at least one item first.');return}
+  let digits=($('#qCustomerPhone')?.value||'').replace(/\D/g,'');
+  if(digits.length===10)digits='91'+digits;
+  const url=`https://wa.me/${digits}?text=${encodeURIComponent(buildQuoteWhatsAppText())}`;
+  window.open(url,'_blank','noopener,noreferrer');
 }
 function renderQuotePrintSheet(){
   const t=quoteTotals(),showMrp=$('#qShowMrp').checked,biz=settings||{};
@@ -206,7 +259,7 @@ function renderQuotePrintSheet(){
     const linePaise=Math.round(Math.max(0,Number(it.qty)||0)*Math.max(0,Number(it.ratePaise)||0));
     return `<tr><td>${idx+1}</td><td><strong>${E(it.name||'Item')}</strong>${it.sku?`<br><small style="color:#6e6e73">${E(it.sku)}</small>`:''}</td><td class="qp-num">${Number(it.qty)||1} ${E(it.unit||'Nos')}</td>${showMrp?`<td class="qp-num" style="color:#6e6e73">${it.mrpPaise>0?money(paiseToRupees(it.mrpPaise)):'—'}</td>`:''}<td class="qp-num">${money(paiseToRupees(it.ratePaise))}</td><td class="qp-num"><strong>${money(paiseToRupees(linePaise))}</strong></td></tr>`;
   }).join('')).join('');
-  $('#quotePrintSheet').innerHTML=`<div class="qp-head"><div class="qp-brand"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#0a0b0e"/><path d="M11 49V15h7.5L28 31.5 37.5 15H45v15.5l-6 5.5V26.2L29.5 41h-3L17 26.2V49H11Z" fill="#fff"/><path d="M39 36.5 46.2 49H53L43.5 32.5 39 36.5Z" fill="#fff" fill-opacity=".88"/><path d="M26 45.5 47.5 24l-4.5-1.4L55 15l-4.2 13.8-2.4-4-20.4 23.2-2-2.5Z" fill="#0071e3"/></svg><div><h1>MMK ENTERPRISES</h1><small>${E(biz.tagline||'ARCHITECTURAL ELECTRICALS & LIGHTING')}</small><p style="margin:4px 0 0;font-size:9px;color:#555">${E([biz.address,biz.phone,biz.email].filter(Boolean).join(' · '))}</p></div></div><div class="qp-doc-meta"><span class="qp-doc-tag">ESTIMATED QUOTATION — NOT A TAX INVOICE</span><h2>${E(num)} · ${E(ver)}</h2><p>Date: ${new Date().toLocaleDateString('en-IN')}</p><p>Valid Until: ${E($('#qValidUntil').value||'—')}</p></div></div><div class="qp-client-grid"><div><h4>Prepared For</h4><p><strong>${E($('#qCustomerName').value||'Valued Client')}</strong></p><p>${E($('#qCustomerPhone').value||'')}</p></div><div><h4>Project / Site Reference</h4><p><strong>${E($('#qProjectName').value||'Custom Electrical & Lighting Supply')}</strong></p><p>Status: ${E($('#qStatus').value.toUpperCase())}</p></div></div><table class="qp-table"><thead><tr><th style="width:28px">#</th><th>Description &amp; Specification</th><th class="qp-num">Qty</th>${showMrp?'<th class="qp-num">Ref. MRP</th>':''}<th class="qp-num">Quoted Rate</th><th class="qp-num">Amount</th></tr></thead><tbody>${rowsHtml}</tbody></table><div class="qp-foot-grid"><div class="qp-notes">${$('#qNotes').value.trim()?`<h4>Project Notes</h4><p>${E($('#qNotes').value)}</p>`:''}${$('#qTerms').value.trim()?`<h4>Terms &amp; Conditions</h4><p>${E($('#qTerms').value)}</p>`:''}</div><div class="qp-totals"><div class="qp-tot-row"><span>Items Subtotal</span><span>${money(paiseToRupees(t.subtotalPaise))}</span></div><div class="qp-tot-row"><span>GST</span><span>${t.gstMode==='add'?money(paiseToRupees(t.taxPaise))+' ('+(t.gstBps/100)+'%)':'Included'}</span></div>${t.deliveryPaise>0?`<div class="qp-tot-row"><span>Delivery / Freight</span><span>${money(paiseToRupees(t.deliveryPaise))}</span></div>`:''}<div class="qp-tot-row grand"><span>Estimated Total</span><span>${money(paiseToRupees(t.totalPaise))}</span></div>${showMrp&&t.savingsPaise>0?`<div class="qp-savings"><span>Total Savings vs. MRP</span><span>${money(paiseToRupees(t.savingsPaise))}</span></div>`:''}</div></div><div class="qp-sign"><span>Prepared by MMK Enterprises</span><span>Authorized Signatory</span></div>`;
+  $('#quotePrintSheet').innerHTML=`<div class="qp-head"><div class="qp-brand"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#0a0b0e"/><path d="M11 49V15h7.5L28 31.5 37.5 15H45v15.5l-6 5.5V26.2L29.5 41h-3L17 26.2V49H11Z" fill="#fff"/><path d="M39 36.5 46.2 49H53L43.5 32.5 39 36.5Z" fill="#fff" fill-opacity=".88"/><path d="M26 45.5 47.5 24l-4.5-1.4L55 15l-4.2 13.8-2.4-4-20.4 23.2-2-2.5Z" fill="#0071e3"/></svg><div><h1>MMK ENTERPRISES</h1><small>${E(biz.tagline||'ARCHITECTURAL ELECTRICALS & LIGHTING')}</small><p style="margin:4px 0 0;font-size:9px;color:#555">${E([biz.address,biz.phone,biz.email].filter(Boolean).join(' · '))}</p></div></div><div class="qp-doc-meta"><span class="qp-doc-tag">ESTIMATED QUOTATION — NOT A TAX INVOICE</span><h2>${E(num)} · ${E(ver)}</h2><p>Date: ${new Date().toLocaleDateString('en-IN')}</p><p>Valid Until: ${E($('#qValidUntil').value||'—')}</p></div></div><div class="qp-client-grid"><div><h4>Prepared For</h4><p><strong>${E($('#qCustomerName').value||'Valued Client')}</strong></p><p>${E($('#qCustomerPhone').value||'')}</p></div><div><h4>Project / Site Reference</h4><p><strong>${E($('#qProjectName').value||'Custom Electrical & Lighting Supply')}</strong></p><p>Status: ${E($('#qStatus').value.toUpperCase())}</p></div></div><table class="qp-table"><thead><tr><th style="width:28px">#</th><th>Description &amp; Specification</th><th class="qp-num">Qty</th>${showMrp?'<th class="qp-num">Ref. MRP</th>':''}<th class="qp-num">Quoted Rate</th><th class="qp-num">Amount</th></tr></thead><tbody>${rowsHtml}</tbody></table><div class="qp-foot-grid"><div class="qp-notes">${$('#qNotes').value.trim()?`<h4>Project Notes</h4><p>${E($('#qNotes').value)}</p>`:''}${$('#qTerms').value.trim()?`<h4>Terms &amp; Conditions</h4><p>${E($('#qTerms').value)}</p>`:''}</div><div class="qp-totals"><div class="qp-tot-row"><span>Items Subtotal</span><span>${money(paiseToRupees(t.subtotalPaise))}</span></div><div class="qp-tot-row"><span>GST</span><span>${t.gstMode==='add'?money(paiseToRupees(t.taxPaise))+' ('+(t.gstBps/100)+'%)':'Included'}</span></div>${t.deliveryPaise>0?`<div class="qp-tot-row"><span>Delivery / Freight</span><span>${money(paiseToRupees(t.deliveryPaise))}</span></div>`:''}${t.extraDiscountPaise>0?`<div class="qp-tot-row"><span>Trade Discount / Round-off</span><span>−${money(paiseToRupees(t.extraDiscountPaise))}</span></div>`:''}<div class="qp-tot-row grand"><span>Estimated Total</span><span>${money(paiseToRupees(t.totalPaise))}</span></div>${showMrp&&t.savingsPaise>0?`<div class="qp-savings"><span>Total Client Savings</span><span>${money(paiseToRupees(t.savingsPaise))}</span></div>`:''}</div></div><div class="qp-sign"><span>Prepared by MMK Enterprises</span><span>Authorized Signatory</span></div>`;
 }
 function printQuote(){
   if(!quoteItems.length){toast('Add at least one item before printing.');return}
@@ -222,6 +275,17 @@ $('#qCatSearch')?.addEventListener('input',event=>{
   box.innerHTML=matches.length?matches.map(p=>`<button type="button" class="quote-cat-row" data-cat-pick="${p.id}"><span><strong>${E(p.name)}</strong><small>${E(p.brand||'MMK')}${p.catalogueCode?' · '+E(p.catalogueCode):''}</small></span><b>${money(p.variants?.[0]?.price??p.price??0)}</b></button>`).join(''):'<div style="padding:10px 13px;font-size:12px;color:var(--muted)">No catalogue match — use "+ Custom item".</div>';
   box.hidden=false;
 });
+$('#qCatSearch')?.addEventListener('keydown',event=>{
+  if(event.key!=='Enter')return;
+  event.preventDefault();
+  const first=$('#qCatResults [data-cat-pick]');
+  if(first)addQuoteProduct(Number(first.dataset.catPick));
+});
+$('#qCustomerName')?.addEventListener('input',event=>{
+  const val=event.target.value.trim().toLowerCase();if(!val)return;
+  const hit=quotesCache.find(q=>(q.customer_name||'').trim().toLowerCase()===val&&q.customer_phone);
+  if(hit&&!$('#qCustomerPhone').value.trim())$('#qCustomerPhone').value=hit.customer_phone;
+});
 $('#qItemsBody')?.addEventListener('input',event=>{
   const row=event.target.closest('tr[data-qrow]');if(!row)return;
   const it=quoteItems[Number(row.dataset.qrow)],f=event.target.dataset.qf;if(!it||!f)return;
@@ -234,4 +298,4 @@ $('#qItemsBody')?.addEventListener('input',event=>{
   renderQuoteSummary();
 });
 $('#qItemsBody')?.addEventListener('change',event=>{if(event.target.dataset.qf==='unit'){const row=event.target.closest('tr[data-qrow]');if(row&&quoteItems[Number(row.dataset.qrow)])quoteItems[Number(row.dataset.qrow)].unit=event.target.value}});
-for(const id of ['#qGstMode','#qGstPct','#qDelivery','#qShowMrp'])$(id)?.addEventListener('input',renderQuoteSummary);
+for(const id of ['#qGstMode','#qGstPct','#qDelivery','#qExtraDiscount','#qShowMrp'])$(id)?.addEventListener('input',renderQuoteSummary);

@@ -168,8 +168,8 @@ test('independent owner bootstrap rejects spoofed ChatGPT headers, enforces sing
   const ownerRow=sqlite.prepare("SELECT id,version FROM admin_users WHERE role='owner'").get();
   assert.equal((await call(ownerClient,'/api/admin/accounts/'+ownerRow.id,'POST',{version:ownerRow.version,action:'disable'})).status,403);
   // Manager (Dad) can create, update with optimistic revision, and revise custom quotes; catalogue role is blocked (403).
-  const q1=await call(dad,'/api/admin/quotes','POST',{customerName:'Prestige Villa',customerPhone:'+91 9800000000',projectName:'3BHK Wiring',validUntil:'2026-12-31',status:'draft',showMrp:true,gstMode:'add',gstBps:1800,deliveryPaise:50000,items:[{section:'Living Room',name:'Legrand Switch 6A',sku:'LG-6A',unit:'Nos',qty:10,mrpPaise:10000,ratePaise:8000}]});
-  assert.equal(q1.status,200);assert.equal(q1.body.quote.total_paise,144400);assert.equal(q1.body.quote.version,1);
+  const q1=await call(dad,'/api/admin/quotes','POST',{customerName:'Prestige Villa',customerPhone:'+91 9800000000',projectName:'3BHK Wiring',validUntil:'2026-12-31',status:'draft',showMrp:true,gstMode:'add',gstBps:1800,deliveryPaise:50000,extraDiscountPaise:4400,items:[{section:'Living Room',name:'Legrand Switch 6A',sku:'LG-6A',unit:'Nos',qty:10,mrpPaise:10000,ratePaise:8000}]});
+  assert.equal(q1.status,200);assert.equal(q1.body.quote.total_paise,140000);assert.equal(q1.body.quote.version,1);
   assert.equal((await call(dad,'/api/admin/quotes','POST',{id:q1.body.quote.id,revision:'stale-rev',customerName:'Prestige Villa',items:[{name:'X',qty:1,ratePaise:100}]})).status,409);
   const q2=await call(dad,'/api/admin/quotes/'+q1.body.quote.id+'/revise','POST',{});
   assert.equal(q2.status,200);assert.equal(q2.body.quote.version,2);assert.ok(q2.body.quote.quote_number.endsWith('-v2'));

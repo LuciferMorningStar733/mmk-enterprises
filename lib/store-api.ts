@@ -338,8 +338,11 @@ export async function handle(req: Request) {
             const terms = typeof q.terms === 'string' ? q.terms.trim().slice(0, 1500) : '';
             const subtotalPaise = cleanItems.reduce((sum: number, it: any) => sum + Math.round(it.ratePaise * it.qty), 0);
             const taxPaise = gstMode === 'add' ? Math.round(subtotalPaise * gstBps / 10000) : 0;
-            const totalPaise = subtotalPaise + taxPaise + deliveryPaise;
-            const payload = { items: cleanItems, showMrp, gstMode, gstBps, deliveryPaise, subtotalPaise, taxPaise, totalPaise, notes, terms };
+            const grossPaise = subtotalPaise + taxPaise + deliveryPaise;
+            const rawExtra = Number.isInteger(Number(q.extraDiscountPaise)) && Number(q.extraDiscountPaise) >= 0 ? Math.round(Number(q.extraDiscountPaise)) : 0;
+            const extraDiscountPaise = Math.min(rawExtra, grossPaise);
+            const totalPaise = grossPaise - extraDiscountPaise;
+            const payload = { items: cleanItems, showMrp, gstMode, gstBps, deliveryPaise, extraDiscountPaise, subtotalPaise, taxPaise, totalPaise, notes, terms };
             const now = Date.now(), revision = crypto.randomUUID();
             const isNew = !q.id;
             if (isNew) {
