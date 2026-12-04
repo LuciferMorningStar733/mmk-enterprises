@@ -16,5 +16,9 @@
     "STORE_HOSTED_AUTH": "independent",
     "STORE_LIVE_ENABLED": "false",
     "STORE_ORIGIN": "https://mmkenterprises.in"
-  }
+  },
+  "routes": [
+    { "pattern": "mmkenterprises.in/*", "zone_name": "mmkenterprises.in" },
+    { "pattern": "www.mmkenterprises.in/*", "zone_name": "mmkenterprises.in" }
+  ]
 }
