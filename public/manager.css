@@ -67,6 +67,17 @@
 .quote-counter-row input{padding:8px 10px;border:1px solid #49717e38;border-radius:9px;font-size:14px;min-height:40px}
 .quote-toolbar-actions button{min-height:44px;font-size:13px;padding:9px 14px}
 .quote-items-table input,.quote-items-table select{min-height:38px;font-size:13px}
+#productForm[data-mode="simple"] .adv-only{display:none!important}
+.editor-mode-switch{display:inline-flex;background:#e4efed;border-radius:999px;padding:3px;gap:3px;margin-left:auto;margin-right:10px}
+.mode-pill{min-height:34px;padding:5px 14px;border-radius:999px;border:0;background:transparent;color:#315865;font-size:12px;font-weight:600}
+.mode-pill[aria-pressed="true"]{background:#203e4b;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.chip-field{display:grid;gap:6px;align-content:start}
+.chip-field label{margin:0}
+.quick-chips{display:flex;gap:5px;flex-wrap:wrap}
+.quick-chips button{min-height:30px;padding:4px 10px;border-radius:999px;border:1px solid #49717e38;background:#f4f8f7;color:#203e4b;font-size:11px;font-weight:600}
+.quick-chips button:hover{background:#dceee5;border-color:#244e5d}
+.quick-chips button.custom-chip{border-style:dashed;color:#0071e3;border-color:#0071e366;background:#eff6ff}
+.photo-drop{padding:18px 16px}
 .quote-print-sheet{display:none}
 @media(max-width:1100px){.quote-workspace{grid-template-columns:1fr}.quote-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quote-bottom-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.quote-form-grid{grid-template-columns:1fr}.quote-picker-head{flex-direction:column}}
