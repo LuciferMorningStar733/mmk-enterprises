@@ -369,6 +369,11 @@ export async function handle(req: Request) {
             const gstMode = q.gstMode === 'add' ? 'add' : 'inclusive';
             const gstBps = gstMode === 'add' && Number.isInteger(Number(q.gstBps)) && Number(q.gstBps) >= 0 && Number(q.gstBps) <= 2800 ? Number(q.gstBps) : 0;
             const showMrp = q.showMrp === true;
+            const partyArea = typeof q.partyArea === 'string' ? q.partyArea.trim().slice(0, 120) : '';
+            const transportNote = typeof q.transportNote === 'string' ? q.transportNote.trim().slice(0, 120) : '';
+            const dispatchStage = ['pending', 'packed', 'dispatched', 'settled'].includes(q.dispatchStage) ? q.dispatchStage : 'pending';
+            const paidPaise = Number.isInteger(Number(q.paidPaise)) && Number(q.paidPaise) >= 0 && Number(q.paidPaise) <= 1000000000 ? Math.round(Number(q.paidPaise)) : 0;
+            const dueDate = typeof q.dueDate === 'string' ? q.dueDate.trim().slice(0, 20) : '';
             const notes = typeof q.notes === 'string' ? q.notes.trim().slice(0, 1500) : '';
             const terms = typeof q.terms === 'string' ? q.terms.trim().slice(0, 1500) : '';
             const subtotalPaise = cleanItems.reduce((sum: number, it: any) => sum + Math.round(it.ratePaise * it.qty), 0);
@@ -377,7 +382,7 @@ export async function handle(req: Request) {
             const rawExtra = Number.isInteger(Number(q.extraDiscountPaise)) && Number(q.extraDiscountPaise) >= 0 ? Math.round(Number(q.extraDiscountPaise)) : 0;
             const extraDiscountPaise = Math.min(rawExtra, grossPaise);
             const totalPaise = grossPaise - extraDiscountPaise;
-            const payload = { items: cleanItems, showMrp, gstMode, gstBps, deliveryPaise, extraDiscountPaise, subtotalPaise, taxPaise, totalPaise, notes, terms };
+            const payload = { items: cleanItems, showMrp, partyArea, transportNote, dispatchStage, paidPaise, dueDate, gstMode, gstBps, deliveryPaise, extraDiscountPaise, subtotalPaise, taxPaise, totalPaise, notes, terms };
             const now = Date.now(), revision = crypto.randomUUID();
             const isNew = !q.id;
             if (isNew) {
