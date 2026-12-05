@@ -57,6 +57,13 @@
       "when": 1796348000000,
       "tag": "0007_media_blobs",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796510000000,
+      "tag": "0008_enquiries",
+      "breakpoints": true
     }
   ]
 }

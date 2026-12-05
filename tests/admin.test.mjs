@@ -178,6 +178,15 @@ test('independent owner bootstrap rejects spoofed ChatGPT headers, enforces sing
   await call(cat,'/api/admin/auth/activate','POST',{token:catInv.body.setupPath.split('=')[1],password:PASSWORD});
   cat.csrf=(await call(cat,'/api/admin/auth/me')).body.csrfToken;
   assert.equal((await call(cat,'/api/admin/quotes')).status,403);
+  assert.equal((await call(cat,'/api/admin/enquiries')).status,403);
+  // Public storefront customer lead submission + Dad (manager) reads leads & inline quick-updates product.
+  const firstProd=globalThis.__mmkAdminCatalogue.find(p=>p.id);
+  const enq=await call({},'/api/enquiries','POST',{customerName:'Site Contractor',customerPhone:'9849012345',notes:'Urgent',items:[{id:firstProd.id,variantId:firstProd.variants?.[0]?.id||'default',quantity:3}]});
+  assert.equal(enq.status,200);assert.equal(enq.body.saved,true);
+  const leads=await call(dad,'/api/admin/enquiries');
+  assert.equal(leads.status,200);assert.equal(leads.body.enquiries.length,1);assert.equal(leads.body.enquiries[0].customer_name,'Site Contractor');
+  const qk=await call(dad,'/api/admin/products/'+firstProd.id+'/quick','POST',{price:499,stock:12,pricePending:false});
+  assert.equal(qk.status,200);assert.equal(qk.body.product.price,499);assert.equal(qk.body.product.stock,12);
   // Owner can export and change own password in password mode.
   assert.equal((await call(ownerClient,'/api/admin/export')).status,200);
   const newPass='test-only Independent owner 99!';

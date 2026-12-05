@@ -169,7 +169,7 @@ export async function handle(req: Request) {
             if(authReply)return authReply;
             admin=await resolveAdmin(req,settings(),db());
             if(!admin)return response({error:'Sign in to store management.'},403);
-            const capability=path.startsWith('/api/admin/settings')?'settings':(path.startsWith('/api/admin/orders')||path.startsWith('/api/admin/quotes'))?'orders':path.startsWith('/api/admin/export')?'export':path.startsWith('/api/admin/catalogues')?'catalogues':'products';
+            const capability=path.startsWith('/api/admin/settings')?'settings':(path.startsWith('/api/admin/orders')||path.startsWith('/api/admin/quotes')||path.startsWith('/api/admin/enquiries'))?'orders':path.startsWith('/api/admin/export')?'export':path.startsWith('/api/admin/catalogues')?'catalogues':'products';
             requireAdminCapability(admin,capability);requireAdminCsrf(req,admin);
         }
         await rate(req,path.startsWith('/api/admin/')?'admin':'store',path.startsWith('/api/admin/')?120:90);
@@ -280,9 +280,44 @@ export async function handle(req: Request) {
             if((result.meta?.changes??(result as any).changes)!==1)throw new InputError('Stock changed. Reload before saving.',409);
             return response({updated:true,version:item.version+1});
         }
+        const quickProdMatch = path.match(/^\/api\/admin\/products\/(\d+)\/quick$/);
+        if (quickProdMatch && req.method === 'POST') {
+            const id = Number(quickProdMatch[1]);
+            const existing = allProducts.find(p => p.id === id);
+            if (!existing) return response({ error: 'Product not found.' }, 404);
+            const { data: q } = await body(req, 4000);
+            const nextPrice = q.price !== undefined ? Number(q.price) : existing.price;
+            const nextStock = q.stock !== undefined ? Number(q.stock) : existing.stock;
+            const pricePending = q.pricePending !== undefined ? Boolean(q.pricePending) : Boolean(existing.pricePending);
+            if (!Number.isFinite(nextPrice) || nextPrice < (pricePending ? 0 : 1) || nextPrice > 1000000) throw new InputError('Check selling price.');
+            if (!Number.isInteger(nextStock) || nextStock < 0 || nextStock > 10000) throw new InputError('Check available quantity.');
+            const merged = { ...existing, price: Math.round(nextPrice * 100) / 100, stock: nextStock, pricePending, stockConfirmed: true, approvedForSale: !pricePending, variants: (existing.variants || []).map((v: any, idx: number) => idx === 0 ? { ...v, price: Math.round(nextPrice * 100) / 100 } : v) };
+            const now = Date.now(), rev = crypto.randomUUID(), stockConfirmed = 1;
+            await db().batch([
+                db().prepare('INSERT INTO product_records(id,data,updated_at,revision) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,updated_at=excluded.updated_at,revision=excluded.revision')
+                    .bind(id, JSON.stringify({ ...merged, stock: undefined, revision: undefined, inventoryVersion: undefined, persisted: undefined }), now, rev),
+                db().prepare('INSERT INTO inventory(id,available,version) VALUES(?,?,1) ON CONFLICT(id) DO UPDATE SET available=excluded.available,version=inventory.version+1')
+                    .bind(id, nextStock),
+            ]);
+            await auditAdmin(db(), admin, 'Quick updated product', merged.name);
+            return response({ product: { ...merged, stock: nextStock, revision: rev, stockConfirmed: Boolean(stockConfirmed), persisted: true } });
+        }
         if (path === '/api/admin/orders' && req.method === 'GET') {
             const rows = await db().prepare('SELECT id,amount,currency,status,items,customer,mode,gateway_id,payment_id,created_at FROM orders ORDER BY created_at DESC LIMIT 100').all();
             return response({ orders: await revealOrders(rows.results) });
+        }
+        if (path === '/api/admin/enquiries' && req.method === 'GET') {
+            await db().prepare('CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, notes TEXT NOT NULL DEFAULT \'\', items TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'new\', quote_id TEXT NOT NULL DEFAULT \'\', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)').run();
+            const rows = await db().prepare('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 100').all<any>();
+            return response({ enquiries: rows.results.map((r: any) => ({ ...r, items: JSON.parse(r.items || '[]') })) });
+        }
+        const enqMatch = path.match(/^\/api\/admin\/enquiries\/([a-f0-9-]{36})$/);
+        if (enqMatch && req.method === 'POST') {
+            const { data: q } = await body(req, 4000);
+            const status = ['new', 'quoted', 'archived'].includes(q.status) ? q.status : 'quoted';
+            const quoteId = typeof q.quoteId === 'string' ? q.quoteId.slice(0, 40) : '';
+            await db().prepare('UPDATE enquiries SET status=?, quote_id=?, updated_at=? WHERE id=?').bind(status, quoteId, Date.now(), enqMatch[1]).run();
+            return response({ updated: true });
         }
         if (path === '/api/admin/quotes' && req.method === 'GET') {
             const rows = await db().prepare('SELECT id,quote_number,version,revision,status,customer_name,customer_phone,project_name,valid_until,total_paise,created_by,created_at,updated_at FROM quotations ORDER BY updated_at DESC LIMIT 100').all<any>();
@@ -365,6 +400,28 @@ export async function handle(req: Request) {
                 await auditAdmin(db(), admin, 'Updated quotation', existing.quote_number);
                 return response({ quote: { ...existing, revision, status, customer_name: customerName, customer_phone: customerPhone, project_name: projectName, valid_until: validUntil, data: payload, total_paise: totalPaise, updated_at: now } });
             }
+        }
+        if (path === '/api/enquiries' && req.method === 'POST') {
+            await rate(req, 'enquiries', 12);
+            const { data: q } = await body(req, 20000);
+            const customerName = typeof q.customerName === 'string' ? q.customerName.trim().slice(0, 120) : '';
+            const customerPhone = typeof q.customerPhone === 'string' ? q.customerPhone.replace(/[^\d+\-\s()]/g, '').trim().slice(0, 24) : '';
+            if (customerName.length < 2 || customerPhone.replace(/\D/g, '').length < 10) throw new InputError('Enter your name and a valid 10-digit phone number.');
+            if (!Array.isArray(q.items) || q.items.length < 1 || q.items.length > 50) throw new InputError('Add at least one item to request a quote.');
+            const cleanItems = q.items.map((it: any) => {
+                const p = catalogue.find(x => x.id === Number(it.id));
+                if (!p) throw new InputError('Unknown catalogue product.');
+                const v = (p.variants || []).find((x: any) => x.id === it.variantId) || p.variants?.[0];
+                const qty = Math.max(1, Math.min(999, Math.trunc(Number(it.quantity) || 1)));
+                const price = Number(v?.price ?? p.price ?? 0);
+                return { id: p.id, name: p.name + (v?.label && p.variants?.length > 1 ? ' — ' + v.label : ''), sku: v?.sku || p.catalogueCode || '', qty, mrpPaise: Math.round(price * 100), image: p.image || '' };
+            });
+            const notes = typeof q.notes === 'string' ? q.notes.trim().slice(0, 600) : '';
+            const id = crypto.randomUUID(), now = Date.now();
+            await db().prepare('CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, notes TEXT NOT NULL DEFAULT \'\', items TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'new\', quote_id TEXT NOT NULL DEFAULT \'\', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)').run();
+            await db().prepare('INSERT INTO enquiries(id,customer_name,customer_phone,notes,items,status,quote_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)')
+                .bind(id, customerName, customerPhone, notes, JSON.stringify(cleanItems), 'new', '', now, now).run();
+            return response({ saved: true, id });
         }
         if (path === '/api/session/reset' && req.method === 'POST') {
             const fresh=await session(req,true);

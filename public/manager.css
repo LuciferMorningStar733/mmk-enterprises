@@ -78,6 +78,35 @@
 .quick-chips button:hover{background:#dceee5;border-color:#244e5d}
 .quick-chips button.custom-chip{border-style:dashed;color:#0071e3;border-color:#0071e366;background:#eff6ff}
 .photo-drop{padding:18px 16px}
+
+/* Liquid Glass UI for Dad's Admin Panel + New Feature Controls */
+body{background:radial-gradient(ellipse at 12% 8%,rgba(41,151,255,.11),transparent 42%),radial-gradient(ellipse at 88% 85%,rgba(148,163,184,.16),transparent 45%),linear-gradient(145deg,#eef2f7,#f7f9fc 50%,#e8edf4)!important;color:#1d1d1f}
+.manager-sidebar{background:rgba(12,16,24,.84)!important;backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border-right:1px solid rgba(255,255,255,.12)!important;box-shadow:8px 0 32px rgba(10,11,14,.14)!important}
+.manager-sidebar nav button[aria-current]{background:rgba(0,113,227,.24)!important;border-color:rgba(41,151,255,.55)!important;color:#fff!important}
+.primary,button.primary{background:linear-gradient(180deg,#0a84ff,#0071e3)!important;border-radius:980px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,113,227,.26)!important}
+.primary:hover{background:linear-gradient(180deg,#2997ff,#0077ed)!important;transform:translateY(-1px)}
+.secondary{background:rgba(255,255,255,.68)!important;backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.85)!important;border-radius:980px!important;color:#1d1d1f!important;box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(15,23,42,.06)!important}
+.surface,.stat-card,.welcome-panel,.quote-list-pane,.quote-editor-pane,.quote-summary-card,.quote-counter-box,.catalogue-card,.order-card,.lead-card,.table-wrap,dialog{background:rgba(255,255,255,.72)!important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.82)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 14px 36px rgba(15,23,42,.08)!important}
+.manager-topbar{background:rgba(255,255,255,.66)!important;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.7)!important}
+.quote-search-input{width:100%;padding:9px 12px;border-radius:980px;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.85);font-size:13px;margin-bottom:8px}
+.quote-filter-tabs{display:flex;gap:6px;margin-bottom:12px}
+.quote-filter-tabs button{flex:1;min-height:32px;border-radius:980px;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.65);font-size:11px;font-weight:600;color:#475569}
+.quote-filter-tabs button[aria-pressed="true"]{background:#0071e3;border-color:#0071e3;color:#fff}
+.quote-cat-item{display:flex;align-items:center;border-bottom:1px solid rgba(15,23,42,.07)}
+.quote-cat-item .quote-cat-row{border-bottom:0;flex:1}
+.star-btn{min-width:38px;min-height:38px;border:0;background:none;font-size:17px;color:#94a3b8;padding:0 8px}
+.star-btn.active{color:#eab308}
+.inline-quick-cell{display:flex;align-items:center;gap:5px}
+.quick-num{width:76px;min-height:34px;padding:4px 7px;border-radius:8px;border:1px solid rgba(15,23,42,.14);background:rgba(255,255,255,.88);font-size:12px}
+.quick-pill{min-height:32px;padding:3px 9px;border-radius:980px;border:1px solid rgba(15,23,42,.14);background:rgba(255,255,255,.8);font-size:11px;font-weight:700;color:#475569}
+.quick-pill.active{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+.quick-row-btns{display:flex;gap:6px;align-items:center}
+.lead-list{display:grid;gap:14px}
+.lead-card{border-radius:18px;padding:18px;display:grid;gap:10px}
+.lead-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.lead-head strong{display:block;font-size:16px;color:#0a0b0e}.lead-head span{font-size:12px;color:#64748b}
+.lead-note{margin:0;padding:8px 12px;background:rgba(241,245,249,.75);border-radius:10px;font-size:13px}
+.lead-items{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px}
 .quote-print-sheet{display:none}
 @media(max-width:1100px){.quote-workspace{grid-template-columns:1fr}.quote-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quote-bottom-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.quote-form-grid{grid-template-columns:1fr}.quote-picker-head{flex-direction:column}}
