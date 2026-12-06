@@ -1,6 +1,6 @@
 export const baseSecurityHeaders: Record<string, string> = {
  'Content-Security-Policy': "default-src 'self'; script-src 'self' https://checkout.razorpay.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.razorpay.com; connect-src 'self' https://*.razorpay.com https://*.razorpay.in https://cloudflareinsights.com; frame-src 'self' https://*.razorpay.com https://*.razorpay.in; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
- 'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Strict-Transport-Security':'max-age=31536000; includeSubDomains','Cross-Origin-Resource-Policy':'same-origin','Cross-Origin-Opener-Policy':'same-origin-allow-popups','X-DNS-Prefetch-Control':'off','X-Permitted-Cross-Domain-Policies':'none'
+ 'X-Content-Type-Options':'nosniff','X-Frame-Options':'SAMEORIGIN','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Strict-Transport-Security':'max-age=31536000; includeSubDomains','Cross-Origin-Resource-Policy':'same-origin','Cross-Origin-Opener-Policy':'same-origin-allow-popups','X-DNS-Prefetch-Control':'off','X-Permitted-Cross-Domain-Policies':'none'
 };
 
 export const securityHeaders = {

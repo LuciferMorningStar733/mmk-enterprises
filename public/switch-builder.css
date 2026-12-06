@@ -30,3 +30,5 @@
 }
 @media(max-width:360px){.config-preview{padding-inline:14px}.config-preview-top{font-size:6px;letter-spacing:.6px;gap:7px}.config-lock{font-size:7px;gap:4px}.config-preview-bottom p{font-size:18px}.config-preview-bottom span{font-size:8px}.config-assembly[data-family=g3]{--frame-width:170px;--module-width:104px}}
 @media(max-width:700px) and (max-height:600px){.config-preview{position:relative;top:auto}}
+
+#builderView:focus-visible{outline:2px solid #dcff91;outline-offset:4px}

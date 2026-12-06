@@ -50,7 +50,8 @@ export async function storeState() {
     for (const row of rows.results)
         map.set(row.id, { ...JSON.parse(row.data), revision: row.revision, persisted: true });
     const business = { ...fallbackBusiness, ...presentationDefaults, ...(setting ? JSON.parse(setting.data) : {}), revision: setting?.revision || 'base' };
-    const allProducts = [...map.values()].map(p => { const i = inventory.results.find((i: any) => i.id === p.id); return { ...p, stock: p.stockConfirmed ? (i?.available ?? 0) : p.stock, inventoryVersion: i?.version ?? 0 }; });
+    const invMap = new Map<number, any>(inventory.results.map((i: any) => [i.id, i]));
+    const allProducts = [...map.values()].map(p => { const i = invMap.get(p.id); return { ...p, stock: p.stockConfirmed ? (i?.available ?? 0) : p.stock, inventoryVersion: i?.version ?? 0 }; });
     return { catalogue: allProducts.filter(p => !p.archived&&!p.draft), allProducts, business };
 }
 function safeImage(value: any) { return typeof value === 'string' && !value.includes('..') && (/^\/assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(value) || /^\/media\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.(?:jpg|png|webp)$/.test(value)); }
@@ -441,7 +442,7 @@ export async function handle(req: Request) {
             const stored = JSON.parse(s.row.cart), safe: any[] = [], counts = new Map();
             for (const item of stored) {
                 const p = catalogue.find(p => p.id === item.id);
-                if (!p || p.stock <= 0)
+                if (!p || p.stock <= 0 || p.pricePending)
                     continue;
                 const v = p.variants?.find((v: any) => v.id === (item.variantId || p.variants[0].id));
                 if (p.variants?.length && !v)
@@ -468,6 +469,8 @@ export async function handle(req: Request) {
             if (typeof data?.pin !== 'string' || !/^([1-9]\d{5})$/.test(data.pin))
                 throw new InputError('Enter a valid 6-digit PIN code.');
             const items = normalizeCart(JSON.parse(s.row.cart), catalogue);
+            if (!items.length)
+                throw new InputError('Your bag is empty.');
             return reply(quote(items, business, data.pin));
         }
         if (path === '/api/checkout/review' && req.method === 'POST') {
@@ -538,7 +541,7 @@ export async function handle(req: Request) {
                             throw new InputError('Stock changed. Please contact the shop for availability.', 409);
                     }
                     try {
-                        await db().batch([insert, ...items.map((p: any) => db().prepare('UPDATE inventory SET available=available-?,version=version+1 WHERE id=?').bind(p.quantity, p.id))]);
+                        await db().batch([insert, ...items.map((p: any) => db().prepare('UPDATE inventory SET available=available-?,version=version+1 WHERE id=? AND available>=?').bind(p.quantity, p.id, p.quantity))]);
                     }
                     catch {
                         throw new InputError('Stock or checkout changed. Refresh your bag before retrying.', 409);

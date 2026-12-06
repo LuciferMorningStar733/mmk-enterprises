@@ -133,7 +133,7 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(41,151,255,.11),transpare
 .manager-footer,.small-copy,.stat-card small,.product-table th,.overline{color:#475569!important}
 .quote-print-sheet{display:none}
 @media(max-width:1100px){.quote-workspace{grid-template-columns:1fr}.quote-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quote-bottom-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.quote-form-grid{grid-template-columns:1fr}.quote-picker-head{flex-direction:column}.quote-toolbar-actions{display:flex;flex-wrap:wrap;gap:6px}.quote-toolbar-actions>button:not(#saveQuoteButton):not(#sendQuoteWaButton):not(#downloadQuotePdfButton){font-size:11px;padding:6px 10px;min-height:36px}}
+@media(max-width:560px){.quote-form-grid{grid-template-columns:1fr}.quote-picker-head{flex-direction:column}.quote-toolbar-actions{display:flex;flex-wrap:wrap;gap:6px}.quote-toolbar-actions>button:not(#saveQuoteButton):not(#sendQuoteWaButton):not(#downloadQuotePdfButton){font-size:12px;padding:8px 12px;min-height:44px}}
 @media print{
   body.printing-quote .quote-print-sheet{display:block!important;color:#1d1d1f;font-family:'DM Sans',Arial,sans-serif;font-size:11px;line-height:1.45}
   .qp-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0a0b0e;padding-bottom:14px;margin-bottom:16px}
