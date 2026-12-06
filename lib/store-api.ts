@@ -319,6 +319,9 @@ export async function handle(req: Request) {
             await db().prepare('UPDATE enquiries SET status=?, quote_id=?, updated_at=? WHERE id=?').bind(status, quoteId, Date.now(), enqMatch[1]).run();
             return response({ updated: true });
         }
+        if (path.startsWith('/api/admin/quotes')) {
+            await db().prepare('CREATE TABLE IF NOT EXISTS quotations (id TEXT PRIMARY KEY NOT NULL, quote_number TEXT NOT NULL UNIQUE, version INTEGER NOT NULL DEFAULT 1, revision TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'draft\', customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL DEFAULT \'\', project_name TEXT NOT NULL DEFAULT \'\', valid_until TEXT NOT NULL DEFAULT \'\', data TEXT NOT NULL, total_paise INTEGER NOT NULL, created_by TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)').run();
+        }
         if (path === '/api/admin/quotes' && req.method === 'GET') {
             const rows = await db().prepare('SELECT id,quote_number,version,revision,status,customer_name,customer_phone,project_name,valid_until,total_paise,created_by,created_at,updated_at FROM quotations ORDER BY updated_at DESC LIMIT 100').all<any>();
             return response({ quotes: rows.results });
