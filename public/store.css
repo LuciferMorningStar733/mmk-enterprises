@@ -40,3 +40,11 @@ body:not(.lock) :focus-visible{outline-color:var(--highlight)}.hero-product :foc
 .studio-wall{transition:opacity 500ms,background 500ms}
 .bulb-glow{transition:opacity 500ms,background 500ms}
 @media(prefers-reduced-motion:reduce){.hero-product:after{animation:none}}
+
+@keyframes mmk-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-copy .eyebrow{animation:mmk-rise .5s var(--ease) both}
+.hero-copy h1{animation:mmk-rise .55s var(--ease) .08s both}
+.hero-copy .hero-intro{animation:mmk-rise .55s var(--ease) .16s both}
+.hero-copy .hero-actions{animation:mmk-rise .55s var(--ease) .24s both}
+.product-card:hover .product-picture{box-shadow:0 0 0 1px #dcff9155,0 14px 32px #0006}
+@media(prefers-reduced-motion:reduce){.hero-copy .eyebrow,.hero-copy h1,.hero-copy .hero-intro,.hero-copy .hero-actions{animation:none}}
