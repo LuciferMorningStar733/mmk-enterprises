@@ -35,7 +35,19 @@ function updatePreview(){$('#miniName').textContent=$('#pName').value.trim()||'Y
 function collectProduct(draft){syncVariants();syncSpecs();const selections=variants.length?variants:[{id:'standard',label:'Standard',sku:'',price:Number($('#pPrice').value)||0}];return{...(editor||{}),id:editor?.id??null,draft,pricePending:$('#pPricePending').checked,name:$('#pName').value.trim(),brand:$('#pBrand').value.trim(),category:$('#pCategory').value.trim(),slug:$('#pSlug').value||'product-'+crypto.randomUUID().slice(0,8),price:selections[0]?.price??(Number($('#pPrice').value)||0),stock:Number($('#pStock').value)||0,stockConfirmed:$('#pStockConfirmed').checked,approvedForSale:$('#pApproved').checked,archived:editor?.archived||false,images:[...photos],variants:selections,description:$('#pDescription').value,sellingPoint:$('#pSellingPoint').value,features:$('#pFeatures').value.split('\n').map(s=>s.trim()).filter(Boolean),longDescription:$('#pLongDescription').value,buyingNotes:$('#pBuyingNotes').value,specs:Object.fromEntries(specs.filter(s=>s.key.trim()).map(s=>[s.key.trim(),s.value.trim()])),catalogueId:$('#pCatalogue').value,sourcePage:$('#pSourcePage').value?Number($('#pSourcePage').value):null,catalogueCode:$('#pCode').value,url:$('#pSource').value}}
 async function openProduct(id=null,{copy=false}={}){if(uploading||saving){toast('Wait for the current upload or save to finish.');return}if(productDirty()&&!await confirmAction('Discard unsaved product changes?','Your latest edits have not been saved.','Discard changes'))return;const original=id===null?null:products.find(p=>p.id===id);editor=original?structuredClone(original):null;if(copy&&editor){editor={...editor,id:null,revision:undefined,inventoryVersion:undefined,persisted:false,draft:true,archived:false,approvedForSale:false,stockConfirmed:false,stock:0,name:editor.name+' — copy',slug:editor.slug+'-copy-'+crypto.randomUUID().slice(0,4)}}photos=[...(editor?.images||[])];variants=structuredClone(editor?.variants||[{id:'standard',label:'Standard',sku:'',price:0}]);specs=Object.entries(editor?.specs||{}).map(([key,value])=>({key,value}));slugEdited=editor?.id!=null;$('#productForm').reset();$('#pName').value=editor?.name||'';$('#pBrand').value=editor?.brand||'';$('#pCategory').value=editor?.category||'';$('#pPrice').value=editor?.pricePending?0:editor?.price||'';$('#pStock').value=editor?.stock??0;$('#pApproved').checked=!!editor?.approvedForSale;$('#pPricePending').checked=!!editor?.pricePending;$('#pPrice').min=editor?.pricePending?'0':'1';$('#pStockConfirmed').checked=!!editor?.stockConfirmed;$('#pDescription').value=editor?.description||'';$('#pSellingPoint').value=editor?.sellingPoint||'';$('#pFeatures').value=(editor?.features||[]).join('\n');$('#pLongDescription').value=editor?.longDescription||'';$('#pBuyingNotes').value=editor?.buyingNotes||'';$('#pSlug').value=editor?.slug||'product-'+crypto.randomUUID().slice(0,8);$('#pCode').value=editor?.catalogueCode||'';$('#pSource').value=editor?.url||'';$('#pCatalogue').value=editor?.catalogueId||(editor?.sourcePdf?documents.find(d=>d.url===editor.sourcePdf)?.id||'':'');$('#pSourcePage').value=editor?.sourcePage||'';$('#editorTitle').textContent=editor?.id!=null?'Edit product.':copy?'Create a copy.':'Add a product.';$('#editorEyebrow').textContent=editor?.id!=null?'YOUR COLLECTION':'NEW LISTING';$('#editorSubtitle').textContent=editor?.archived?'This product is hidden from the shop.':editor?.draft||!editor?'Keep it as a draft until it is ready.':'Changes are reflected in the shop after saving.';$('#saveDraft').hidden=!!editor&&editor.id!=null&&!editor.draft;$('#saveProduct').textContent=editor&&editor.id!=null&&!editor.draft?'Save changes →':'Publish product →';$('#archiveProduct').hidden=editor?.id==null;$('#archiveProduct').textContent=editor?.archived?'Restore product':'Hide from shop';$('#duplicateProduct').hidden=editor?.id==null;$('#viewProductLink').hidden=!editor||!isListed(editor);if(editor?.slug)$('#viewProductLink').href='/products/'+editor.slug;$('#photoMessage').textContent='';$('#productMessage').textContent='';$('#variantsDetails').open=variants.length>1;setProductMode(variants.length>1||specs.length?'advanced':'simple');renderVariants();renderSpecs();renderPhotos();baseline=JSON.stringify(collectProduct(editor?.draft===true));if(!$('#productDialog').open)$('#productDialog').showModal();$('.editor-body').scrollTop=0;$('#pName').focus()}
 async function closeProduct(){if(uploading||saving){toast('Wait for the current upload or save to finish.');return}if(productDirty()&&!await confirmAction('Discard unsaved product changes?','Your latest edits have not been saved.','Discard changes'))return;baseline='';$('#productDialog').close()}
-async function uploadPhotos(files){if(uploading||saving)return;if(files.length+photos.length>8){$('#photoMessage').textContent='Use up to eight photos per product.';return}uploading=true;$('#photoUpload').disabled=true;$('#saveProduct').disabled=$('#saveDraft').disabled=true;try{for(const file of files){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)throw Error('Choose JPEG, PNG or WebP photos of 5 MB or smaller.');$('#photoMessage').textContent='Uploading '+file.name+'…';const result=await api('/api/admin/media',{method:'POST',headers:{'Content-Type':file.type},body:file,timeout:45000});if(result.width&&result.height)photoDims.set(result.url,result.width+'×'+result.height);photos.push(result.url);renderPhotos()}$('#photoMessage').textContent='Photos uploaded. Save the product to use them.'}catch(error){$('#photoMessage').textContent=error.message}finally{uploading=false;$('#photoUpload').disabled=false;$('#photoUpload').value='';$('#saveProduct').disabled=$('#saveDraft').disabled=false}}
+async function preparePhoto(file){
+  if(file.size<=350*1024&&typeof createImageBitmap!=='function')return file;
+  try{
+    const bmp=await createImageBitmap(file);
+    const scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+    const w=Math.max(1,Math.round(bmp.width*scale)),h=Math.max(1,Math.round(bmp.height*scale));
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    c.getContext('2d').drawImage(bmp,0,0,w,h);bmp.close();
+    const blob=await new Promise(r=>c.toBlob(r,'image/webp',0.85))||await new Promise(r=>c.toBlob(r,'image/jpeg',0.86));
+    return blob&&blob.size<file.size?new File([blob],file.name.replace(/\.[^.]+$/,'.webp'),{type:blob.type}):file;
+  }catch{return file}
+}
+async function uploadPhotos(files){if(uploading||saving)return;if(files.length+photos.length>8){$('#photoMessage').textContent='Use up to eight photos per product.';return}uploading=true;$('#photoUpload').disabled=true;$('#saveProduct').disabled=$('#saveDraft').disabled=true;try{for(const raw of files){if(!['image/jpeg','image/png','image/webp'].includes(raw.type)||raw.size>5*1024*1024)throw Error('Choose JPEG, PNG or WebP photos of 5 MB or smaller.');$('#photoMessage').textContent='Optimizing & uploading '+raw.name+'…';const file=await preparePhoto(raw);const result=await api('/api/admin/media',{method:'POST',headers:{'Content-Type':file.type},body:file,timeout:45000});if(result.width&&result.height)photoDims.set(result.url,result.width+'×'+result.height);photos.push(result.url);renderPhotos()}$('#photoMessage').textContent='Photos uploaded. Save the product to use them.'}catch(error){$('#photoMessage').textContent=error.message}finally{uploading=false;$('#photoUpload').disabled=false;$('#photoUpload').value='';$('#saveProduct').disabled=$('#saveDraft').disabled=false}}
 async function refreshProducts(){products=(await api('/api/admin/products')).products;renderOptions();renderOverview();renderProducts()}
 $('#productForm').addEventListener('submit',async event=>{event.preventDefault();if(saving||uploading)return;const draft=event.submitter?.value==='draft';if(!$('#pName').value.trim()){$('#productMessage').textContent='Add a product name first.';$('#pName').focus();return}if(!draft&&!event.currentTarget.reportValidity())return;if(!draft&&!photos.length){$('#productMessage').textContent='Add at least one product photo before publishing.';$('#photoUpload').focus();return}const product=collectProduct(draft);if(editor?.draft&&!draft)product.archived=false;saving=true;$('#saveProduct').disabled=$('#saveDraft').disabled=true;$('#productMessage').textContent=draft?'Saving your draft…':'Saving product…';try{await post('/api/admin/products',product);baseline='';$('#productDialog').close();await refreshProducts();toast(draft?'Draft saved. It is hidden from the shop.':product.archived?'Changes saved. Product stays hidden.':'Product saved to the shop.')}catch(error){$('#productMessage').textContent=error.message}finally{saving=false;$('#saveProduct').disabled=$('#saveDraft').disabled=false}});
 async function archiveProduct(){if(!editor||editor.id==null||saving||uploading)return;if(productDirty()){toast('Save or discard your edits before changing visibility.');return}const restore=editor.archived;if(!await confirmAction(restore?'Restore this product?':'Hide this product?',restore?'The product will return to its previous draft or listed state.':'It will leave the shop but remain in management. You can restore it later.',restore?'Restore product':'Hide from shop'))return;saving=true;try{await post('/api/admin/products',{...editor,archived:!restore});baseline='';$('#productDialog').close();await refreshProducts();toast(restore?'Product restored.':'Product hidden. You can restore it from Hidden products.')}catch(error){$('#productMessage').textContent=error.message}finally{saving=false}}
@@ -76,7 +88,7 @@ async function quickSaveProduct(id,btn){
   if(!p||!priceEl||!stockEl)return;
   btn.disabled=true;btn.textContent='…';
   try{
-    const res=await post(`/api/admin/products/${id}/quick`,{price:Number(priceEl.value)||0,stock:Math.trunc(Number(stockEl.value)||0),pricePending:Boolean(p.pricePending)});
+    const res=await post(`/api/admin/products/${id}/quick`,{price:Math.max(0,Number(priceEl.value)||0),stock:Math.max(0,Math.trunc(Number(stockEl.value)||0)),pricePending:Boolean(p.pricePending)});
     products=products.map(x=>x.id===id?res.product:x);
     renderOverview();toast(`Saved ${res.product.name} (₹${res.product.price}, Stock: ${res.product.stock}).`);
   }catch(e){toast(e.message)}finally{btn.disabled=false;btn.textContent='Save'}
@@ -99,7 +111,7 @@ async function convertLeadToQuote(id){
   $('#qBadgeNumber').textContent='New Draft';$('#qBadgeVersion').textContent='v1';$('#qReviseBtn').hidden=true;$('#qDuplicateBtn').hidden=true;
   $('#qCustomerName').value=lead.customer_name||'';$('#qCustomerPhone').value=lead.customer_phone||'';$('#qProjectName').value='Website Enquiry';
   $('#qValidUntil').value=defaultValidUntil();$('#qStatus').value='draft';
-  $('#qGstMode').value='inclusive';$('#qGstPct').value='18';$('#qDelivery').value='0';$('#qExtraDiscount').value='0';$('#qTargetTotal').value='';$('#qShowMrp').checked=true;
+  $('#qGstMode').value='none';$('#qGstPct').value='18';$('#qDelivery').value='0';$('#qExtraDiscount').value='0';$('#qTargetTotal').value='';$('#qShowMrp').checked=true;
   $('#qNotes').value=lead.notes||'';$('#qTerms').value='Prices valid until expiry date. Goods supplied against confirmed advance.';
   renderQuotesList();renderQuoteItems();
   quoteBaseline=JSON.stringify(collectQuotePayload());
@@ -112,7 +124,7 @@ const rupeesToPaise=r=>Math.max(0,Math.round((Number(r)||0)*100));
 function quoteTotals(){
   const subtotalPaise=quoteItems.reduce((s,it)=>s+Math.round(Math.max(0,Number(it.qty)||0)*Math.max(0,Number(it.ratePaise)||0)),0);
   const mrpTotalPaise=quoteItems.reduce((s,it)=>s+Math.round(Math.max(0,Number(it.qty)||0)*Math.max(0,Number(it.mrpPaise||it.ratePaise)||0)),0);
-  const gstMode=$('#qGstMode')?.value==='add'?'add':'inclusive';
+  const gstMode=$('#qGstMode')?.value==='add'?'add':$('#qGstMode')?.value==='inclusive'?'inclusive':'none';
   const gstBps=gstMode==='add'?Math.round(Math.max(0,Math.min(28,Number($('#qGstPct')?.value||0)))*100):0;
   const deliveryPaise=rupeesToPaise($('#qDelivery')?.value||0);
   const taxPaise=gstMode==='add'?Math.round(subtotalPaise*gstBps/10000):0;
@@ -139,7 +151,7 @@ function renderQuoteSummary(){
   const t=quoteTotals();
   const rows=[`<div class="quote-summary-row"><span>Items subtotal (${quoteItems.length})</span><strong>${money(paiseToRupees(t.subtotalPaise))}</strong></div>`];
   if($('#qShowMrp')?.checked&&t.savingsPaise>0)rows.push(`<div class="quote-summary-row"><span>Total client savings</span><strong>−${money(paiseToRupees(t.savingsPaise))}</strong></div>`);
-  rows.push(t.gstMode==='add'?`<div class="quote-summary-row"><span>GST (${(t.gstBps/100).toFixed(t.gstBps%100?1:0)}%)</span><strong>${money(paiseToRupees(t.taxPaise))}</strong></div>`:`<div class="quote-summary-row"><span>GST</span><span>Included in rates</span></div>`);
+  if(t.gstMode==='add')rows.push(`<div class="quote-summary-row"><span>GST (${(t.gstBps/100).toFixed(t.gstBps%100?1:0)}%)</span><strong>${money(paiseToRupees(t.taxPaise))}</strong></div>`);else if(t.gstMode==='inclusive')rows.push(`<div class="quote-summary-row"><span>GST</span><span>Included in rates</span></div>`);
   if(t.deliveryPaise>0)rows.push(`<div class="quote-summary-row"><span>Delivery / Freight</span><strong>${money(paiseToRupees(t.deliveryPaise))}</strong></div>`);
   if(t.extraDiscountPaise>0)rows.push(`<div class="quote-summary-row"><span>Trade Discount / Round-off</span><strong>−${money(paiseToRupees(t.extraDiscountPaise))}</strong></div>`);
   rows.push(`<div class="quote-summary-row total"><span>Estimated Total</span><span>${money(paiseToRupees(t.totalPaise))}</span></div>`);
@@ -205,7 +217,7 @@ function newQuoteDraft(){
   $('#qBadgeNumber').textContent='New Draft';$('#qBadgeVersion').textContent='v1';$('#qReviseBtn').hidden=true;$('#qDuplicateBtn').hidden=true;$('#qRepeatBtn').hidden=true;
   $('#qCustomerName').value='';$('#qCustomerPhone').value='';$('#qPartyArea').value='';$('#qTransportNote').value='';$('#qProjectName').value='';
   $('#qValidUntil').value=defaultValidUntil();$('#qStatus').value='draft';
-  $('#qGstMode').value='inclusive';$('#qGstPct').value='18';$('#qDelivery').value='0';$('#qExtraDiscount').value='0';$('#qTargetTotal').value='';$('#qPaid').value='0';$('#qDueDate').value='';$('#qShowMrp').checked=true;
+  $('#qGstMode').value='none';$('#qGstPct').value='18';$('#qDelivery').value='0';$('#qExtraDiscount').value='0';$('#qTargetTotal').value='';$('#qPaid').value='0';$('#qDueDate').value='';$('#qShowMrp').checked=true;
   $('#qNotes').value='';$('#qTerms').value='Prices valid until expiry date. Goods supplied against confirmed advance.';
   setQuoteStage('pending');
   renderQuotesList();renderQuoteItems();
@@ -268,7 +280,7 @@ async function openQuote(id){
     $('#qBadgeNumber').textContent=q.quote_number;$('#qBadgeVersion').textContent='v'+Number(q.version||1);$('#qReviseBtn').hidden=false;$('#qDuplicateBtn').hidden=false;$('#qRepeatBtn').hidden=false;
     $('#qCustomerName').value=q.customer_name||'';$('#qCustomerPhone').value=q.customer_phone||'';$('#qPartyArea').value=d.partyArea||'';$('#qTransportNote').value=d.transportNote||'';$('#qProjectName').value=q.project_name||'';
     $('#qValidUntil').value=q.valid_until||defaultValidUntil();$('#qStatus').value=q.status||'draft';
-    $('#qGstMode').value=d.gstMode==='add'?'add':'inclusive';$('#qGstPct').value=d.gstBps?String(d.gstBps/100):'18';
+    $('#qGstMode').value=d.gstMode==='add'?'add':d.gstMode==='inclusive'?'inclusive':'none';$('#qGstPct').value=d.gstBps?String(d.gstBps/100):'18';
     $('#qDelivery').value=String(paiseToRupees(d.deliveryPaise||0));$('#qExtraDiscount').value=String(paiseToRupees(d.extraDiscountPaise||0));$('#qTargetTotal').value='';$('#qPaid').value=String(paiseToRupees(d.paidPaise||0));$('#qDueDate').value=d.dueDate||'';$('#qShowMrp').checked=d.showMrp!==false;
     $('#qNotes').value=d.notes||'';$('#qTerms').value=d.terms||'';
     setQuoteStage(d.dispatchStage||'pending');
@@ -327,7 +339,7 @@ function buildQuoteWhatsAppText(){
   const t=quoteTotals(),cust=$('#qCustomerName').value.trim()||'Client',proj=$('#qProjectName').value.trim(),num=activeQuote?.quote_number||'Draft Quote';
   const lines=[`*MMK ENTERPRISES — ${num}*`,cust+(proj?` (${proj})`:''),'',...quoteItems.map((it,i)=>`${i+1}. ${it.name||'Item'} — ${it.qty} ${it.unit} × ${money(paiseToRupees(it.ratePaise))} = ${money(paiseToRupees(Math.round(it.qty*it.ratePaise)))}`),''];
   if(t.extraDiscountPaise>0)lines.push(`Special Trade Discount: −${money(paiseToRupees(t.extraDiscountPaise))}`);
-  lines.push(`Estimated Total: *${money(paiseToRupees(t.totalPaise))}* (${t.gstMode==='add'?'incl. GST':'rates incl. GST'})`);
+  lines.push(`Estimated Total: *${money(paiseToRupees(t.totalPaise))}*${t.gstMode==='add'?' (incl. GST)':t.gstMode==='inclusive'?' (rates incl. GST)':''}`);
   if($('#qValidUntil').value)lines.push(`Valid until: ${$('#qValidUntil').value}`);
   return lines.join('\n');
 }
@@ -337,6 +349,7 @@ async function copyQuoteWhatsApp(){
 function sendQuoteWhatsApp(){
   if(!quoteItems.length){toast('Add at least one item first.');return}
   let digits=($('#qCustomerPhone')?.value||'').replace(/\D/g,'');
+  if(!digits){toast('Enter client phone number first (or use Copy Text).');return}
   if(digits.length===10)digits='91'+digits;
   const url=`https://wa.me/${digits}?text=${encodeURIComponent(buildQuoteWhatsAppText())}`;
   window.open(url,'_blank','noopener,noreferrer');

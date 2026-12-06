@@ -174,8 +174,9 @@ window.MMKQuotePDF = (function () {
       const boxX = 345, boxW = W - M - boxX;
       const totRows = [
         ['Items Subtotal', fmtRs(t.subtotalPaise)],
-        ['GST', t.gstMode === 'add' ? `${fmtRs(t.taxPaise)} (${t.gstBps / 100}%)` : 'Included'],
       ];
+      if (t.gstMode === 'add') totRows.push(['GST', `${fmtRs(t.taxPaise)} (${t.gstBps / 100}%)`]);
+      else if (t.gstMode === 'inclusive') totRows.push(['GST', 'Included']);
       if (t.deliveryPaise > 0) totRows.push(['Delivery / Freight', fmtRs(t.deliveryPaise)]);
       if (t.extraDiscountPaise > 0) totRows.push(['Trade Discount / Round-off', '-' + fmtRs(t.extraDiscountPaise)]);
       const boxH = totRows.length * 14 + 34 + (cfg.showMrp && t.savingsPaise > 0 ? 15 : 0);

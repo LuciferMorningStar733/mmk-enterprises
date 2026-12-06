@@ -47,7 +47,7 @@ export function pageResponse(request:Request,kind='home',status=200,product?:any
   content=content
     .replace(/<title>.*?<\/title>/,'<title>'+escape(title)+'</title>')
     .replace(/<meta name="description" content=".*?">/,'<meta name="description" content="'+escape(description)+'">')
-    .replace(/<meta name="robots" content=".*?">/,'<meta name="robots" content="'+(noindex?'noindex,nofollow':'index,follow')+'">'+(!noindex?`<link rel="canonical" href="${escape(canonicalUrl)}">`:''));
+    .replace(/<meta name="robots" content=".*?">/,'<meta name="robots" content="'+(noindex?'noindex,nofollow':'index,follow')+'">'+(!noindex?`<link rel="canonical" href="${escape(canonicalUrl)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="${kind==='product'?'product':'website'}"><meta property="og:url" content="${escape(canonicalUrl)}"><meta property="og:image" content="${escape(reqUrl.origin+'/favicon.svg')}"><meta name="twitter:card" content="summary">`:''));
 
   const headers:Record<string,string>={...baseSecurityHeaders};
   if(noindex)headers['X-Robots-Tag']='noindex, nofollow, noarchive';
