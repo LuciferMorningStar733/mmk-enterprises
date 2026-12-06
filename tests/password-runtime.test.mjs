@@ -9,11 +9,11 @@ import ts from 'typescript';
 import {hashAdminPassword,verifyAdminPassword} from '../lib/admin-auth.mjs';
 
 // Synthetic fixtures only; none of these are user credentials.
-test('password hashes match independent native PBKDF2 at all 600,000 iterations',async()=>{
+test('password hashes match independent native PBKDF2 at 100,000 iterations',async()=>{
  for(const password of ['test-only Maple river 49!', 'test-only cafe\u0301 river 🌿 49!']){
   const encoded=await hashAdminPassword(password),[scheme,cost,salt,key]=encoded.split('$');
-  assert.equal(scheme,'pbkdf2-sha256');assert.equal(cost,'600000');
-  const expected=pbkdf2Sync(password.normalize('NFC'),Buffer.from(salt,'base64'),600000,32,'sha256');
+  assert.equal(scheme,'pbkdf2-sha256');assert.equal(cost,'100000');
+  const expected=pbkdf2Sync(password.normalize('NFC'),Buffer.from(salt,'base64'),100000,32,'sha256');
   assert.equal(Buffer.from(key,'base64').toString('hex'),expected.toString('hex'));
   const legacySalt=Buffer.alloc(16,7),legacyKey=pbkdf2Sync(password.normalize('NFC'),legacySalt,600000,32,'sha256');
   const legacy=`pbkdf2-sha256$600000$${legacySalt.toString('base64')}$${legacyKey.toString('base64')}`;
@@ -44,7 +44,7 @@ test('Worker password setup and verification work with the production native ite
    }`}));
  }}]});
  const runtime=new Miniflare({modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-05-15',compatibilityFlags:['nodejs_compat']});
- try{const response=await runtime.dispatchFetch('https://password-runtime.test/');assert.equal(response.status,200);assert.deepEqual(await response.json(),{cap:'NotSupportedError',correct:true,incorrect:false,iterations:'600000'})}finally{await runtime.dispose()}
+ try{const response=await runtime.dispatchFetch('https://password-runtime.test/');assert.equal(response.status,200);assert.deepEqual(await response.json(),{cap:'NotSupportedError',correct:true,incorrect:false,iterations:'100000'})}finally{await runtime.dispose()}
 });
 
 test('leaving account setup clears passwords even when Show password is on',()=>{

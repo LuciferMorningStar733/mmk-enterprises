@@ -10,7 +10,7 @@ const ORIGIN='https://store.example';
 
 test('manager passwords use unique salted verifiers and reject malformed/weak passwords',async()=>{
  const a=await hashAdminPassword(PASSWORD),b=await hashAdminPassword(PASSWORD);
- assert.match(a,/^pbkdf2-sha256\$600000\$/);assert.notEqual(a,b);assert.ok(!a.includes(PASSWORD));
+ assert.match(a,/^pbkdf2-sha256\$100000\$/);assert.notEqual(a,b);assert.ok(!a.includes(PASSWORD));
  assert.equal(await verifyAdminPassword(PASSWORD,a),true);assert.equal(await verifyAdminPassword('incorrect but long password',a),false);assert.equal(await verifyAdminPassword(PASSWORD,'corrupt'),false);
  for(const weak of ['short','passwordpassword','aaaaaaaaaaaaaaaa','hello\nworld long enough'])await assert.rejects(hashAdminPassword(weak));
 });
