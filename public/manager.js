@@ -89,7 +89,9 @@ async function quickSaveProduct(id,btn){
   if(!p||!priceEl||!stockEl)return;
   btn.disabled=true;btn.textContent='…';
   try{
-    const res=await post(`/api/admin/products/${id}/quick`,{price:Math.max(0,Number(priceEl.value)||0),stock:Math.max(0,Math.trunc(Number(stockEl.value)||0)),pricePending:Boolean(p.pricePending)});
+    const nextPrice=Math.max(0,Number(priceEl.value)||0);
+    if(nextPrice>0)p.pricePending=false;
+    const res=await post(`/api/admin/products/${id}/quick`,{price:nextPrice,stock:Math.max(0,Math.trunc(Number(stockEl.value)||0)),pricePending:Boolean(p.pricePending)});
     products=products.map(x=>x.id===id?res.product:x);
     renderOverview();toast(`Saved ${res.product.name} (₹${res.product.price}, Stock: ${res.product.stock}).`);
   }catch(e){toast(e.message)}finally{btn.disabled=false;btn.textContent='Save'}
