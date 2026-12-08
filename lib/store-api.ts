@@ -51,7 +51,7 @@ export async function storeState() {
         map.set(row.id, { ...JSON.parse(row.data), revision: row.revision, persisted: true });
     const business = { ...fallbackBusiness, ...presentationDefaults, ...(setting ? JSON.parse(setting.data) : {}), revision: setting?.revision || 'base' };
     const invMap = new Map<number, any>(inventory.results.map((i: any) => [i.id, i]));
-    const allProducts = [...map.values()].map(p => { const i = invMap.get(p.id); return { ...p, stock: p.stockConfirmed ? (i?.available ?? 0) : p.stock, inventoryVersion: i?.version ?? 0 }; });
+    const allProducts = [...map.values()].map(p => { const i = invMap.get(p.id); const clearPending = p.pricePending && p.price > 0 && p.stockConfirmed; return { ...p, pricePending: clearPending ? false : p.pricePending, approvedForSale: clearPending ? true : p.approvedForSale, stock: p.stockConfirmed ? (i?.available ?? 0) : p.stock, inventoryVersion: i?.version ?? 0 }; });
     return { catalogue: allProducts.filter(p => !p.archived&&!p.draft), allProducts, business };
 }
 function safeImage(value: any) { return typeof value === 'string' && !value.includes('..') && (/^\/assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(value) || /^\/media\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.(?:jpg|png|webp)$/.test(value)); }
