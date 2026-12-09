@@ -15,6 +15,7 @@
   "vars": {
     "STORE_HOSTED_AUTH": "independent",
     "STORE_LIVE_ENABLED": "false",
+    "STORE_AI_ENABLED": "true",
     "STORE_ORIGIN": "https://mmkenterprises.in"
   },
   "routes": [
