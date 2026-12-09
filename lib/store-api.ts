@@ -292,7 +292,8 @@ export async function handle(req: Request) {
             const pricePending = q.pricePending !== undefined ? Boolean(q.pricePending) : Boolean(existing.pricePending);
             if (!Number.isFinite(nextPrice) || nextPrice < (pricePending ? 0 : 1) || nextPrice > 1000000) throw new InputError('Check selling price.');
             if (!Number.isInteger(nextStock) || nextStock < 0 || nextStock > 10000) throw new InputError('Check available quantity.');
-            const merged = { ...existing, price: Math.round(nextPrice * 100) / 100, stock: nextStock, pricePending, stockConfirmed: true, approvedForSale: !pricePending, variants: (existing.variants || []).map((v: any, idx: number) => idx === 0 ? { ...v, price: Math.round(nextPrice * 100) / 100 } : v) };
+            const nextImage = typeof q.image === 'string' && safeImage(q.image) ? q.image : '';
+            const merged = { ...existing, ...(nextImage ? { image: nextImage, images: [nextImage, ...(existing.images || []).filter((x: string) => x !== nextImage)].slice(0, 8) } : {}), price: Math.round(nextPrice * 100) / 100, stock: nextStock, pricePending: false, stockConfirmed: true, approvedForSale: true, variants: (existing.variants || []).map((v: any, idx: number) => idx === 0 ? { ...v, price: Math.round(nextPrice * 100) / 100 } : v) };
             const now = Date.now(), rev = crypto.randomUUID(), stockConfirmed = 1;
             await db().batch([
                 db().prepare('INSERT INTO product_records(id,data,updated_at,revision) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,updated_at=excluded.updated_at,revision=excluded.revision')
