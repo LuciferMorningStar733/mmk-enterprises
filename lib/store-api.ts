@@ -304,6 +304,23 @@ export async function handle(req: Request) {
             await auditAdmin(db(), admin, 'Quick updated product', merged.name);
             return response({ product: { ...merged, stock: nextStock, revision: rev, stockConfirmed: Boolean(stockConfirmed), persisted: true } });
         }
+        if (path.startsWith('/api/admin/products/') && path.endsWith('/delete') && req.method === 'POST') {
+            const id = Number(path.slice('/api/admin/products/'.length, -'/delete'.length));
+            const existing = allProducts.find(p => p.id === id);
+            if (!existing) return response({ error: 'Product not found.' }, 404);
+            if (id >= 20000) {
+                await db().batch([
+                    db().prepare('DELETE FROM product_records WHERE id=?').bind(id),
+                    db().prepare('DELETE FROM inventory WHERE id=?').bind(id),
+                ]);
+            } else {
+                const now = Date.now(), rev = crypto.randomUUID();
+                await db().prepare('INSERT INTO product_records(id,data,updated_at,revision) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,updated_at=excluded.updated_at,revision=excluded.revision')
+                    .bind(id, JSON.stringify({ ...existing, archived: true, stock: undefined, revision: undefined, inventoryVersion: undefined, persisted: undefined }), now, rev).run();
+            }
+            await auditAdmin(db(), admin, 'Deleted product', existing.name);
+            return response({ deleted: true, id });
+        }
         if (path === '/api/admin/orders' && req.method === 'GET') {
             const rows = await db().prepare('SELECT id,amount,currency,status,items,customer,mode,gateway_id,payment_id,created_at FROM orders ORDER BY created_at DESC LIMIT 100').all();
             return response({ orders: await revealOrders(rows.results) });
