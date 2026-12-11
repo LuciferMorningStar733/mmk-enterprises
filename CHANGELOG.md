@@ -1,0 +1,23 @@
+# Changelog — MMK Enterprises (`mmkenterprises.in`)
+
+All notable updates, security hardening, UI/UX improvements, and admin/storefront features are documented here.
+
+## [2026-12-11] — Pre-Launch Hardening, Admin Tools & Brand Polish
+### Added
+- **Admin Product Row Actions:** 1-tap **Photo** swap (client-side 1600px compression + EXIF rotation), **Save**, **Edit**, and permanent **Delete** (`/api/admin/products/:id/delete`) with confirmation.
+- **Admin Product Sorting:** Sort by **Relevant (AI)**, **Newest listed**, **Price: low to high**, and **Price: high to low**.
+- **Official Contact & Online-Only Delivery Banner:** Centralized `support@mmkenterprises.in`, `orders@mmkenterprises.in`, `+91 86886 79800`, clickable footer links, `Organization` JSON-LD, and top flex banner (*100% Online-Only for Direct-to-You Prices · Same-Day Hyderabad Delivery if Ordered Before 2 PM*) linked to full legal `/terms`.
+- **Raster OpenGraph Card:** Added `1200×630` `/og-image.png` for WhatsApp and social link previews.
+- **Website Editor AI:** Added `GEMINI_API_KEY` (`gemini-2.0-flash`) support alongside `OPENAI_API_KEY`.
+
+### Fixed
+- Removed `pricePending` / `approvedForSale` gating for all admin-saved products so uploaded items immediately display their selling price.
+- Fixed admin sidebar `height: 100vh; overflow-y: auto` clipping on tablets/iPads.
+- Fixed mobile touch targets (`>= 44px` on `.menu-toggle`, `.bag`, `.chip`, `.scene-toolbar button`, and mobile Quote Maker buttons) and admin notice button spacing.
+- Added atomic `AND available>=?` inventory guard, `O(1)` `invMap` lookup, `pricePending` cart filter, empty-bag `/api/quote` guard, and `X-Frame-Options: SAMEORIGIN`.
+
+## [2026-12-07] — Security & WCAG AA Audit Fixes
+- Defaulted Quote Maker, A4 PDFs, and WhatsApp summaries to **No GST (Unregistered)** (`gstMode: 'none'`).
+- Added client-side `preparePhoto()` (1600px max, `< 400 KB`, EXIF orientation baked) and chunked Base64 in `lib/portable-db.mjs`.
+- Prioritized `cf-connecting-ip` (with `x-forwarded-for` first-hop fallback) for rate limiting.
+- Fixed WCAG AA lime button contrast (`#080a10`), dark focus rings (`var(--highlight)`), muted text floor (`#8a97b0`), `overflow-x: clip`, and `public, max-age=31536000, immutable` caching on `/media/:key`.
