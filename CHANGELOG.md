@@ -21,3 +21,5 @@ All notable updates, security hardening, UI/UX improvements, and admin/storefron
 - Added client-side `preparePhoto()` (1600px max, `< 400 KB`, EXIF orientation baked) and chunked Base64 in `lib/portable-db.mjs`.
 - Prioritized `cf-connecting-ip` (with `x-forwarded-for` first-hop fallback) for rate limiting.
 - Fixed WCAG AA lime button contrast (`#080a10`), dark focus rings (`var(--highlight)`), muted text floor (`#8a97b0`), `overflow-x: clip`, and `public, max-age=31536000, immutable` caching on `/media/:key`.
+- **Contractor Bulk SKU Pad:** Added multi-line SKU paste (`GM 1001 x 40`) inside Quick Quote Builder (`public/store.js`) and wired `orders@mmkenterprises.in` for quote email drafts.
+- **Quote Maker & CSV Power Tools:** Added 1-tap **Bulk % Off MRP** in Quote Maker and **Import CSV (`SKU,Price,Stock`)** in `/admin` → Products (`app/admin/admin.html`, `public/manager.js`).

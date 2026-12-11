@@ -71,10 +71,10 @@ function showQuoteRequest(){
 function showQuickQuoteBuilder(){
  const ref='MMK-QB-'+Date.now().toString(36).toUpperCase();
  let quoteItems=[];
- $('#infoDialog').innerHTML='<div class="dialog-heading"><h2>Quick quote builder</h2><button class="close" data-close-dialog aria-label="Close quick quote builder">×</button></div><p class="hint">Type an item name, model or SKU to build an estimated list. <strong>Estimate only</strong> — not a tax invoice or confirmed discount.</p><div class="quick-quote-controls"><div class="quick-quote-search-wrap"><label class="field">Search item, model or SKU<input id="qqSearch" type="search" placeholder="e.g. Aero 360, GM 1001, Extension…" autocomplete="off"></label><div id="qqSuggestions" class="search-suggestions" role="listbox" hidden></div></div><div class="quick-quote-row"><label class="field">Selection<select id="qqVariant" disabled><option>Choose an item above</option></select></label><label class="field quick-quote-qty">Qty<input id="qqQty" type="number" min="1" max="999" value="1"></label><button type="button" id="qqAdd" class="button primary" disabled>Add +</button></div></div><div id="qqList" class="quick-quote-list"></div><label class="field">Optional note<input id="qqNote" maxlength="200" placeholder="Project / delivery area / special discount note"></label><textarea class="prepared-text" id="preparedEnquiry" aria-label="Prepared quick quotation" readonly></textarea><div class="dialog-actions"><button class="button ghost" id="copyEnquiry">Copy quotation</button></div>';
+ $('#infoDialog').innerHTML='<div class="dialog-heading"><h2>Quick quote builder</h2><button class="close" data-close-dialog aria-label="Close quick quote builder">×</button></div><p class="hint">Type an item name, model or SKU to build an estimated list. <strong>Estimate only</strong> — not a tax invoice or confirmed discount.</p><div class="quick-quote-controls"><div class="quick-quote-search-wrap"><label class="field">Search item, model or SKU<input id="qqSearch" type="search" placeholder="e.g. Aero 360, GM 1001, Extension…" autocomplete="off"></label><div id="qqSuggestions" class="search-suggestions" role="listbox" hidden></div></div><div class="quick-quote-row"><label class="field">Selection<select id="qqVariant" disabled><option>Choose an item above</option></select></label><label class="field quick-quote-qty">Qty<input id="qqQty" type="number" min="1" max="999" value="1"></label><button type="button" id="qqAdd" class="button primary" disabled>Add +</button></div><details style="margin:10px 0"><summary style="cursor:pointer;font-size:11px;color:#dcff91">Contractor / Bulk SKU Pad (paste list like "GM 1001 x 40")</summary><textarea id="qqBulkInput" rows="3" class="prepared-text" style="min-height:80px;margin-top:8px" placeholder="GM 1001 x 40&#10;GM 1022 x 10"></textarea><button type="button" id="qqBulkAdd" class="button ghost" style="margin-top:8px">Add all SKUs to quote +</button></details></div><div id="qqList" class="quick-quote-list"></div><label class="field">Optional note<input id="qqNote" maxlength="200" placeholder="Project / delivery area / special discount note"></label><textarea class="prepared-text" id="preparedEnquiry" aria-label="Prepared quick quotation" readonly></textarea><div class="dialog-actions"><button class="button ghost" id="copyEnquiry">Copy quotation</button></div>';
  let selectedProduct=null;
  const search=$('#qqSearch'),box=$('#qqSuggestions'),variantSel=$('#qqVariant'),qtyInput=$('#qqQty'),addBtn=$('#qqAdd'),listEl=$('#qqList'),noteInput=$('#qqNote'),ta=$('#preparedEnquiry');
- const phone=config?.business.whatsapp,email=config?.business.email;
+ const phone=config?.business.whatsapp,email=config?.business.ordersEmail||config?.business.email||'orders@mmkenterprises.in';
  let waBtn=null,mailBtn=null;
  if(/^91[6-9]\d{9}$/.test(phone||'')){waBtn=document.createElement('a');waBtn.className='button primary';waBtn.href='https://wa.me/'+phone;waBtn.target='_blank';waBtn.rel='noopener noreferrer';waBtn.textContent='Request discount on WhatsApp ↗';$('.dialog-actions').append(waBtn)}
  if(email&&email.includes('@')){mailBtn=document.createElement('a');mailBtn.className='button ghost';mailBtn.textContent='Open Email draft ↗';$('.dialog-actions').append(mailBtn)}
@@ -90,6 +90,23 @@ function showQuickQuoteBuilder(){
   ta.value=quoteItems.length?'MMK Enterprises — QUICK ESTIMATED QUOTATION\nReference: '+ref+'\nStatus: Estimate / special discount requested (not yet approved)\n\n'+lines+'\nEstimated subtotal: '+money(pricedPaise)+(pendingCount?' (+ '+pendingCount+' item(s) price on request)':'')+(note?'\nNote: '+note:''):'';
   if(mailBtn)mailBtn.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('MMK Quick Quote '+ref)+'&body='+encodeURIComponent(ta.value);
  };
+ $('#qqBulkAdd')?.addEventListener('click',()=>{
+  const raw=($('#qqBulkInput')?.value||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  let added=0;
+  for(const line of raw){
+   const m=line.match(/^(.+?)(?:\s*[x×,*:]\s*|\s+)(\d+)$/i);
+   const q=(m?m[1]:line).trim().toLowerCase(),qty=Math.max(1,Math.min(999,Number(m?m[2]:1)||1));
+   const p=catalogue.find(x=>String(x.catalogueCode||'').toLowerCase()===q||(x.variants||[]).some(v=>String(v.sku||'').toLowerCase()===q)||x.name.toLowerCase().includes(q));
+   if(!p)continue;
+   const v=(p.variants||[]).find(v=>String(v.sku||'').toLowerCase()===q)||p.variants?.[0]||{id:'default',label:'Standard',price:p.price};
+   const unitPaise=Math.round((v.price??p.price)*100);
+   const existing=quoteItems.find(it=>it.id===p.id&&it.variantId===v.id);
+   if(existing)existing.qty+=qty;else quoteItems.push({id:p.id,name:p.name,variantId:v.id,variantLabel:v.label||'Standard',qty,unitPaise,pricePending:Boolean(p.pricePending)});
+   added++;
+  }
+  renderQuote();
+  toast(added?`Added ${added} item(s) to quote.`:'No matching SKUs found.');
+ });
  search.addEventListener('input',()=>{
   const q=search.value.trim().toLowerCase();
   if(q.length<2){box.hidden=true;box.replaceChildren();return}
