@@ -415,7 +415,8 @@ function printQuote(opts={deliveryOnly:false}){
 $('#qCatSearch')?.addEventListener('input',event=>{
   const term=event.target.value.trim().toLowerCase(),box=$('#qCatResults'),stars=new Set(getDadStars());
   if(!term){box.hidden=true;box.replaceChildren();return}
-  const matches=products.filter(p=>[p.name,p.brand,p.category,p.catalogueCode].join(' ').toLowerCase().includes(term)).slice(0,8);
+  const words=term.split(/\s+/).filter(Boolean);
+  const matches=products.filter(p=>{const hay=[p.name,p.brand,p.category,p.catalogueCode,...(p.variants||[]).map(v=>(v.sku||'')+' '+(v.label||''))].join(' ').toLowerCase();return words.every(w=>hay.includes(w))}).slice(0,12);
   box.innerHTML=matches.length?matches.map(p=>`<div class="quote-cat-item"><button type="button" class="quote-cat-row" data-cat-pick="${p.id}"><span><strong>${E(p.name)}</strong><small>${E(p.brand||'MMK')}${p.catalogueCode?' · '+E(p.catalogueCode):''}</small></span><b>${money(p.variants?.[0]?.price??p.price??0)}</b></button><button type="button" class="star-btn${stars.has(p.id)?' active':''}" data-star-toggle="${p.id}" title="Pin to Dad's 1-Tap Top Items">${stars.has(p.id)?'★':'☆'}</button></div>`).join(''):'<div style="padding:10px 13px;font-size:12px;color:var(--muted)">No catalogue match — use "+ Custom item".</div>';
   box.hidden=false;
 });
