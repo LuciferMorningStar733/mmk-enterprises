@@ -12,6 +12,7 @@ import { GET as getSitemap } from '../app/sitemap.xml/route';
 const SECONDARY_PAGES = new Set([
   'catalogues',
   'about',
+  'boq',
   'contact',
   'orders',
   'delivery',
