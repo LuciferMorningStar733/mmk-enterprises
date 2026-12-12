@@ -34,11 +34,9 @@ export function pageResponse(request:Request,kind='home',status=200,product?:any
     const a=content.indexOf('<!--HOME_START-->'),b=content.indexOf('<!--HOME_END-->')+'<!--HOME_END-->'.length;
     let bodyHtml='';
     if(kind==='product'&&product){
-      const img=product.image?(product.image.startsWith('/')?product.image:'/'+product.image):'';
-      const features=Array.isArray(product.features)?product.features.slice(0,4).map((f:string)=>`<li>${escape(f)}</li>`).join(''):'';
-      bodyHtml=`<section class="page-section"><p class="eyebrow">${escape(product.brand||'MMK Enterprises')} · ${escape(product.category||'Electricals')}</p><h1>${escape(product.name)}</h1><p class="page-intro">${escape(product.sellingPoint||product.description||'')}</p><p><strong>${escape(formatPriceStatus(product))}</strong></p>${img?`<p><img src="${escape(img)}" alt="${escape(product.name)}" width="480" height="480" style="max-width:100%;height:auto"></p>`:''}${features?`<ul>${features}</ul>`:''}<p class="page-intro">Loading full interactive options…</p></section>`;
+      bodyHtml=`<section class="page-section product-detail" aria-busy="true"><p class="eyebrow">${escape(product.brand||'MMK Enterprises')} · ${escape(product.category||'Electricals')}</p><h1>${escape(product.name)}</h1></section>`;
     }else{
-      bodyHtml=`<section class="page-section"><p class="eyebrow">MMK Enterprises · Hyderabad</p><h1>${escape(name)}</h1><p class="page-intro">Loading your selection…</p></section>`;
+      bodyHtml=`<section class="page-section" aria-busy="true"><p class="eyebrow">MMK Enterprises · Hyderabad</p><h1>${escape(name)}</h1></section>`;
     }
     content=content.slice(0,a)+bodyHtml+content.slice(b);
   }
