@@ -4,14 +4,15 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
-import {presentationDefaults,cleanPresentation,editorContext,normalizeEditorPlan,createEditorPlan,aiEditorStatus} from '../lib/website-editor.mjs';
+import {presentationDefaults,cleanPresentation,editorContext,normalizeEditorPlan,createEditorPlan,aiEditorStatus,buildGeminiRequest} from '../lib/website-editor.mjs';
 const product={id:7,name:'Fictional test lamp',brand:'Test brand',category:'Lighting',description:'A test item.',price:100,stock:3,variants:[{id:'one',price:100}],revision:'product-r1',inventoryVersion:2,customer:'PRIVATE',password:'PRIVATE'};
 const business={...presentationDefaults,about:'Shop description.',revision:'shop-r1',email:'PRIVATE',phone:'PRIVATE',readyForSales:false};
 const admin={id:'test-editor',capabilities:{products:true,settings:true}};
 const plan=changes=>({summary:'Proposed edit',note:'',changes});
 
 test('editor rejects code, unsafe CSS, invalid values and fields outside its scope',()=>{
- for(const input of [{heroTitle:'<script>alert(1)</script>'},{heroAccent:' '},{themePreset:'url(https://evil.example)'},{glowStrength:'unsafe'},{heroDescription:'a'.repeat(401)}])assert.throws(()=>cleanPresentation(input));
+ for(const input of [{heroTitle:'<script>alert(1)</script>'},{heroAccent:' '},{themePreset:'url(https://evil.example)'},{glowStrength:'unsafe'},{heroDescription:'a'.repeat(401)},{accentColor:'red'},{accentColor:'#123'},{ambientEffect:'confetti'}])assert.throws(()=>cleanPresentation(input));
+ assert.deepEqual(cleanPresentation({accentColor:'#DC143C',ambientEffect:'snow'}),{accentColor:'#dc143c',ambientEffect:'snow'});
  assert.deepEqual(cleanPresentation({heroTitle:'Hello\nHyderabad',OPENAI_API_KEY:'ignored',readyForSales:true}),{heroTitle:'Hello\nHyderabad'});
  for(const changes of [[{field:'readyForSales',value:'true'}],[{field:'__proto__',value:'bad'}],[{field:'heroTitle',value:'One'},{field:'heroTitle',value:'Two'}]])assert.throws(()=>normalizeEditorPlan(plan(changes),'shop',null,business));
  for(const price of ['NaN','-1','1.001','1000001','Infinity','1e3'])assert.throws(()=>normalizeEditorPlan(plan([{field:'price',value:price}]),'product',product,business));
@@ -58,7 +59,7 @@ test('editor UI requires explicit Apply, discards changed prompts and preserves 
   addEventListener(name,fn){this.listeners[name]=fn}async fire(name){await this.listeners[name]?.({preventDefault(){},currentTarget:this})}reportValidity(){return true}focus(){}scrollIntoView(){}replaceChildren(){this.innerHTML=''}querySelector(){return new Element()}
  }
  const nodes=new Map(),get=key=>{if(!nodes.has(key))nodes.set(key,new Element());return nodes.get(key)};
- const fields=['heroTitle','heroAccent','heroDescription','themePreset','glowStrength'];const elements=fields.map(key=>get('[name='+key+']'));elements.namedItem=key=>get('[name='+key+']');get('#websiteAppearanceForm').elements=elements;
+ const fields=['heroTitle','heroAccent','heroDescription','themePreset','glowStrength','accentColor','surfaceTint','heroGradientFrom','heroGradientTo','ambientEffect'];const elements=fields.map(key=>get('[name='+key+']'));elements.namedItem=key=>get('[name='+key+']');get('#websiteAppearanceForm').elements=elements;
  get('#aiEditorForm').elements=['#aiTarget','#aiProduct','#aiPrompt','#aiConsent','#aiGenerate'].map(get);
  const document={querySelector:get,querySelectorAll:()=>[]},window={};const runtime=vm.createContext({document,window,addEventListener(){},matchMedia:()=>({matches:true}),console});vm.runInContext(readFileSync(new URL('../public/website-editor.js',import.meta.url),'utf8'),runtime);
  const calls=[],saved=[];let enabled=true,rev='shop-r1';
@@ -71,4 +72,33 @@ test('editor UI requires explicit Apply, discards changed prompts and preserves 
  await get('#aiEditorForm').fire('submit');await get('#aiApply').fire('click');assert.equal(saved.length,1);assert.equal(saved[0].heroTitle,'A reviewed headline');const write=calls.find(c=>c.path==='/api/admin/settings');assert.equal(JSON.parse(write.options.body).revision,'shop-r1');assert.equal(get('#aiPrompt').value,'');assert.equal(get('#aiPlanPreview').hidden,true);
  // Manual controls work while the provider is disconnected.
  enabled=false;await window.MMKWebsiteEditor.init({...setup,settings:saved[0]});assert.equal(get('#aiGenerate').disabled,true);get('[name=themePreset]').value='aurora';assert.equal(window.MMKWebsiteEditor.dirty(),true);await get('#websiteAppearanceForm').fire('submit');assert.equal(saved.length,2);assert.equal(saved[1].themePreset,'aurora');assert.equal(window.MMKWebsiteEditor.dirty(),false);
+});
+
+test('Gemini provider builds 2.5-flash JSON request, falls back on 404, supports custom themes and surfaces actionable errors',async()=>{
+ const sqlite=new DatabaseSync(':memory:');sqlite.exec('CREATE TABLE limits(id TEXT PRIMARY KEY,count INTEGER,expires INTEGER)');
+ const db={prepare(sql){return{bind(...args){return{first:async()=>sqlite.prepare(sql).get(...args)}}}}};
+ const reqBody=buildGeminiRequest({instructions:'Test',input:'{}',fields:['accentColor','ambientEffect']});
+ assert.equal(reqBody.generationConfig.responseMimeType,'application/json');
+ assert.equal(reqBody.generationConfig.thinkingConfig.thinkingBudget,0);
+ const options={data:{target:'shop',prompt:'Christmas themed animated red crimson theme'},admin,db,products:[product],business};
+ try{
+  await assert.rejects(createEditorPlan({...options,env:{STORE_AI_ENABLED:'true'}}),err=>err.status===503&&err.message.includes('npx wrangler secret put GEMINI_API_KEY'));
+  const env={STORE_AI_ENABLED:'true',GEMINI_API_KEY:'AIzaFakeSecretKey123456'};
+  const urls=[];
+  const fetcher404=async(url)=>{
+   urls.push(url);
+   if(url.includes('gemini-2.5-flash'))return new Response('not found',{status:404});
+   return Response.json({candidates:[{content:{parts:[{text:JSON.stringify(plan([{field:'accentColor',value:'#dc143c'},{field:'ambientEffect',value:'snow'}]))}]}}]});
+  };
+  const res=await createEditorPlan({...options,env,fetcher:fetcher404});
+  assert.equal(urls.length,2);
+  assert.ok(urls[0].includes('gemini-2.5-flash:generateContent'));
+  assert.ok(urls[1].includes('gemini-2.0-flash:generateContent'));
+  assert.equal(res.patch.accentColor,'#dc143c');
+  assert.equal(res.patch.ambientEffect,'snow');
+  const fetcher401=async()=>Response.json({error:{message:'API key not valid for AIzaFakeSecretKey123456'}},{status:401});
+  await assert.rejects(createEditorPlan({...options,env,fetcher:fetcher401}),err=>err.status===502&&err.message.includes('Gemini API error (401)')&&!err.message.includes('AIzaFakeSecretKey123456'));
+  const fetcherBadJson=async()=>Response.json({candidates:[{content:{parts:[{text:'{not valid json'}]}}]});
+  await assert.rejects(createEditorPlan({...options,env,fetcher:fetcherBadJson}),err=>err.status===502&&err.message.includes('malformed JSON'));
+ }finally{sqlite.close()}
 });

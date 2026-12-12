@@ -260,7 +260,17 @@ window.addEventListener('pageshow',event=>{if(event.persisted){if($('#infoDialog
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#mainNav').classList.contains('open')){$('#mainNav').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false');$('#menuToggle').focus()}});
 function applyShopAppearance(business){
  const palette=['dusk','midnight','aurora'].includes(business.themePreset)?business.themePreset:'dusk',glow=['subtle','standard','vivid'].includes(business.glowStrength)?business.glowStrength:'standard';
- document.body.dataset.palette=palette;document.body.dataset.glow=glow;
+ const ambient=['none','snow','festive-glow'].includes(business.ambientEffect)?business.ambientEffect:'none';
+ const hex=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v.trim())?v.trim():'';
+ document.body.dataset.palette=palette;document.body.dataset.glow=glow;document.body.dataset.ambient=ambient;
+ const root=document.documentElement?.style;
+ if(root){
+  const accent=hex(business.accentColor),tint=hex(business.surfaceTint),from=hex(business.heroGradientFrom),to=hex(business.heroGradientTo);
+  if(accent){root.setProperty('--blue',accent);root.setProperty('--highlight',accent)}else{root.removeProperty('--blue');root.removeProperty('--highlight')}
+  if(tint)root.setProperty('--alt',tint);else root.removeProperty('--alt');
+  if(from)root.setProperty('--hero-from',from);else root.removeProperty('--hero-from');
+  if(to)root.setProperty('--hero-to',to);else root.removeProperty('--hero-to');
+ }
  for(const [id,key]of [['shopHeroTitle','heroTitle'],['shopHeroAccent','heroAccent'],['shopHeroReflection','heroAccent'],['shopHeroDescription','heroDescription']])if(document.getElementById(id)&&typeof business[key]==='string'){const clean=business[key].replace(/[:;]+\)/g,'').trim();if(clean&&!/beautifully considered/i.test(clean))document.getElementById(id).textContent=clean}
 }
 async function init(){try{
