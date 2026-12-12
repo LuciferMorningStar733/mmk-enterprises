@@ -259,8 +259,8 @@ window.addEventListener('pagehide',()=>{clearCheckout();$('#infoDialog').replace
 window.addEventListener('pageshow',event=>{if(event.persisted){if($('#infoDialog').open)$('#infoDialog').close();if(!$('#cartOverlay').hidden)closeCart();reconnectCart();if(location.pathname==='/orders')renderOrders()}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#mainNav').classList.contains('open')){$('#mainNav').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false');$('#menuToggle').focus()}});
 function applyShopAppearance(business){
- const palette=['dusk','midnight','aurora'].includes(business.themePreset)?business.themePreset:'dusk',glow=['subtle','standard','vivid'].includes(business.glowStrength)?business.glowStrength:'standard';
- const ambient=['none','snow','festive-glow'].includes(business.ambientEffect)?business.ambientEffect:'none';
+ const palette=['dusk','midnight','aurora','crimson','emerald','amber','slate','ivory-noir'].includes(business.themePreset)?business.themePreset:'dusk',glow=['subtle','standard','vivid'].includes(business.glowStrength)?business.glowStrength:'standard';
+ const ambient=['none','snow','festive-glow','diyas','aurora-drift','rain','starlight'].includes(business.ambientEffect)?business.ambientEffect:'none';
  const hex=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v.trim())?v.trim():'';
  document.body.dataset.palette=palette;document.body.dataset.glow=glow;document.body.dataset.ambient=ambient;
  const root=document.documentElement?.style;

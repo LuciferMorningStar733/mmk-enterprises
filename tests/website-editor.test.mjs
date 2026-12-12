@@ -13,6 +13,8 @@ const plan=changes=>({summary:'Proposed edit',note:'',changes});
 test('editor rejects code, unsafe CSS, invalid values and fields outside its scope',()=>{
  for(const input of [{heroTitle:'<script>alert(1)</script>'},{heroAccent:' '},{themePreset:'url(https://evil.example)'},{glowStrength:'unsafe'},{heroDescription:'a'.repeat(401)},{accentColor:'red'},{accentColor:'#123'},{ambientEffect:'confetti'}])assert.throws(()=>cleanPresentation(input));
  assert.deepEqual(cleanPresentation({accentColor:'#DC143C',ambientEffect:'snow'}),{accentColor:'#dc143c',ambientEffect:'snow'});
+ assert.deepEqual(cleanPresentation({themePreset:'crimson',ambientEffect:'diyas'}),{themePreset:'crimson',ambientEffect:'diyas'});
+ assert.deepEqual(cleanPresentation({themePreset:'ivory-noir',ambientEffect:'aurora-drift'}),{themePreset:'ivory-noir',ambientEffect:'aurora-drift'});
  assert.deepEqual(cleanPresentation({heroTitle:'Hello\nHyderabad',OPENAI_API_KEY:'ignored',readyForSales:true}),{heroTitle:'Hello\nHyderabad'});
  for(const changes of [[{field:'readyForSales',value:'true'}],[{field:'__proto__',value:'bad'}],[{field:'heroTitle',value:'One'},{field:'heroTitle',value:'Two'}]])assert.throws(()=>normalizeEditorPlan(plan(changes),'shop',null,business));
  for(const price of ['NaN','-1','1.001','1000001','Infinity','1e3'])assert.throws(()=>normalizeEditorPlan(plan([{field:'price',value:price}]),'product',product,business));
