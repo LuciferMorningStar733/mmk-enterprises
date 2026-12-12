@@ -49,6 +49,7 @@ body:not(.lock) :focus-visible{outline-color:var(--highlight)}.hero-product :foc
 .product-card:hover .product-picture{box-shadow:0 0 0 1px #dcff9155,0 14px 32px #0006}
 @media(prefers-reduced-motion:reduce){.hero-copy .eyebrow,.hero-copy h1,.hero-copy .hero-intro,.hero-copy .hero-actions{animation:none}}
 
+.header-actions .whatsapp{position:static!important;top:auto;right:auto;bottom:auto;left:auto;margin:0}
 .product-card{display:flex;flex-direction:column;height:100%}
 .product-price-row{margin-top:auto;padding-top:10px}
 .product-picture{padding-top:26px;background:#fff}
