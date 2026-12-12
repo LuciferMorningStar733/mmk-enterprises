@@ -46,7 +46,7 @@ function renderProducts(append=false){
  const searchTerms=[term,...Object.entries(synMap).filter(([k])=>term.includes(k)).map(([,v])=>v)];
  let list=products.filter(p=>{const haystack=[p.name,p.brand,p.category,p.range,p.catalogueCode,p.description,...(p.features||[]),...(p.variants||[]).map(v=>v.id+' '+v.label)].join(' ').toLowerCase();return(category==='All'||p.category===category)&&brandMatches(p.brand,brand)&&(range==='All'||(p.range||'Showroom edit')===range)&&(!$('#stockOnly').checked||(p.stockConfirmed&&p.stock>0))&&(!term||searchTerms.some(t=>haystack.includes(t)||haystack.replace(/\s/g,'').includes(t.replace(/\s/g,''))))});
  const sort=$('#sort').value;if(sort==='low')list.sort((a,b)=>(a.pricePending?Infinity:a.price)-(b.pricePending?Infinity:b.price));if(sort==='high')list.sort((a,b)=>(b.pricePending?-1:b.price)-(a.pricePending?-1:a.price));if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
- $('#resultCount').textContent=list.length+' products';$('#productGrid').innerHTML=list.length?list.slice(0,visibleCount).map(productCard).join(''):'<div class="notice empty-products">No matching selections. Try another category, collection or product code. Stock remains unconfirmed until MMK checks it.<br><button class="button ghost" data-reset-filters>Reset filters ↻</button></div>';
+ $('#resultCount').textContent=list.length+(list.length===1?' product':' products');$('#productGrid').innerHTML=list.length?list.slice(0,visibleCount).map(productCard).join(''):'<div class="notice empty-products">No matching selections. Try another category, collection or product code. Stock remains unconfirmed until MMK checks it.<br><button class="button ghost" data-reset-filters>Reset filters ↻</button></div>';
  $('#loadMore').hidden=visibleCount>=list.length;$('#loadMore').textContent='Explore '+Math.min(24,Math.max(0,list.length-visibleCount))+' more selections ↓';$('#paginationStatus').textContent=list.length?'Showing '+Math.min(visibleCount,list.length)+' of '+list.length+' selections':'';if($('#resetFilters'))$('#resetFilters').hidden=!(term||brand!=='All'||range!=='All'||category!=='All'||$('#stockOnly').checked||sort!=='featured');
 }
 
@@ -325,7 +325,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-wall]');if
   const rb=e.target.closest('#fanRoomSize [data-room]');
   if(rb){curRoom=rb.dataset.room||'14x12';document.querySelectorAll('#fanRoomSize [data-room]').forEach(b=>{const on=b===rb;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});updateFanHud()}
  });
- const modDefs={switch:{label:'1M Switch',size:1,svg:'<rect x="6" y="4" width="12" height="16" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/>'},socket:{label:'2M Socket',size:2,svg:'<circle cx="12" cy="8" r="1.5"/><circle cx="8" cy="15" r="1.5"/><circle cx="16" cy="15" r="1.5"/>'},usbc:{label:'1M USB-C',size:1,svg:'<rect x="7" y="9" width="10" height="6" rx="3"/>'},regulator:{label:'2M Regulator',size:2,svg:'<circle cx="12" cy="12" r="6"/><line x1="12" y1="12" x2="15" y2="8"/>'}};
+ const modDefs={switch:{label:'1M Switch',size:1,svg:'<rect x="6" y="4" width="12" height="16" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/>'},socket:{label:'2M Socket',size:2,svg:'<circle cx="12" cy="8" r="1.5"/><circle cx="8" cy="15" r="1.5"/><circle cx="16" cy="15" r="1.5"/>'},usbc:{label:'1M Bell Push',size:1,svg:'<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M12 9a2.5 2.5 0 0 0-2.5 2.5V14h5v-2.5A2.5 2.5 0 0 0 12 9Z"/>'},regulator:{label:'2M Regulator',size:2,svg:'<circle cx="12" cy="12" r="6"/><line x1="12" y1="12" x2="15" y2="8"/>'}};
  const presets={4:['switch','switch','socket'],6:['switch','switch','socket','regulator'],8:['switch','switch','usbc','socket','regulator','switch']};
  let maxMod=6,pal='switch',slots=[...presets[6]];
  const usedMod=()=>slots.reduce((s,k)=>s+(modDefs[k]?.size||0),0);
@@ -345,12 +345,14 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-wall]');if
   const sb=e.target.closest('#studioBoardGrid [data-slot]');
   if(sb){const idx=Number(sb.dataset.slot),curSize=modDefs[slots[idx]]?.size||1,nextSize=modDefs[pal]?.size||1;if(usedMod()-curSize+nextSize>maxMod){toast(`Only ${maxMod-usedMod()+curSize}M free on this ${maxMod}M plate.`);return}slots[idx]=pal;renderBoard();return}
   if(e.target.closest('#studioAddBoard')){(async()=>{
-   const findReal=(re)=>products.find(p=>re.test((p.name||'')+' '+(p.category||''))&&!p.pricePending&&p.price>0)||products.find(p=>!p.pricePending&&p.price>0);
-   const mapSku={switch:findReal(/1 way switch|10ax.*switch/i),socket:findReal(/3-pin socket|6a.*socket/i),usbc:findReal(/usb/i)||findReal(/switch/i),regulator:findReal(/dimmer|regulator/i)};
+   const findReal=(re,ex=/travel|adapt|extension|spike/i)=>products.find(p=>re.test((p.name||'')+' '+(p.category||''))&&!ex.test((p.name||'')+' '+(p.category||''))&&!p.pricePending&&p.price>0)||products.find(p=>!ex.test((p.name||'')+' '+(p.category||''))&&!p.pricePending&&p.price>0);
+   const mapSku={switch:findReal(/1 way switch|10ax.*switch/i),socket:findReal(/3-pin socket|6a.*socket/i),usbc:findReal(/bell push|gm 1003/i),regulator:findReal(/dimmer|regulator/i)};
+   const plate=products.find(p=>/plates & boxes/i.test(p.category||'')&&new RegExp(`\\b${maxMod}\\s*m`,'i').test(p.name||'')&&!p.pricePending&&p.price>0)||products.find(p=>/plates & boxes/i.test(p.category||'')&&!p.pricePending&&p.price>0);
    const counts={};slots.forEach(k=>counts[k]=(counts[k]||0)+1);
    let added=0;
    for(const [k,qty]of Object.entries(counts)){const p=mapSku[k];if(p){await changeCart(p.id,qty,p.variants?.[0]?.id||'default');added++}}
-   toast(added?`Added ${maxMod}M board (${slots.length} modules) to your bag.`:'Connect catalog first.');
+   if(plate){await changeCart(plate.id,1,plate.variants?.[0]?.id||'default');added++}
+   toast(added?`Added ${maxMod}M board + cover plate (${slots.length} modules) to your bag.`:'Connect catalog first.');
   })();}
  });
  const kData={'3000K':{t:'3000K Warm',n:'Bedrooms & lounges · relaxed evening ambience',c:'Shop 3000K LEDs →'},'4000K':{t:'4000K Natural',n:'Living rooms & kitchens · true colour rendering',c:'Shop 4000K LEDs →'},'6500K':{t:'6500K Daylight',n:'Study, workspaces & utility · maximum clarity',c:'Shop 6500K LEDs →'}};
@@ -358,7 +360,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-wall]');if
  document.addEventListener('click',e=>{
   const kb=e.target.closest('#kelvinTabs [data-kelvin]');
   if(kb){curKelvin=kb.dataset.kelvin||'4000K';const d=kData[curKelvin]||kData['4000K'];document.querySelectorAll('#kelvinTabs [data-kelvin]').forEach(b=>{const on=b===kb;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});const pv=document.getElementById('kelvinPreview');if(pv)pv.dataset.kelvin=curKelvin;const kt=document.getElementById('kelvinTitle');if(kt)kt.textContent=d.t;const kn=document.getElementById('kelvinNote');if(kn)kn.textContent=d.n;const ks=document.getElementById('kelvinShopBtn');if(ks)ks.textContent=d.c;return}
-  if(e.target.closest('#kelvinShopBtn')){if(typeof setCategory==='function')setCategory('LED bulbs');document.getElementById('collection')?.scrollIntoView({behavior:'smooth'})}
+  if(e.target.closest('#kelvinShopBtn')){if(typeof setCategory==='function')setCategory('All');const s=document.getElementById('search');if(s)s.value='led';if(typeof renderProducts==='function')renderProducts();document.getElementById('collection')?.scrollIntoView({behavior:'smooth'})}
  });
  renderBoard();updateFanHud();
 })();

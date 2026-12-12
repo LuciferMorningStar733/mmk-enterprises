@@ -39,7 +39,7 @@ test('storefront paginates and finds models by category, collection and complete
  vm.runInContext(source.slice(source.indexOf('Object.assign(icons'),source.indexOf('\nfunction gallery(')),context);
  vm.runInContext('renderProducts()',context);assert.equal((node('#productGrid').innerHTML.match(/<article /g)||[]).length,24);assert.equal(node('#loadMore').hidden,false);assert.match(node('#paginationStatus').textContent,/24 of 556/);
  vm.runInContext('renderProducts(true)',context);assert.equal((node('#productGrid').innerHTML.match(/<article /g)||[]).length,48);
- node('#search').value='10GM1001XSWABFT';vm.runInContext('renderProducts()',context);assert.equal(node('#resultCount').textContent,'1 products');assert.match(node('#productGrid').innerHTML,/gm-1001/);
+ node('#search').value='10GM1001XSWABFT';vm.runInContext('renderProducts()',context);assert.equal(node('#resultCount').textContent,'1 product');assert.match(node('#productGrid').innerHTML,/gm-1001/);
  node('#search').value='';vm.runInContext("setCategory('Doorbells')",context);assert.equal(node('#resultCount').textContent,'43 products');
  vm.runInContext("setCategory('All')",context);node('#rangeFilter').value='G-Magic';vm.runInContext('renderProducts()',context);assert.equal(node('#resultCount').textContent,imported.filter(p=>p.range==='G-Magic').length+' products');
  node('#rangeFilter').value='All';node('#search').value='GM8059';vm.runInContext('renderProducts()',context);assert.match(node('#productGrid').innerHTML,/On request/);assert.doesNotMatch(node('#productGrid').innerHTML,/₹0/);
