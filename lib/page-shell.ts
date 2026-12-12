@@ -1,7 +1,7 @@
 import html from '../app/store.html?raw';
 import {baseSecurityHeaders, isPrivateOrNoindexPath} from './security';
 
-const names:Record<string,string>={catalogues:'Supplier catalogues',about:'About MMK Enterprises',contact:'Contact',orders:'Your order history',delivery:'Delivery',returns:'Returns & cancellation',privacy:'Privacy',terms:'Terms','preview-info':'About this preview'};
+const names:Record<string,string>={catalogues:'Supplier catalogues',about:'About MMK Enterprises',contact:'Contact',orders:'Your order history',delivery:'Delivery',returns:'Returns & cancellation',privacy:'Privacy',terms:'Terms',boq:'Electrical BOQ Builder','preview-info':'About this preview'};
 const escape=(s:string)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]||c));
 
 function formatPriceStatus(product: any): string {
