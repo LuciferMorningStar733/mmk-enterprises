@@ -240,6 +240,9 @@ window.MMKQuotePDF = (function () {
   }
 
   return {
+    blob(cfg) {
+      return buildPdfBlob(cfg);
+    },
     download(cfg) {
       const blob = buildPdfBlob(cfg);
       const url = URL.createObjectURL(blob);
