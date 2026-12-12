@@ -72,3 +72,5 @@ body:not(.lock) :focus-visible{outline-color:var(--highlight)}.hero-product :foc
 
 .sample-price{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:165px}
 .product-price-row{min-height:62px;align-items:flex-end}
+
+.page-section,.page-section .reveal{opacity:1!important;translate:none!important}
