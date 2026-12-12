@@ -34,18 +34,25 @@ export function pageResponse(request:Request,kind='home',status=200,product?:any
     const a=content.indexOf('<!--HOME_START-->'),b=content.indexOf('<!--HOME_END-->')+'<!--HOME_END-->'.length;
     let bodyHtml='';
     if(kind==='product'&&product){
-      bodyHtml=`<section class="page-section product-detail" aria-busy="true"><p class="eyebrow">${escape(product.brand||'MMK Enterprises')} · ${escape(product.category||'Electricals')}</p><h1>${escape(product.name)}</h1></section>`;
+      const img=product.image?(product.image.startsWith('/')?product.image:'/'+product.image):'';
+      bodyHtml=`<section class="page-section product-detail"><p class="eyebrow">${escape(product.brand||'MMK Enterprises')} · ${escape(product.category||'Electricals')}</p><h1>${escape(product.name)}</h1><p class="page-intro">${escape(product.sellingPoint||product.description||'')}</p><p><strong>${escape(formatPriceStatus(product))}</strong></p>${img?`<p><img src="${escape(img)}" alt="${escape(product.name)}" width="480" height="480" style="max-width:480px;width:100%;height:auto;object-fit:contain"></p>`:''}</section>`;
+    }else if(kind==='catalogues'){
+      bodyHtml=`<section class="page-section catalogue-page"><p class="eyebrow">FROM OUR SUPPLIERS</p><h1>A closer look. Every considered detail.</h1><p class="page-intro">Browse the supplier PDFs behind our collection. Confirm current prices, stock and specifications with MMK Enterprises before ordering.</p></section>`;
+    }else if(kind==='orders'){
+      bodyHtml=`<section class="page-section"><p class="eyebrow">MMK Enterprises · Hyderabad</p><h1>Your order history</h1><p class="page-intro">Orders placed from this browser appear here.</p><a class="button primary" href="/#collection">Browse collection ↗</a></section>`;
     }else{
-      bodyHtml=`<section class="page-section" aria-busy="true"><p class="eyebrow">MMK Enterprises · Hyderabad</p><h1>${escape(name)}</h1></section>`;
+      bodyHtml=`<section class="page-section"><p class="eyebrow">MMK Enterprises · Hyderabad</p><h1>${escape(name)}</h1></section>`;
     }
     content=content.slice(0,a)+bodyHtml+content.slice(b);
   }
 
   const canonicalUrl=reqUrl.origin+path;
+  const ogImg=kind==='product'&&product?.image?reqUrl.origin+(product.image.startsWith('/')?product.image:'/'+product.image):reqUrl.origin+'/og-image.png';
+  const productLd=kind==='product'&&product?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Product',name:product.name,brand:{'@type':'Brand',name:product.brand||'MMK Enterprises'},sku:product.catalogueCode||product.slug||'',image:ogImg,description:description,offers:{'@type':'Offer',priceCurrency:'INR',price:typeof product.price==='number'&&product.price>0?product.price:0,availability:'https://schema.org/InStock'}})}</script>`:'';
   content=content
     .replace(/<title>.*?<\/title>/,'<title>'+escape(title)+'</title>')
     .replace(/<meta name="description" content=".*?">/,'<meta name="description" content="'+escape(description)+'">')
-    .replace(/<meta name="robots" content=".*?">/,'<meta name="robots" content="'+(noindex?'noindex,nofollow':'index,follow')+'">'+(!noindex?`<link rel="canonical" href="${escape(canonicalUrl)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="${kind==='product'?'product':'website'}"><meta property="og:url" content="${escape(canonicalUrl)}"><meta property="og:image" content="${escape(reqUrl.origin+'/og-image.png')}"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MMK Enterprises","url":"https://mmkenterprises.in","email":"support@mmkenterprises.in","telephone":"+91-86886-79800","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"}}</script>`:''));
+    .replace(/<meta name="robots" content=".*?">/,'<meta name="robots" content="'+(noindex?'noindex,nofollow':'index,follow')+'">'+(!noindex?`<link rel="canonical" href="${escape(canonicalUrl)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="${kind==='product'?'product':'website'}"><meta property="og:url" content="${escape(canonicalUrl)}"><meta property="og:image" content="${escape(ogImg)}"><meta name="twitter:card" content="${kind==='product'?'summary_large_image':'summary'}"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MMK Enterprises","url":"https://mmkenterprises.in","email":"support@mmkenterprises.in","telephone":"+91-86886-79800","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"}}</script>${productLd}`:''));
 
   const headers:Record<string,string>={...baseSecurityHeaders};
   if(noindex)headers['X-Robots-Tag']='noindex, nofollow, noarchive';

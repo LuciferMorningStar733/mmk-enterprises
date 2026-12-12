@@ -54,3 +54,10 @@ body:not(.lock) :focus-visible{outline-color:var(--highlight)}.hero-product :foc
 .product-price-row{margin-top:auto;padding-top:10px}
 .product-picture{padding-top:26px;background:#fff}
 .product-picture img{mix-blend-mode:multiply;object-fit:contain}
+
+.drawer-heading{position:sticky;top:0;z-index:20;background:var(--panel);padding-bottom:12px}
+.gallery-main img{max-width:480px;margin:auto;object-fit:contain}
+
+.variant-swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.variant-swatch{border:1px solid var(--border);background:#ffffff06;color:var(--text);padding:7px 12px;border-radius:5px;font-size:11px;cursor:pointer}
+.variant-swatch.selected{border-color:var(--blue);background:#c5f35a18;color:var(--highlight)}

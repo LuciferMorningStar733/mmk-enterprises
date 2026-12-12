@@ -409,9 +409,9 @@
     "category": "LED battens",
     "slug": "20w-slim-shakti-led-batten",
     "price": 600,
-    "image": "/assets/product-11-0.png",
+    "image": "/assets/product-11-0.webp",
     "images": [
-      "/assets/product-11-0.png",
+      "/assets/product-11-0.webp",
       "/assets/product-11-1.jpg",
       "/assets/product-11-2.jpg"
     ],
@@ -420,7 +420,7 @@
         "id": "46603426169136",
         "label": "Cool Day Light",
         "price": 600,
-        "image": "/assets/product-11-0.png"
+        "image": "/assets/product-11-0.webp"
       }
     ],
     "stock": 12,
