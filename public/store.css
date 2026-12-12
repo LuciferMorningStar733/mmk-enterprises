@@ -99,7 +99,8 @@ body:not(.lock) :focus-visible{outline-color:var(--highlight)}.hero-product :foc
 .kelvin-preview[data-kelvin="6500K"] .kelvin-batten{background:#eef6ff;box-shadow:0 0 38px 10px rgba(238,246,255,.4)}
 @media(max-width:700px){.seg-group button{min-height:40px;padding:6px 10px}.board-grid{grid-template-columns:repeat(4,1fr)}}
 
-.hero-product{padding-top:58px}
-.scene-top{top:68px}
+.hero-product{padding-top:16px}
+.hero-catalogue-tag{position:static!important;margin:0 0 12px!important;align-self:flex-start}
+.scene-top{position:static!important;margin-bottom:6px}
 .scene-status{bottom:4px;z-index:3}
-@media(max-width:700px){.hero-product{padding-top:64px}.scene-top{top:72px}}
+@media(max-width:700px){.hero-product{padding-top:14px}}
