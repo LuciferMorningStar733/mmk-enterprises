@@ -317,7 +317,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-wall]');if
   const s=speedSpecs[curSpeed]||speedSpecs[3],sw=roomSweeps[curRoom]||'1200 mm';
   const el=document.getElementById('fanTelemetry');
   if(el)el.textContent=`Sweep: ${sw} · ~${s.w}W · ~${s.r} RPM (Typical 28W BLDC reference)`;
-  if(typeof heroScene?.setSpeed==='function')heroScene.setSpeed(curSpeed);
+  scenes.get('heroFan')?.setSpeed?.(curSpeed);
  };
  document.addEventListener('click',e=>{
   const sb=e.target.closest('#fanSpeedControl [data-speed]');
@@ -344,14 +344,14 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-wall]');if
   if(pb){pal=pb.dataset.pal||'switch';document.querySelectorAll('#studioPalette [data-pal]').forEach(b=>{const on=b===pb;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});return}
   const sb=e.target.closest('#studioBoardGrid [data-slot]');
   if(sb){const idx=Number(sb.dataset.slot),curSize=modDefs[slots[idx]]?.size||1,nextSize=modDefs[pal]?.size||1;if(usedMod()-curSize+nextSize>maxMod){toast(`Only ${maxMod-usedMod()+curSize}M free on this ${maxMod}M plate.`);return}slots[idx]=pal;renderBoard();return}
-  if(e.target.closest('#studioAddBoard')){
+  if(e.target.closest('#studioAddBoard')){(async()=>{
    const findReal=(re)=>products.find(p=>re.test((p.name||'')+' '+(p.category||''))&&!p.pricePending&&p.price>0)||products.find(p=>!p.pricePending&&p.price>0);
    const mapSku={switch:findReal(/1 way switch|10ax.*switch/i),socket:findReal(/3-pin socket|6a.*socket/i),usbc:findReal(/usb/i)||findReal(/switch/i),regulator:findReal(/dimmer|regulator/i)};
    const counts={};slots.forEach(k=>counts[k]=(counts[k]||0)+1);
    let added=0;
-   for(const [k,qty]of Object.entries(counts)){const p=mapSku[k];if(p){changeCart(p.id,qty,p.variants?.[0]?.id||'default');added++}}
+   for(const [k,qty]of Object.entries(counts)){const p=mapSku[k];if(p){await changeCart(p.id,qty,p.variants?.[0]?.id||'default');added++}}
    toast(added?`Added ${maxMod}M board (${slots.length} modules) to your bag.`:'Connect catalog first.');
-  }
+  })();}
  });
  const kData={'3000K':{t:'3000K Warm',n:'Bedrooms & lounges · relaxed evening ambience',c:'Shop 3000K LEDs →'},'4000K':{t:'4000K Natural',n:'Living rooms & kitchens · true colour rendering',c:'Shop 4000K LEDs →'},'6500K':{t:'6500K Daylight',n:'Study, workspaces & utility · maximum clarity',c:'Shop 6500K LEDs →'}};
  let curKelvin='4000K';
