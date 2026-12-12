@@ -61,3 +61,6 @@ body:not(.lock) :focus-visible{outline-color:var(--highlight)}.hero-product :foc
 .variant-swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .variant-swatch{border:1px solid var(--border);background:#ffffff06;color:var(--text);padding:7px 12px;border-radius:5px;font-size:11px;cursor:pointer}
 .variant-swatch.selected{border-color:var(--blue);background:#c5f35a18;color:var(--highlight)}
+
+.product-grid .product-card{display:flex!important;flex-direction:column!important;height:100%!important}
+.product-grid .product-price-row{margin-top:auto!important;padding-top:10px}
