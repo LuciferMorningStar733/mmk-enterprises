@@ -87,13 +87,13 @@ test('Gemini provider builds 2.5-flash JSON request, falls back on 404, supports
   const urls=[];
   const fetcher404=async(url)=>{
    urls.push(url);
-   if(url.includes('gemini-2.5-flash'))return new Response('not found',{status:404});
+   if(url.includes('gemini-2.5-flash:'))return new Response('not found',{status:404});
    return Response.json({candidates:[{content:{parts:[{text:JSON.stringify(plan([{field:'accentColor',value:'#dc143c'},{field:'ambientEffect',value:'snow'}]))}]}}]});
   };
   const res=await createEditorPlan({...options,env,fetcher:fetcher404});
   assert.equal(urls.length,2);
   assert.ok(urls[0].includes('gemini-2.5-flash:generateContent'));
-  assert.ok(urls[1].includes('gemini-3.8-flash:generateContent'));
+  assert.ok(urls[1].includes('gemini-2.5-flash-lite:generateContent'));
   assert.equal(res.patch.accentColor,'#dc143c');
   assert.equal(res.patch.ambientEffect,'snow');
   const fetcher401=async()=>Response.json({error:{message:'API key not valid for AIzaFakeSecretKey123456'}},{status:401});
