@@ -44,6 +44,21 @@ function db() { if (!settings().DB)
     throw new InputError('Store temporarily unavailable.', 503); return settings().DB as D1Database; }
 const session = (req: Request, reset = false) => browserSession(req, db(), reset);
 export function isOwner(req:Request){return ownerIdentity(req,settings())}
+function normalizeCategory(raw: any): string {
+    const s = String(raw || '').replace(/^\d+\+\d+\.\s*/i, '').replace(/\s+/g, ' ').trim();
+    if (!s) return 'Electricals';
+    const low = s.toLowerCase();
+    if (low === 'door bell' || low === 'door bells' || low === 'doorbells') return 'Doorbells';
+    if (low.includes('spike guard') || low.includes('power strip')) return 'Extension & Spike Guards';
+    if (low === '16a 3 pin adaptor' || low === '3 pin multi-plug' || low === '16a travel adaptor') return 'Adaptors & Multi-plugs';
+    if (low === 'fan' || low === 'ceiling fans') return 'Ceiling fans';
+    return s === s.toUpperCase() && s.length > 4 ? s.charAt(0) + s.slice(1).toLowerCase() : s;
+}
+const BROKEN_MEDIA_FALLBACK: Record<string, string> = {
+    '/media/d7b279cc-ffc1-455f-b51b-1a2f1d3fc378.jpg': '/assets/gm-fans/gm-cosmos-ceiling-fan-copper.webp',
+    '/media/70445f12-5177-48dc-a447-9a8b962c48af.png': '/assets/p3.jpg',
+    '/media/a1192717-6b3e-4e39-abb6-bde7c181fb6c.jpg': '/assets/gmagic/gm-3013.webp',
+};
 export async function storeState() {
     const [rows, setting, inventory] = await Promise.all([db().prepare('SELECT id,data,revision FROM product_records').all<any>(), db().prepare("SELECT data,revision FROM store_settings WHERE id='store'").first<any>(), db().prepare('SELECT id,available,version FROM inventory').all<any>()]);
     const map = new Map<number, any>((fallbackCatalogue as any[]).map(p => [p.id, { ...p, revision: 'base', persisted: false }]));
@@ -51,7 +66,15 @@ export async function storeState() {
         map.set(row.id, { ...JSON.parse(row.data), revision: row.revision, persisted: true });
     const business = { ...fallbackBusiness, ...presentationDefaults, ...(setting ? JSON.parse(setting.data) : {}), revision: setting?.revision || 'base' };
     const invMap = new Map<number, any>(inventory.results.map((i: any) => [i.id, i]));
-    const allProducts = [...map.values()].map(p => { const i = invMap.get(p.id); const clearPending = p.persisted || (p.pricePending && p.price > 0); return { ...p, pricePending: clearPending ? false : p.pricePending, approvedForSale: clearPending ? !p.draft : p.approvedForSale, stock: p.stockConfirmed ? (i?.available ?? 0) : p.stock, inventoryVersion: i?.version ?? 0 }; });
+    let seenAirmatePro = false;
+    const allProducts = [...map.values()].map(p => {
+        const i = invMap.get(p.id);
+        const clearPending = p.persisted || (p.pricePending && p.price > 0);
+        const img = BROKEN_MEDIA_FALLBACK[p.image] || p.image;
+        const images = Array.isArray(p.images) ? p.images.map((u: string) => BROKEN_MEDIA_FALLBACK[u] || u) : (img ? [img] : []);
+        const isDupAirmate = p.persisted && /airmate pro/i.test(p.name || '') && (seenAirmatePro ? true : ((seenAirmatePro = true), false));
+        return { ...p, category: normalizeCategory(p.category), image: img, images, archived: p.archived || isDupAirmate, pricePending: clearPending ? false : p.pricePending, approvedForSale: clearPending ? !p.draft : p.approvedForSale, stock: p.stockConfirmed ? (i?.available ?? 0) : p.stock, inventoryVersion: i?.version ?? 0 };
+    });
     return { catalogue: allProducts.filter(p => !p.archived&&!p.draft), allProducts, business };
 }
 function safeImage(value: any) { return typeof value === 'string' && !value.includes('..') && (/^\/assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(value) || /^\/media\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.(?:jpg|png|webp)$/.test(value)); }

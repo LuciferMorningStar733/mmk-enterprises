@@ -27,7 +27,7 @@ export async function adminPage(req:Request,mode='dashboard'){
  }else if(typeof e.STORE_OWNER_BOOTSTRAP_SECRET==='string'&&e.STORE_OWNER_BOOTSTRAP_SECRET.length>=32){
   owner='<a class="owner-entry" href="/admin/bootstrap">First-time setup? Claim owner access →</a>';
  }else{
-  owner='<p class="small-copy">Site owner? Configure <code>STORE_OWNER_BOOTSTRAP_SECRET</code> in hosting settings to bootstrap owner access.</p>';
+  owner='<p class="small-copy">Site owner? Configure your hosting bootstrap secret to claim owner access.</p>';
  }
  return hardenResponse(req,new Response(authentication.replaceAll('{{MODE}}',mode).replace('{{OWNER_ENTRY}}',owner),{headers:{'Content-Type':'text/html; charset=utf-8'}}));
 }
