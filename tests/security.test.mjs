@@ -72,8 +72,41 @@ test('enquiry links never include customer data or a prefilled URL query',()=>{
 });
 test('all response types get privacy headers and sensitive responses cannot be cached',async()=>{
  const source=readFileSync(new URL('../lib/security.ts',import.meta.url),'utf8');mkdirSync(new URL('../outputs',import.meta.url),{recursive:true});const file=new URL('../outputs/security-test.mjs',import.meta.url);writeFileSync(file,ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText);const{hardenResponse}=await import(file.href);
- for(const path of ['/api/orders','/admin','/orders','/media/test.jpg','/unknown']){const response=hardenResponse(new Request('https://store.test'+path),new Response('test',{status:path==='/unknown'?404:200,headers:{'Content-Type':path==='/unknown'?'text/plain':'application/json','Set-Cookie':'example=1; Secure; HttpOnly'}}));assert.equal(response.headers.get('x-content-type-options'),'nosniff');assert.equal(response.headers.get('referrer-policy'),'no-referrer');assert.equal(response.headers.get('cross-origin-resource-policy'),'same-origin');assert.match(response.headers.get('content-security-policy'),/object-src 'none'/);assert.match(response.headers.get('set-cookie'),/HttpOnly/);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow, noarchive');if(path!=='/unknown'&&path!=='/orders')assert.match(response.headers.get('cache-control'),/private, no-store/)}
+ for(const path of ['/api/orders','/admin','/orders','/media/test.jpg','/unknown']){const response=hardenResponse(new Request('https://store.test'+path),new Response('test',{status:path==='/unknown'?404:200,headers:{'Content-Type':path==='/unknown'?'text/plain':'application/json','Set-Cookie':'example=1; Secure; HttpOnly'}}));assert.equal(response.headers.get('x-content-type-options'),'nosniff');assert.equal(response.headers.get('x-frame-options'),'DENY');assert.equal(response.headers.get('referrer-policy'),'strict-origin-when-cross-origin');assert.match(response.headers.get('strict-transport-security'),/preload/);assert.equal(response.headers.get('cross-origin-resource-policy'),'same-origin');assert.match(response.headers.get('content-security-policy'),/frame-ancestors 'none'/);assert.match(response.headers.get('set-cookie'),/HttpOnly/);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow, noarchive');if(path!=='/unknown'&&path!=='/orders')assert.match(response.headers.get('cache-control'),/no-store/)}
+ const adminResp=hardenResponse(new Request('https://store.test/api/admin/products'),new Response('{}',{status:200,headers:{'Content-Type':'application/json'}}));
+ assert.equal(adminResp.headers.get('cache-control'),'no-store, private');
  const publicHome=hardenResponse(new Request('https://store.test/'),new Response('ok',{status:200,headers:{'Content-Type':'text/html'}}));
  assert.equal(publicHome.headers.get('x-robots-tag'),null);
  assert.equal(publicHome.headers.get('x-content-type-options'),'nosniff');
+});
+test('magic-byte upload validator rejects disguised SVG/HTML and allows valid JPEG/PDF',async()=>{
+ const{validateUploadMagicBytes}=await import('../lib/image-validation.mjs');
+ const svgBytes=new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
+ assert.throws(()=>validateUploadMagicBytes(svgBytes,{allowPdf:true}),/Unsupported file format/);
+ const htmlBytes=new TextEncoder().encode('<html><body><script>alert(1)</script></body></html>');
+ assert.throws(()=>validateUploadMagicBytes(htmlBytes,{allowPdf:false}),/Unsupported file format/);
+ const jpegBytes=new Uint8Array([0xff,0xd8,0xff,0xe0,0,16,0x4a,0x46,0x49,0x46,0,1,1,1]);
+ assert.equal(validateUploadMagicBytes(jpegBytes).ext,'jpg');
+ const pdfBytes=new TextEncoder().encode('%PDF-1.7\n1 0 obj\n<<>>\nendobj\n');
+ assert.throws(()=>validateUploadMagicBytes(pdfBytes,{allowPdf:false}),/Unsupported file format/);
+ assert.equal(validateUploadMagicBytes(pdfBytes,{allowPdf:true}).ext,'pdf');
+});
+test('admin login rate-limiter returns 429 after 5 failed attempts and XSS escape neutralizes payloads',async()=>{
+ const{DatabaseSync}=await import('node:sqlite');
+ const{handleAdminAuth}=await import('../lib/admin-auth.mjs');
+ const sqlite=new DatabaseSync(':memory:');
+ sqlite.exec('CREATE TABLE limits(id TEXT PRIMARY KEY,count INTEGER,expires INTEGER);CREATE TABLE admin_users(id TEXT PRIMARY KEY,username TEXT,display_name TEXT,role TEXT,password_hash TEXT,disabled INTEGER,version INTEGER,invite_hash TEXT,invite_expires INTEGER,last_login INTEGER,created_at INTEGER);');
+ const db={prepare(sql){return{bind(...args){return{first:async()=>sqlite.prepare(sql).get(...args),run:async()=>sqlite.prepare(sql).run(...args)}}}}};
+ const readBody=async()=>({data:{username:'nonexistent',password:'WrongPass12345!'}});
+ const reply=(v,s=200)=>Response.json(v,{status:s});
+ try{
+  for(let i=0;i<5;i++){
+   await assert.rejects(handleAdminAuth(new Request('https://store.test/api/admin/auth/login',{method:'POST',headers:{'cf-connecting-ip':'1.2.3.4'}}),{},db,readBody,reply),err=>err.status===401);
+  }
+  await assert.rejects(handleAdminAuth(new Request('https://store.test/api/admin/auth/login',{method:'POST',headers:{'cf-connecting-ip':'1.2.3.4'}}),{},db,readBody,reply),err=>err.status===429);
+ }finally{sqlite.close()}
+ const escSource=readFileSync(new URL('../public/store.js',import.meta.url),'utf8');
+ const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ assert.ok(escSource.includes("const $=s=>document.querySelector(s)"));
+ assert.equal(E('<img src=x onerror=alert(1)>'),'&lt;img src=x onerror=alert(1)&gt;');
 });

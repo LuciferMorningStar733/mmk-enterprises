@@ -54,6 +54,16 @@ function normalizeCategory(raw: any): string {
     if (low === 'fan' || low === 'ceiling fans') return 'Ceiling fans';
     return s === s.toUpperCase() && s.length > 4 ? s.charAt(0) + s.slice(1).toLowerCase() : s;
 }
+function normalizeBrand(raw: any): string {
+    const s = String(raw || '').trim();
+    if (!s) return 'MMK Enterprises';
+    const up = s.toUpperCase();
+    if (up === 'GM' || up.startsWith('GM MODULAR')) return 'GM Modular';
+    if (up === 'HAVELLS') return 'Havells';
+    if (up === 'CROMPTON') return 'Crompton';
+    if (up === 'ANCHOR' || up.startsWith('ANCHOR BY PANASONIC')) return 'Anchor by Panasonic';
+    return s;
+}
 const BROKEN_MEDIA_FALLBACK: Record<string, string> = {
     '/media/d7b279cc-ffc1-455f-b51b-1a2f1d3fc378.jpg': '/assets/gm-fans/gm-cosmos-ceiling-fan-copper.webp',
     '/media/70445f12-5177-48dc-a447-9a8b962c48af.png': '/assets/p3.jpg',
@@ -73,7 +83,7 @@ export async function storeState() {
         const img = BROKEN_MEDIA_FALLBACK[p.image] || p.image;
         const images = Array.isArray(p.images) ? p.images.map((u: string) => BROKEN_MEDIA_FALLBACK[u] || u) : (img ? [img] : []);
         const isDupAirmate = p.persisted && /airmate pro/i.test(p.name || '') && (seenAirmatePro ? true : ((seenAirmatePro = true), false));
-        return { ...p, category: normalizeCategory(p.category), image: img, images, archived: p.archived || isDupAirmate, pricePending: clearPending ? false : p.pricePending, approvedForSale: clearPending ? !p.draft : p.approvedForSale, stock: p.stockConfirmed ? (i?.available ?? 0) : p.stock, inventoryVersion: i?.version ?? 0 };
+        return { ...p, brand: normalizeBrand(p.brand), category: normalizeCategory(p.category), image: img, images, archived: p.archived || isDupAirmate, pricePending: clearPending ? false : p.pricePending, approvedForSale: clearPending ? !p.draft : p.approvedForSale, stock: p.stockConfirmed ? (i?.available ?? 0) : p.stock, inventoryVersion: i?.version ?? 0 };
     });
     return { catalogue: allProducts.filter(p => !p.archived&&!p.draft), allProducts, business };
 }
@@ -184,6 +194,15 @@ export async function handle(req: Request) {
         if (req.method !== 'GET') {
             if (req.headers.get('origin') !== url.origin)
                 return response({ error: 'Request origin rejected.' }, 403);
+            const referer = req.headers.get('referer');
+            if (referer) {
+                try {
+                    if (new URL(referer).origin !== url.origin)
+                        return response({ error: 'Request referer rejected.' }, 403);
+                } catch {
+                    return response({ error: 'Request referer rejected.' }, 403);
+                }
+            }
             if (req.headers.get('sec-fetch-site') === 'cross-site')
                 return response({ error: 'Cross-site request rejected.' }, 403);
         }
@@ -462,7 +481,9 @@ export async function handle(req: Request) {
                 const p = catalogue.find(x => x.id === Number(it.id));
                 if (!p) throw new InputError('Unknown catalogue product.');
                 const v = (p.variants || []).find((x: any) => x.id === it.variantId) || p.variants?.[0];
-                const qty = Math.max(1, Math.min(999, Math.trunc(Number(it.quantity) || 1)));
+                const rawQty = Number(it.quantity);
+                if (!Number.isInteger(rawQty) || rawQty < 1 || rawQty > 999) throw new InputError('Invalid quantity.');
+                const qty = rawQty;
                 const price = Number(v?.price ?? p.price ?? 0);
                 return { id: p.id, name: p.name + (v?.label && p.variants?.length > 1 ? ' — ' + v.label : ''), sku: v?.sku || p.catalogueCode || '', qty, mrpPaise: Math.round(price * 100), image: p.image || '' };
             });
@@ -472,6 +493,16 @@ export async function handle(req: Request) {
             await db().prepare('INSERT INTO enquiries(id,customer_name,customer_phone,notes,items,status,quote_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)')
                 .bind(id, customerName, customerPhone, notes, JSON.stringify(cleanItems), 'new', '', now, now).run();
             return response({ saved: true, id });
+        }
+        if (path === '/api/missed-searches' && req.method === 'POST') {
+            await rate(req, 'missed-searches', 20);
+            const { data: ms } = await body(req, 512);
+            const term = typeof ms?.term === 'string' ? ms.term.trim().slice(0, 120) : '';
+            if (term.length < 2) throw new InputError('Search term too short.');
+            await db().prepare('CREATE TABLE IF NOT EXISTS missed_searches (id TEXT PRIMARY KEY NOT NULL, term TEXT NOT NULL, created_at INTEGER NOT NULL)').run();
+            await db().prepare('INSERT INTO missed_searches(id,term,created_at) VALUES(?,?,?)').bind(crypto.randomUUID(), term, Date.now()).run();
+            await db().prepare('DELETE FROM missed_searches WHERE id NOT IN (SELECT id FROM missed_searches ORDER BY created_at DESC LIMIT 500)').run();
+            return response({ logged: true });
         }
         if (path === '/api/session/reset' && req.method === 'POST') {
             const fresh=await session(req,true);

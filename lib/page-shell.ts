@@ -35,15 +35,20 @@ export function pageResponse(request:Request,kind='home',status=200,product?:any
     let bodyHtml='';
     if(kind==='product'&&product){
       const img=product.image?(product.image.startsWith('/')?product.image:'/'+product.image):'';
-      bodyHtml=`<section class="page-section product-detail"><p class="eyebrow">${escape(product.brand||'MMK Enterprises')} · ${escape(product.category||'Electricals')}</p><h1>${escape(product.name)}</h1><p class="page-intro">${escape(product.sellingPoint||product.description||'')}</p><p><strong>${escape(formatPriceStatus(product))}</strong></p>${img?`<p><img src="${escape(img)}" alt="${escape(product.name)}" width="480" height="480" style="max-width:480px;width:100%;height:auto;object-fit:contain"></p>`:''}</section>`;
+      bodyHtml=`<section class="page-section product-detail"><p class="eyebrow">${escape(product.brand||'MMK Enterprises')} · ${escape(product.category||'Electricals')}</p><h1>${escape(product.name)}</h1><p class="page-intro">${escape(product.sellingPoint||product.description||'')}</p><p><strong>${escape(formatPriceStatus(product))}</strong></p>${img?`<p><img src="${escape(img)}" alt="${escape(product.name)}" width="480" height="480" style="max-width:480px;width:100%;height:auto;object-fit:contain;background:#fff;border-radius:10px;padding:14px"></p>`:''}</section>`;
     }else if(kind==='catalogues'){
       bodyHtml=`<section class="page-section catalogue-page"><p class="eyebrow">FROM OUR SUPPLIERS</p><h1>A closer look. Every considered detail.</h1><p class="page-intro">Browse the supplier PDFs behind our collection. Confirm current prices, stock and specifications with MMK Enterprises before ordering.</p></section>`;
     }else if(kind==='orders'){
       bodyHtml=`<section class="page-section"><p class="eyebrow">MMK Enterprises · Hyderabad</p><h1>Your order history</h1><p class="page-intro">Orders placed from this browser appear here.</p><a class="button primary" href="/#collection">Browse collection ↗</a></section>`;
+    }else if(kind==='boq'){
+      bodyHtml=`<section class="page-section"><p class="eyebrow">PROJECT PLANNING · HYDERABAD</p><h1>Room-by-Room BOQ Builder</h1><p class="page-intro">Loading your project estimator…</p></section>`;
+    }else if(kind==='contact'){
+      bodyHtml=`<section class="page-section"><p class="eyebrow">Online-Only Digital Electrical Showroom</p><h1>Your space.<br>Our next conversation.</h1><p class="page-intro">Hyderabad, Telangana, India · +91 86886 79800 · support@mmkenterprises.in</p></section>`;
     }else{
       bodyHtml=`<section class="page-section"><p class="eyebrow">MMK Enterprises · Hyderabad</p><h1>${escape(name)}</h1></section>`;
     }
     content=content.slice(0,a)+bodyHtml+content.slice(b);
+    content=content.replace('</head>','<style>:root{--bg:#080a10;--alt:#10131d;--panel:#171d2a;--text:#f0f2f8;--muted:#a1abc0;--border:rgba(255,255,255,.1)}html,body{margin:0;background:#080a10;color:#f0f2f8;font-family:\'DM Sans\',Arial,sans-serif}.page-section{max-width:1120px;margin:auto;padding:55px 5% 85px;min-height:60vh}.header{height:83px;display:flex;align-items:center;padding:0 5%;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(8,10,16,.8)}</style></head>');
   }
 
   const canonicalUrl=reqUrl.origin+path;
