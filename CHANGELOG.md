@@ -23,3 +23,18 @@ All notable updates, security hardening, UI/UX improvements, and admin/storefron
 - Fixed WCAG AA lime button contrast (`#080a10`), dark focus rings (`var(--highlight)`), muted text floor (`#8a97b0`), `overflow-x: clip`, and `public, max-age=31536000, immutable` caching on `/media/:key`.
 - **Contractor Bulk SKU Pad:** Added multi-line SKU paste (`GM 1001 x 40`) inside Quick Quote Builder (`public/store.js`) and wired `orders@mmkenterprises.in` for quote email drafts.
 - **Quote Maker & CSV Power Tools:** Added 1-tap **Bulk % Off MRP** in Quote Maker and **Import CSV (`SKU,Price,Stock`)** in `/admin` → Products (`app/admin/admin.html`, `public/manager.js`).
+
+## 2026-12-25 — Launch-readiness hardening
+
+- Preserve the pre-change Git commit in the rollback branch `rollback/pre-launch-audit-2026-12-25`.
+- Keep payments disabled. Separate explicit price/stock approval from imported supplier reference values and reject stale quick edits.
+- Atomically reserve aggregate inventory with order creation; prevent partial commits on the portable database adapter.
+- Sign checkout reviews with the existing protected key rather than using an unauthenticated digest.
+- Align the fallback delivery policy with the public 1 PM cutoff. Same-day Hyderabad delivery remains subject to confirmed stock, eligible address and holiday/carrier conditions.
+- Redact unnecessary specific internal identifiers in current documentation; historic public commits remain available. Do not place secrets in this repository.
+- Run regression checks on push/PR and read-only scheduled production health checks.
+- BOQ adds all eligible lines in one transaction-like bag update; oversized/unavailable estimates become complete enquiries, with printable A4 and explicit attachment guidance.
+- Merchant metadata now omits misleading offers; missing uploaded FOUR FIVE PDF links to the verified manufacturer viewer. Missing other uploads are hidden and reported in admin; /boq is in the sitemap and both dispatchers.
+- Customer records now use authenticated encryption when a valid hosting key exists, with consent, validation, deduplication, owner-managed legacy protection and protected backups. Without the key, direct enquiry and local quotation/PDF remain available; saved customer data is disabled. See docs/CUSTOMER_PRIVACY_OPERATIONS.md before rolling back.
+- Authentication requires 15-character new passphrases, bounded concurrent login attempts, and trusted ingress selection. Existing passwords remain valid; 600k KDF upgrade is opt-in after hosting CPU verification, and edge MFA still requires configuration.
+- Updated dependency locks, including Next, React/RSC and Vite. Final local test/build and audit: 59/59 tests pass; TypeScript, Cloudflare and Netlify builds pass; npm audit reports zero vulnerabilities in the installed lock at the time of the check.

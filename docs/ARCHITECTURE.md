@@ -7,7 +7,7 @@
 
 ## 1. Verified PBKDF2 CPU Benchmark (26 Nov 2026)
 
-Measured on Node `v24.19.0` running the existing `lib/admin-auth.mjs` (`@noble/hashes` PBKDF2-SHA256 at `600,000` iterations, required to stay byte-for-byte compatible with Dad's existing `amjad-9160` verifier):
+Measured on Node `v24.19.0` running the existing `lib/admin-auth.mjs` (`@noble/hashes` PBKDF2-SHA256 at `600,000` iterations, required to stay byte-for-byte compatible with Dad's existing `<manager-username>` verifier):
 
 - `hashAdminPassword`: **1,126 ms** CPU time
 - `verifyAdminPassword`: **1,215 ms** CPU time

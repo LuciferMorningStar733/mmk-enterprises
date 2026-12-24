@@ -32,7 +32,7 @@
 - [x] Compare verified month-by-month plans <= INR 159 incl. tax (`docs/ARCHITECTURE.md`)
 - [x] Create portable Turso/libSQL & S3/R2 adapters (`lib/portable-db.mjs`, `lib/portable-r2.mjs`) and live-override importer (`scripts/import-live-overrides.mjs`)
 - [x] Deploy staging build to Netlify + Turso + Blobs (`https://mmk-enterprises.netlify.app`, `products=559`, `/admin/bootstrap` locked)
-- [ ] Re-upload 3 photos (`1392`, `1393`, `1394`) and 2 PDFs (`CUBA`, `FOUR FIVE`) + invite Dad (`amjad-9160`)
+- [ ] Re-upload 3 photos (`1392`, `1393`, `1394`) and 2 PDFs (`CUBA`, `FOUR FIVE`) + invite Dad (`<manager-username>`)
 - [x] Cut over `mmkenterprises.in` DNS from ChatGPT Sites to Netlify (`Server: Netlify`, HTTPS active, `/robots.txt` + `/sitemap.xml` live, `/admin/login` `noindex` intact)
 - [ ] Submit `https://mmkenterprises.in/sitemap.xml` in Google Search Console & verify Google Business Profile
 

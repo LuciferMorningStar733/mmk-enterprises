@@ -3,11 +3,11 @@ import fallbackCatalogue from '../catalogue.json';
 import fallbackBusiness from '../business.json';
 import { securityHeaders } from './security';
 import { browserSession } from './session.mjs';
-import {ownerIdentity,resolveAdmin,requireAdminCapability,requireAdminCsrf,handleAdminAuth,auditAdmin} from './admin-auth.mjs';
-import {catalogueDocuments,handleCatalogues,builtInCatalogueUrl} from './catalogue-docs.mjs';
+import {ownerIdentity,resolveAdmin,requireAdminCapability,requireAdminCsrf,handleAdminAuth,auditAdmin,trustedAdminIp} from './admin-auth.mjs';
+import {catalogueDocuments,publicCatalogueDocuments,handleCatalogues,builtInCatalogueUrl} from './catalogue-docs.mjs';
 import {presentationDefaults,cleanPresentation,aiEditorStatus,createEditorPlan} from './website-editor.mjs';
 import { sanitizeImage } from './image-validation.mjs';
-import { hasCustomerKey, sealCustomer, openCustomer } from './customer-vault.mjs';
+import { hasCustomerKey, sealCustomer, openCustomer, protectEnquiry, revealEnquiry, protectQuote, revealQuote, isProtectedRecord, enquiryId, validEnquiryPhone } from './customer-vault.mjs';
 import { InputError, normalizeCart, cartAmount, validateCustomer, verifyHmac, digest, paymentMatches } from './payment-core.mjs';
 const settings = () => env as any;
 function response(value: any, status = 200, extra: Record<string, string> = {}) { return Response.json(value, { status, headers: { ...securityHeaders, 'Cache-Control': 'no-store', ...extra } }); }
@@ -79,11 +79,11 @@ export async function storeState() {
     let seenAirmatePro = false;
     const allProducts = [...map.values()].map(p => {
         const i = invMap.get(p.id);
-        const clearPending = p.persisted || (p.pricePending && p.price > 0);
+        const pending = p.pricePending === true || !validPrice(p.price);
         const img = BROKEN_MEDIA_FALLBACK[p.image] || p.image;
         const images = Array.isArray(p.images) ? p.images.map((u: string) => BROKEN_MEDIA_FALLBACK[u] || u) : (img ? [img] : []);
         const isDupAirmate = p.persisted && /airmate pro/i.test(p.name || '') && (seenAirmatePro ? true : ((seenAirmatePro = true), false));
-        return { ...p, brand: normalizeBrand(p.brand), category: normalizeCategory(p.category), image: img, images, archived: p.archived || isDupAirmate, pricePending: clearPending ? false : p.pricePending, approvedForSale: clearPending ? !p.draft : p.approvedForSale, stock: p.stockConfirmed ? (i?.available ?? 0) : p.stock, inventoryVersion: i?.version ?? 0 };
+        return { ...p, brand: normalizeBrand(p.brand), category: normalizeCategory(p.category), image: img, images, archived: p.archived || isDupAirmate, pricePending: pending, approvedForSale: p.approvedForSale === true && !p.draft && !pending, stock: p.stockConfirmed ? (i?.available ?? 0) : (Number.isInteger(p.stock) ? p.stock : 0), inventoryVersion: i?.version ?? 0 };
     });
     return { catalogue: allProducts.filter(p => !p.archived&&!p.draft), allProducts, business };
 }
@@ -115,7 +115,7 @@ function cleanProduct(p: any, id: number) { if (!p || typeof p !== 'object')
     throw new InputError('Source must be HTTPS.'); if (!Array.isArray(p.variants) || p.variants.length > 12)
     throw new InputError('Invalid variants.'); if(!p.variants.length)p.variants=[{id:'standard',label:'Standard',price:p.price}]; const variantIds = new Set(); const variants = p.variants.map((v: any) => { if (typeof v.id !== 'string' || !/^[a-zA-Z0-9_-]{1,40}$/.test(v.id) || variantIds.has(v.id) || typeof v.label !== 'string' || v.label.length > 100 || !validPrice(v.price, p.pricePending === true||p.draft===true ? 0 : 1) || v.image && !safeImage(v.image))
     throw new InputError('Check variant details.'); variantIds.add(v.id); return { id: v.id, label: v.label, price: v.price, sku: String(v.sku || v.id).slice(0, 50), description: String(v.description || '').slice(0, 1000), ...(v.image ? { image: v.image } : {}) }; }); const specs = Object.entries(p.specs || {}); if (specs.length > 20 || specs.some(([k, v]) => k.length > 80 || typeof v !== 'string' || v.length > 300))
-    throw new InputError('Invalid specifications.'); const hasPrice = Number(p.price) > 0; const isPending = p.pricePending === true && !hasPrice; return { ...richProduct(p), id, name: p.name.trim(), brand: p.brand.trim(), category: p.category.trim(), slug: p.slug, price: p.price, stock: p.stock, stockConfirmed: p.stockConfirmed === true, approvedForSale: !p.draft && (hasPrice || p.approvedForSale === true) && !isPending, pricePending: isPending, priceType: p.priceType === 'catalogue-mrp' ? 'catalogue-mrp' : 'sample', range: String(p.range || '').slice(0, 100), catalogueCode: String(p.catalogueCode || '').slice(0, 100), catalogueId:String(p.catalogueId||'').slice(0,50),sourcePdf: builtInCatalogueUrl(p.sourcePdf)||/^\/catalogues\/[a-f0-9-]{36}\.pdf$/.test(p.sourcePdf||'') ? p.sourcePdf : '', sourcePage: Number.isInteger(p.sourcePage) && p.sourcePage >= 1 && p.sourcePage <= 2000 ? p.sourcePage : null, imageNote: String(p.imageNote || '').slice(0, 300), draft:p.draft===true,archived: p.archived === true, image: p.images[0]||'', images: p.images, variants, specs: Object.fromEntries(specs), description: String(p.description || '').slice(0, 2000), url: String(p.url || '').slice(0, 1000), sourceNote: String(p.sourceNote || '').slice(0, 400) }; }
+    throw new InputError('Invalid specifications.'); const hasPrice = Number(p.price) > 0; const isPending = p.pricePending === true || !hasPrice; return { ...richProduct(p), id, name: p.name.trim(), brand: p.brand.trim(), category: p.category.trim(), slug: p.slug, price: p.price, stock: p.stock, stockConfirmed: p.stockConfirmed === true, approvedForSale: !p.draft && p.approvedForSale === true && hasPrice && !isPending, pricePending: isPending, priceType: p.priceType === 'catalogue-mrp' ? 'catalogue-mrp' : 'sample', range: String(p.range || '').slice(0, 100), catalogueCode: String(p.catalogueCode || '').slice(0, 100), catalogueId:String(p.catalogueId||'').slice(0,50),sourcePdf: builtInCatalogueUrl(p.sourcePdf)||/^\/catalogues\/[a-f0-9-]{36}\.pdf$/.test(p.sourcePdf||'') ? p.sourcePdf : '', sourcePage: Number.isInteger(p.sourcePage) && p.sourcePage >= 1 && p.sourcePage <= 2000 ? p.sourcePage : null, imageNote: String(p.imageNote || '').slice(0, 300), draft:p.draft===true,archived: p.archived === true, image: p.images[0]||'', images: p.images, variants, specs: Object.fromEntries(specs), description: String(p.description || '').slice(0, 2000), url: String(p.url || '').slice(0, 1000), sourceNote: String(p.sourceNote || '').slice(0, 400) }; }
 function cleanBusiness(b: any) { const out: any = {}; for (const k of ['name', 'city', 'address', 'phone', 'whatsapp', 'email', 'shippingPolicy', 'returnsPolicy', 'privacyContact', 'about', 'terms', 'retentionPolicy']) {
     if (b[k] !== undefined) {
         if (typeof b[k] !== 'string' || b[k].length > 5000)
@@ -137,7 +137,7 @@ function cleanBusiness(b: any) { const out: any = {}; for (const k of ['name', '
 } return {...out,...cleanPresentation(Object.fromEntries(Object.keys(presentationDefaults).filter(key=>Object.hasOwn(b,key)).map(key=>[key,b[key]])))}; }
 function quote(items: any[], business: any, pin: string) { const subtotal = cartAmount(items), tax = business.pricesIncludeTax ? 0 : Math.round(subtotal * (business.taxRateBps || 0) / 10000), deliveryAvailable = business.deliveryPincodes.includes(pin), configured = business.shippingConfigured && business.taxConfirmed; return { subtotal, tax: business.taxConfirmed ? tax : null, shipping: configured && deliveryAvailable ? business.shippingPaise : null, total: configured && deliveryAvailable ? subtotal + tax + business.shippingPaise : null, deliveryAvailable, taxIncluded: business.pricesIncludeTax, reason: !configured ? 'Delivery and tax terms await shop confirmation.' : !deliveryAvailable ? 'Delivery is not configured for this PIN code.' : '' }; }
 function ready(catalogue: any[], business: any) { const e = settings(), key = e.RAZORPAY_KEY_ID || '', mode = key.startsWith('rzp_live_') ? 'live' : key.startsWith('rzp_test_') ? 'test' : 'disabled'; const connected = mode !== 'disabled' && Boolean(e.RAZORPAY_KEY_SECRET) && hasCustomerKey(e.STORE_DATA_ENCRYPTION_KEY); const ownerConfigured = e.STORE_HOSTED_AUTH === 'chatgpt' ? Boolean(e.STORE_OWNER_USER_ID || e.STORE_OWNER_EMAIL) : true; const liveReady = connected && mode === 'live' && e.STORE_LIVE_ENABLED === 'true' && Boolean(e.RAZORPAY_WEBHOOK_SECRET) && ownerConfigured && business.readyForSales && business.shippingConfigured && business.taxConfirmed && Boolean(business.address && business.phone && business.email && business.returnsPolicy && business.shippingPolicy && business.privacyContact && business.terms && business.retentionPolicy) && business.deliveryPincodes.length > 0 && catalogue.every(p => p.approvedForSale && p.stockConfirmed && !p.pricePending); return { mode, enabled: mode === 'test' ? connected : liveReady, liveReady }; }
-async function rate(req: Request, scope: string, limit: number) { const clientIp = req.headers.get('cf-connecting-ip') || req.headers.get('x-nf-client-connection-ip') || 'local'; const ip = clientIp + ':' + (settings().STORE_HOSTED_AUTH === 'chatgpt' ? (req.headers.get('oai-authenticated-user-id') || 'guest') : 'guest'), bucket = Math.floor(Date.now() / 60000), id = await digest(scope + ':' + ip + ':' + bucket); const result = await db().prepare('INSERT INTO limits(id,count,expires) VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET count=count+1 RETURNING count').bind(id, Date.now() + 120000).first<any>(); if (result.count > limit)
+async function rate(req: Request, scope: string, limit: number) { const clientIp = trustedAdminIp(req,settings()); const ip = clientIp + ':' + (settings().STORE_HOSTED_AUTH === 'chatgpt' ? (req.headers.get('oai-authenticated-user-id') || 'guest') : 'guest'), bucket = Math.floor(Date.now() / 60000), id = await digest(scope + ':' + ip + ':' + bucket); const result = await db().prepare('INSERT INTO limits(id,count,expires) VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET count=count+1 RETURNING count').bind(id, Date.now() + 120000).first<any>(); if (result.count > limit)
     throw new InputError('Too many requests. Please wait a minute.', 429); if (Math.random() < .02)
     await db().batch([db().prepare('DELETE FROM limits WHERE expires<?').bind(Date.now()), db().prepare('DELETE FROM sessions WHERE expires<?').bind(Date.now())]); }
 async function razor(path: string, method = 'GET', data?: any) { const e = settings(); let r; try {
@@ -156,7 +156,11 @@ async function confirm(order: any, payment: any) {
     return saved?.status === 'paid' && saved.payment_id === payment.id;
 }
 async function reviewFingerprint(sessionId:string,items:any[],customer:any,q:any,payments:any,business:any,reviewedAt:number){
- return digest(JSON.stringify({purpose:'mmk-reviewed-checkout-v1',sessionId,items,customer,quote:q,mode:payments.mode,enabled:payments.enabled,termsRevision:business.revision,reviewedAt}));
+ const secret=settings().STORE_DATA_ENCRYPTION_KEY;
+ if(!hasCustomerKey(secret))return null;
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const payload=JSON.stringify({purpose:'mmk-reviewed-checkout-v2',sessionId,items,customer,quote:q,mode:payments.mode,enabled:payments.enabled,termsRevision:business.revision,reviewedAt});
+ return [...new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(payload)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
 async function revealOrders(rows:any[]){const result=[];for(const order of rows)result.push({...order,customer:JSON.stringify(await openCustomer(order.customer,order.id,settings().STORE_DATA_ENCRYPTION_KEY))});return result}
 export async function handle(req: Request) {
@@ -224,7 +228,8 @@ export async function handle(req: Request) {
         }
         if(path.startsWith('/api/admin/catalogues')){const result=await handleCatalogues(req,settings(),db(),admin,allProducts,body,response);if(result)return result}
         if (path === '/api/config' && req.method === 'GET') {
-            return response({catalogues:(await catalogueDocuments(db())).filter((doc:any)=>doc.published).map((doc:any)=>({id:doc.id,title:doc.title,brand:doc.brand,url:doc.url,...(doc.collection?{section:doc.section,collection:doc.collection,originalFirstPage:doc.originalFirstPage,originalLastPage:doc.originalLastPage}:{})})), business: { ...Object.fromEntries(Object.keys(presentationDefaults).map(key=>[key,business[key]])), name: business.name, city: business.city, address: business.address, phone: business.phone, whatsapp: business.whatsapp, email: business.email, shippingPolicy: business.shippingPolicy, returnsPolicy: business.returnsPolicy, privacyContact: business.privacyContact, about: business.about, terms: business.terms, retentionPolicy: business.retentionPolicy }, payments: ready(catalogue, business), products: catalogue.map(({ revision, inventoryVersion, persisted, ...p }) => ({ ...p, image: p.image.startsWith('/') ? p.image : '/' + p.image })), shippingPaise: business.shippingPaise, shippingConfigured: business.shippingConfigured, taxConfirmed: business.taxConfirmed, pricesIncludeTax: business.pricesIncludeTax, pricesConfirmed: catalogue.every(p => p.approvedForSale) });
+            const publicDocs=await publicCatalogueDocuments(db(),settings()),sourceUrls=new Set(publicDocs.map(doc=>doc.url));
+            return response({enquiryStorageEnabled:hasCustomerKey(settings().STORE_DATA_ENCRYPTION_KEY),catalogues:publicDocs.map((doc:any)=>({id:doc.id,title:doc.title,brand:doc.brand,url:doc.url,...(doc.collection?{section:doc.section,collection:doc.collection,originalFirstPage:doc.originalFirstPage,originalLastPage:doc.originalLastPage}:{})})), business: { ...Object.fromEntries(Object.keys(presentationDefaults).map(key=>[key,business[key]])), name: business.name, city: business.city, address: business.address, phone: business.phone, whatsapp: business.whatsapp, email: business.email, shippingPolicy: business.shippingPolicy, returnsPolicy: business.returnsPolicy, privacyContact: business.privacyContact, about: business.about, terms: business.terms, retentionPolicy: business.retentionPolicy }, payments: ready(catalogue, business), products: catalogue.map(({ revision, inventoryVersion, persisted, ...p }) => ({ ...p, sourcePdf:sourceUrls.has(p.sourcePdf)?p.sourcePdf:'', image: p.image.startsWith('/') ? p.image : '/' + p.image })), shippingPaise: business.shippingPaise, shippingConfigured: business.shippingConfigured, taxConfirmed: business.taxConfirmed, pricesIncludeTax: business.pricesIncludeTax, pricesConfirmed: catalogue.every(p => p.approvedForSale) });
         }
         if (path === '/api/admin/products' && req.method === 'GET')
             return response({ products: allProducts });
@@ -272,8 +277,18 @@ export async function handle(req: Request) {
             return response({ business: { ...b, revision } });
         }
         if (path === '/api/admin/export' && req.method === 'GET') {
-            const orders = await db().prepare('SELECT * FROM orders ORDER BY created_at DESC LIMIT 5000').all();
-            return response({ exportedAt: new Date().toISOString(), products: allProducts, business, orders: await revealOrders(orders.results), inventory: (await db().prepare('SELECT * FROM inventory').all()).results }, 200, { 'Content-Disposition': 'attachment; filename="mmk-store-export.json"' });
+            await db().prepare('CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, notes TEXT NOT NULL DEFAULT \'\', items TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'new\', quote_id TEXT NOT NULL DEFAULT \'\', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)').run();
+            await db().prepare('CREATE TABLE IF NOT EXISTS quotations (id TEXT PRIMARY KEY NOT NULL, quote_number TEXT NOT NULL UNIQUE, version INTEGER NOT NULL DEFAULT 1, revision TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'draft\', customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL DEFAULT \'\', project_name TEXT NOT NULL DEFAULT \'\', valid_until TEXT NOT NULL DEFAULT \'\', data TEXT NOT NULL, total_paise INTEGER NOT NULL, created_by TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)').run();
+            const key = settings().STORE_DATA_ENCRYPTION_KEY;
+            const orders = (await db().prepare('SELECT * FROM orders ORDER BY created_at DESC LIMIT 5000').all<any>()).results;
+            const enquiries = (await db().prepare('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 5000').all<any>()).results;
+            const quotations = (await db().prepare('SELECT * FROM quotations ORDER BY created_at DESC LIMIT 5000').all<any>()).results;
+            // Exports retain ciphertext; encrypt legacy PII in the export without modifying source rows.
+            const protectedOrders = await Promise.all(orders.map(async (o:any)=>({...o,customer:isProtectedRecord(o.customer)?o.customer:await sealCustomer(JSON.parse(o.customer),o.id,key)})));
+            const protectedEnquiries = await Promise.all(enquiries.map((r:any)=>isProtectedRecord(r.items)?r:protectEnquiry(r,key)));
+            const protectedQuotes = await Promise.all(quotations.map((r:any)=>isProtectedRecord(r.data)?r:protectQuote(r,key)));
+            await auditAdmin(db(),admin,'Exported protected store backup');
+            return response({ exportedAt: new Date().toISOString(), format: 'mmk-protected-backup-v1', perTableLimit:5000, products: allProducts, business, orders: protectedOrders, enquiries: protectedEnquiries, quotations: protectedQuotes, inventory: (await db().prepare('SELECT * FROM inventory').all()).results }, 200, { 'Content-Disposition': 'attachment; filename="mmk-store-export.json"' });
         }
         if (path === '/api/admin/media' && req.method === 'POST') {
             if (!settings().BUCKET)
@@ -329,22 +344,26 @@ export async function handle(req: Request) {
             const existing = allProducts.find(p => p.id === id);
             if (!existing) return response({ error: 'Product not found.' }, 404);
             const { data: q } = await body(req, 4000);
-            const nextPrice = q.price !== undefined ? Number(q.price) : existing.price;
-            const nextStock = q.stock !== undefined ? Number(q.stock) : existing.stock;
-            const pricePending = q.pricePending !== undefined ? Boolean(q.pricePending) : Boolean(existing.pricePending);
-            if (!Number.isFinite(nextPrice) || nextPrice < (pricePending ? 0 : 1) || nextPrice > 1000000) throw new InputError('Check selling price.');
+            if (q.revision !== existing.revision || q.inventoryVersion !== existing.inventoryVersion)
+                throw new InputError('This product or stock changed. Reload before saving.',409);
+            const nextPrice = q.price === undefined ? existing.price : q.price;
+            const nextStock = q.stock === undefined ? existing.stock : q.stock;
+            const pricePending = q.pricePending === undefined ? existing.pricePending : q.pricePending === true;
+            if (!validPrice(nextPrice, pricePending ? 0 : 1)) throw new InputError('Check selling price.');
             if (!Number.isInteger(nextStock) || nextStock < 0 || nextStock > 10000) throw new InputError('Check available quantity.');
-            const nextImage = typeof q.image === 'string' && safeImage(q.image) ? q.image : '';
-            const merged = { ...existing, ...(nextImage ? { image: nextImage, images: [nextImage, ...(existing.images || []).filter((x: string) => x !== nextImage)].slice(0, 8) } : {}), price: Math.round(nextPrice * 100) / 100, stock: nextStock, pricePending: false, stockConfirmed: true, approvedForSale: true, variants: (existing.variants || []).map((v: any, idx: number) => idx === 0 ? { ...v, price: Math.round(nextPrice * 100) / 100 } : v) };
-            const now = Date.now(), rev = crypto.randomUUID(), stockConfirmed = 1;
-            await db().batch([
-                db().prepare('INSERT INTO product_records(id,data,updated_at,revision) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,updated_at=excluded.updated_at,revision=excluded.revision')
-                    .bind(id, JSON.stringify({ ...merged, stock: undefined, revision: undefined, inventoryVersion: undefined, persisted: undefined }), now, rev),
-                db().prepare('INSERT INTO inventory(id,available,version) VALUES(?,?,1) ON CONFLICT(id) DO UPDATE SET available=excluded.available,version=inventory.version+1')
-                    .bind(id, nextStock),
-            ]);
+            if (q.image !== undefined && !safeImage(q.image)) throw new InputError('Invalid product image.');
+            const changedPrice = nextPrice !== existing.price || pricePending !== existing.pricePending;
+            const approved = !pricePending && nextPrice > 0 && (q.approvedForSale === undefined ? (!changedPrice && existing.approvedForSale === true) : q.approvedForSale === true);
+            const merged = cleanProduct({...existing, ...(q.image ? {image:q.image,images:[q.image,...(existing.images||[]).filter((x:string)=>x!==q.image)].slice(0,8)} : {}),price:nextPrice,stock:nextStock,pricePending,stockConfirmed:q.stockConfirmed === undefined ? existing.stockConfirmed : q.stockConfirmed === true,approvedForSale:approved,variants:(existing.variants||[]).map((v:any,idx:number)=>idx===0?{...v,price:nextPrice}:v)},id);
+            const now = Date.now(), rev = crypto.randomUUID(), version=existing.inventoryVersion;
+            const write=existing.persisted
+                ? db().prepare('UPDATE product_records SET data=?,updated_at=?,revision=? WHERE id=? AND revision=? AND COALESCE((SELECT version FROM inventory WHERE id=?),0)=?').bind(JSON.stringify(merged),now,rev,id,existing.revision,id,version)
+                : db().prepare('INSERT INTO product_records(id,data,updated_at,revision) SELECT ?,?,?,? WHERE COALESCE((SELECT version FROM inventory WHERE id=?),0)=? ON CONFLICT(id) DO NOTHING').bind(id,JSON.stringify(merged),now,rev,id,version);
+            await db().batch([write,db().prepare('INSERT INTO inventory(id,available,version) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM product_records WHERE id=? AND revision=?) ON CONFLICT(id) DO UPDATE SET available=excluded.available,version=inventory.version+1').bind(id,nextStock,version+1,id,rev)]);
+            const saved=await db().prepare('SELECT revision FROM product_records WHERE id=?').bind(id).first<any>();
+            if(saved?.revision!==rev)throw new InputError('This product or stock changed. Reload before saving.',409);
             await auditAdmin(db(), admin, 'Quick updated product', merged.name);
-            return response({ product: { ...merged, stock: nextStock, revision: rev, stockConfirmed: Boolean(stockConfirmed), persisted: true } });
+            return response({ product: { ...merged, revision: rev, inventoryVersion:version+1,persisted:true } });
         }
         if (path.startsWith('/api/admin/products/') && path.endsWith('/delete') && req.method === 'POST') {
             const id = Number(path.slice('/api/admin/products/'.length, -'/delete'.length));
@@ -370,12 +389,45 @@ export async function handle(req: Request) {
         if (path === '/api/admin/enquiries' && req.method === 'GET') {
             await db().prepare('CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, notes TEXT NOT NULL DEFAULT \'\', items TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'new\', quote_id TEXT NOT NULL DEFAULT \'\', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)').run();
             const rows = await db().prepare('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 100').all<any>();
-            return response({ enquiries: rows.results.map((r: any) => ({ ...r, items: JSON.parse(r.items || '[]') })) });
+            return response({ enquiries: await Promise.all(rows.results.map((r:any)=>revealEnquiry(r,settings().STORE_DATA_ENCRYPTION_KEY))) });
+        }
+        const deleteEnquiry = path.match(/^\/api\/admin\/enquiries\/([a-f0-9-]{36})\/delete$/);
+        if (deleteEnquiry && req.method === 'POST') {
+            requireAdminCapability(admin,'export');
+            const {data}=await body(req,512);
+            if(data.confirm!==deleteEnquiry[1])throw new InputError('Explicit enquiry deletion confirmation required.');
+            const result=await db().prepare("DELETE FROM enquiries WHERE id=? AND status='archived'").bind(deleteEnquiry[1]).run();
+            if((result.meta?.changes??(result as any).changes)!==1)throw new InputError('Archive the enquiry before deletion, or it was already removed.',409);
+            await auditAdmin(db(),admin,'Deleted archived enquiry',deleteEnquiry[1]);
+            return response({deleted:true});
+        }
+        if(path==='/api/admin/enquiries/protect-legacy' && req.method==='POST'){
+            requireAdminCapability(admin,'export');
+            const key=settings().STORE_DATA_ENCRYPTION_KEY;
+            if(!hasCustomerKey(key))throw new InputError('Protected customer storage is not configured.',503);
+            await db().prepare('CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, notes TEXT NOT NULL DEFAULT \'\', items TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'new\', quote_id TEXT NOT NULL DEFAULT \'\', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)').run();
+            await db().prepare('CREATE TABLE IF NOT EXISTS quotations (id TEXT PRIMARY KEY NOT NULL, quote_number TEXT NOT NULL UNIQUE, version INTEGER NOT NULL DEFAULT 1, revision TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'draft\', customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL DEFAULT \'\', project_name TEXT NOT NULL DEFAULT \'\', valid_until TEXT NOT NULL DEFAULT \'\', data TEXT NOT NULL, total_paise INTEGER NOT NULL, created_by TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)').run();
+            const enquiries=(await db().prepare("SELECT * FROM enquiries WHERE items NOT LIKE 'mmk-v1.%' LIMIT 25").all<any>()).results;
+            const quotes=(await db().prepare("SELECT * FROM quotations WHERE data NOT LIKE 'mmk-v1.%' LIMIT 25").all<any>()).results;
+            let migrated=0;
+            for(const r of enquiries){
+                const sealed=await protectEnquiry(r,key);
+                const result=await db().prepare("UPDATE enquiries SET customer_name='',customer_phone='',notes='',items=? WHERE id=? AND items=?").bind(sealed.items,r.id,r.items).run();
+                migrated+=Number(result.meta?.changes??(result as any).changes??0);
+            }
+            for(const r of quotes){
+                const sealed=await protectQuote(r,key);
+                const result=await db().prepare("UPDATE quotations SET customer_name='',customer_phone='',project_name='',data=? WHERE id=? AND revision=? AND data=?").bind(sealed.data,r.id,r.revision,r.data).run();
+                migrated+=Number(result.meta?.changes??(result as any).changes??0);
+            }
+            await auditAdmin(db(),admin,'Protected legacy lead and quotation records',String(migrated));
+            return response({migrated,remainingPossible:enquiries.length===25||quotes.length===25});
         }
         const enqMatch = path.match(/^\/api\/admin\/enquiries\/([a-f0-9-]{36})$/);
         if (enqMatch && req.method === 'POST') {
             const { data: q } = await body(req, 4000);
-            const status = ['new', 'quoted', 'archived'].includes(q.status) ? q.status : 'quoted';
+            if(!['new','quoted','archived'].includes(q.status))throw new InputError('Invalid enquiry status.');
+            const status=q.status;
             const quoteId = typeof q.quoteId === 'string' ? q.quoteId.slice(0, 40) : '';
             await db().prepare('UPDATE enquiries SET status=?, quote_id=?, updated_at=? WHERE id=?').bind(status, quoteId, Date.now(), enqMatch[1]).run();
             return response({ updated: true });
@@ -384,30 +436,34 @@ export async function handle(req: Request) {
             await db().prepare('CREATE TABLE IF NOT EXISTS quotations (id TEXT PRIMARY KEY NOT NULL, quote_number TEXT NOT NULL UNIQUE, version INTEGER NOT NULL DEFAULT 1, revision TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'draft\', customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL DEFAULT \'\', project_name TEXT NOT NULL DEFAULT \'\', valid_until TEXT NOT NULL DEFAULT \'\', data TEXT NOT NULL, total_paise INTEGER NOT NULL, created_by TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)').run();
         }
         if (path === '/api/admin/quotes' && req.method === 'GET') {
-            const rows = await db().prepare('SELECT id,quote_number,version,revision,status,customer_name,customer_phone,project_name,valid_until,total_paise,created_by,created_at,updated_at FROM quotations ORDER BY updated_at DESC LIMIT 100').all<any>();
-            return response({ quotes: rows.results });
+            const rows = await db().prepare('SELECT * FROM quotations ORDER BY updated_at DESC LIMIT 100').all<any>();
+            return response({ storageEnabled:hasCustomerKey(settings().STORE_DATA_ENCRYPTION_KEY), quotes: await Promise.all(rows.results.map(async (r:any)=>{ const {data,...summary}=await revealQuote(r,settings().STORE_DATA_ENCRYPTION_KEY); return summary; })) });
         }
         const quoteMatch = path.match(/^\/api\/admin\/quotes\/([a-f0-9-]{36})(\/revise)?$/);
         if (quoteMatch && req.method === 'GET' && !quoteMatch[2]) {
             const row = await db().prepare('SELECT * FROM quotations WHERE id=?').bind(quoteMatch[1]).first<any>();
             if (!row) return response({ error: 'Quotation not found.' }, 404);
-            return response({ quote: { ...row, data: JSON.parse(row.data) } });
+            return response({ quote: await revealQuote(row,settings().STORE_DATA_ENCRYPTION_KEY) });
         }
         if (quoteMatch && quoteMatch[2] === '/revise' && req.method === 'POST') {
-            const existing = await db().prepare('SELECT * FROM quotations WHERE id=?').bind(quoteMatch[1]).first<any>();
-            if (!existing) return response({ error: 'Quotation not found.' }, 404);
+            const stored = await db().prepare('SELECT * FROM quotations WHERE id=?').bind(quoteMatch[1]).first<any>();
+            if (!stored) return response({ error: 'Quotation not found.' }, 404);
+            const existing = await revealQuote(stored,settings().STORE_DATA_ENCRYPTION_KEY);
             const baseNum = existing.quote_number.replace(/-v\d+$/, '');
             const maxRow = await db().prepare('SELECT MAX(version) AS max_v FROM quotations WHERE quote_number=? OR quote_number LIKE ?').bind(baseNum, baseNum + '-v%').first<any>();
             const nextVer = (maxRow?.max_v ?? existing.version ?? 1) + 1;
             const id = crypto.randomUUID(), revision = crypto.randomUUID(), now = Date.now();
             const quoteNumber = `${baseNum}-v${nextVer}`;
+            const protectedQuote=await protectQuote({...existing,id},settings().STORE_DATA_ENCRYPTION_KEY);
             await db().prepare('INSERT INTO quotations(id,quote_number,version,revision,status,customer_name,customer_phone,project_name,valid_until,data,total_paise,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-                .bind(id, quoteNumber, nextVer, revision, 'draft', existing.customer_name, existing.customer_phone, existing.project_name, existing.valid_until, existing.data, existing.total_paise, admin.name || admin.username || 'manager', now, now).run();
+                .bind(id, quoteNumber, nextVer, revision, 'draft', protectedQuote.customer_name, protectedQuote.customer_phone, protectedQuote.project_name, existing.valid_until, protectedQuote.data, existing.total_paise, admin.name || admin.username || 'manager', now, now).run();
             await auditAdmin(db(), admin, 'Revised quotation', quoteNumber);
-            return response({ quote: { id, quote_number: quoteNumber, version: nextVer, revision, status: 'draft', customer_name: existing.customer_name, customer_phone: existing.customer_phone, project_name: existing.project_name, valid_until: existing.valid_until, data: JSON.parse(existing.data), total_paise: existing.total_paise, created_at: now, updated_at: now } });
+            return response({ quote: { id, quote_number: quoteNumber, version: nextVer, revision, status: 'draft', customer_name: existing.customer_name, customer_phone: existing.customer_phone, project_name: existing.project_name, valid_until: existing.valid_until, data: existing.data, total_paise: existing.total_paise, created_at: now, updated_at: now } });
         }
         if (path === '/api/admin/quotes' && req.method === 'POST') {
             const { data: q } = await body(req, 60000);
+            const encryptionKey=settings().STORE_DATA_ENCRYPTION_KEY;
+            if(!hasCustomerKey(encryptionKey))throw new InputError('Protected quotation storage is not configured. Contact the owner to configure storage before saving.',503);
             const customerName = typeof q.customerName === 'string' ? q.customerName.trim() : '';
             if (customerName.length < 2 || customerName.length > 140) throw new InputError('Enter a customer or company name (2–140 characters).');
             const customerPhone = typeof q.customerPhone === 'string' ? q.customerPhone.trim().slice(0, 30) : '';
@@ -455,32 +511,45 @@ export async function handle(req: Request) {
                 const countRow = await db().prepare('SELECT count(*) AS n FROM quotations').first<any>();
                 const seq = String((countRow?.n ?? 0) + 1).padStart(4, '0');
                 const quoteNumber = `MMK-QT-${year}-${seq}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+                const protectedQuote=await protectQuote({id,customer_name:customerName,customer_phone:customerPhone,project_name:projectName,data:payload},encryptionKey);
                 await db().prepare('INSERT INTO quotations(id,quote_number,version,revision,status,customer_name,customer_phone,project_name,valid_until,data,total_paise,created_by,created_at,updated_at) VALUES(?,?,1,?,?,?,?,?,?,?,?,?,?,?)')
-                    .bind(id, quoteNumber, revision, status, customerName, customerPhone, projectName, validUntil, JSON.stringify(payload), totalPaise, admin.name || admin.username || 'manager', now, now).run();
+                    .bind(id, quoteNumber, revision, status, protectedQuote.customer_name, protectedQuote.customer_phone, protectedQuote.project_name, validUntil, protectedQuote.data, totalPaise, admin.name || admin.username || 'manager', now, now).run();
                 await auditAdmin(db(), admin, 'Created quotation', quoteNumber);
                 return response({ quote: { id, quote_number: quoteNumber, version: 1, revision, status, customer_name: customerName, customer_phone: customerPhone, project_name: projectName, valid_until: validUntil, data: payload, total_paise: totalPaise, created_at: now, updated_at: now } });
             } else {
                 const existing = await db().prepare('SELECT * FROM quotations WHERE id=?').bind(q.id).first<any>();
                 if (!existing) return response({ error: 'Quotation not found.' }, 404);
                 if (q.revision !== existing.revision) throw new InputError('This quotation changed. Reload before saving.', 409);
+                const protectedQuote=await protectQuote({id:q.id,customer_name:customerName,customer_phone:customerPhone,project_name:projectName,data:payload},encryptionKey);
                 const updated = await db().prepare('UPDATE quotations SET revision=?,status=?,customer_name=?,customer_phone=?,project_name=?,valid_until=?,data=?,total_paise=?,updated_at=? WHERE id=? AND revision=?')
-                    .bind(revision, status, customerName, customerPhone, projectName, validUntil, JSON.stringify(payload), totalPaise, now, q.id, existing.revision).run();
+                    .bind(revision, status, protectedQuote.customer_name, protectedQuote.customer_phone, protectedQuote.project_name, validUntil, protectedQuote.data, totalPaise, now, q.id, existing.revision).run();
                 if ((updated.meta?.changes ?? (updated as any).changes) !== 1) throw new InputError('This quotation changed. Reload before saving.', 409);
                 await auditAdmin(db(), admin, 'Updated quotation', existing.quote_number);
                 return response({ quote: { ...existing, revision, status, customer_name: customerName, customer_phone: customerPhone, project_name: projectName, valid_until: validUntil, data: payload, total_paise: totalPaise, updated_at: now } });
             }
         }
         if (path === '/api/enquiries' && req.method === 'POST') {
-            await rate(req, 'enquiries', 12);
+            await rate(req, 'enquiries', 5);
             const { data: q } = await body(req, 20000);
-            const customerName = typeof q.customerName === 'string' ? q.customerName.trim().slice(0, 120) : '';
-            const customerPhone = typeof q.customerPhone === 'string' ? q.customerPhone.replace(/[^\d+\-\s()]/g, '').trim().slice(0, 24) : '';
-            if (customerName.length < 2 || customerPhone.replace(/\D/g, '').length < 10) throw new InputError('Enter your name and a valid 10-digit phone number.');
+            if(q.consent!==true)throw new InputError('Please consent to MMK storing this request and contacting you.');
+            const encryptionKey=settings().STORE_DATA_ENCRYPTION_KEY;
+            if(!hasCustomerKey(encryptionKey))throw new InputError('Secure web enquiry storage is unavailable. Copy your request and contact MMK directly.',503);
+            const customerName=typeof q.customerName==='string'?q.customerName.trim():'';
+            const customerPhone=validEnquiryPhone(q.customerPhone);
+            if(customerName.length<2||customerName.length>120||/[\x00-\x1f\x7f]/.test(customerName)||!customerPhone)throw new InputError('Enter your name and a valid Indian mobile number.');
             if (!Array.isArray(q.items) || q.items.length < 1 || q.items.length > 50) throw new InputError('Add at least one item to request a quote.');
+            const seen=new Set<string>();
             const cleanItems = q.items.map((it: any) => {
+                if(!it||typeof it!=='object'||!Number.isInteger(it.id))throw new InputError('Invalid catalogue product.');
                 const p = catalogue.find(x => x.id === Number(it.id));
                 if (!p) throw new InputError('Unknown catalogue product.');
-                const v = (p.variants || []).find((x: any) => x.id === it.variantId) || p.variants?.[0];
+                const variants=p.variants||[];
+                const v=variants.find((x:any)=>x.id===it.variantId);
+                if(variants.length&&!v)throw new InputError('Unknown catalogue variant.');
+                if(!variants.length&&it.variantId!==undefined&&it.variantId!=='default')throw new InputError('Unknown catalogue variant.');
+                const itemKey=p.id+':'+(v?.id||'default');
+                if(seen.has(itemKey))throw new InputError('Combine duplicate enquiry items before submitting.');
+                seen.add(itemKey);
                 const rawQty = Number(it.quantity);
                 if (!Number.isInteger(rawQty) || rawQty < 1 || rawQty > 999) throw new InputError('Invalid quantity.');
                 const qty = rawQty;
@@ -488,21 +557,19 @@ export async function handle(req: Request) {
                 return { id: p.id, name: p.name + (v?.label && p.variants?.length > 1 ? ' — ' + v.label : ''), sku: v?.sku || p.catalogueCode || '', qty, mrpPaise: Math.round(price * 100), image: p.image || '' };
             });
             const notes = typeof q.notes === 'string' ? q.notes.trim().slice(0, 600) : '';
-            const id = crypto.randomUUID(), now = Date.now();
+            const now=Date.now();
+            const lead={customer_name:customerName,customer_phone:customerPhone,notes,items:cleanItems};
+            const id=await enquiryId(lead,encryptionKey,now);
             await db().prepare('CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, notes TEXT NOT NULL DEFAULT \'\', items TEXT NOT NULL, status TEXT NOT NULL DEFAULT \'new\', quote_id TEXT NOT NULL DEFAULT \'\', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)').run();
-            await db().prepare('INSERT INTO enquiries(id,customer_name,customer_phone,notes,items,status,quote_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)')
-                .bind(id, customerName, customerPhone, notes, JSON.stringify(cleanItems), 'new', '', now, now).run();
+            if(await db().prepare('SELECT id FROM enquiries WHERE id=?').bind(id).first())return response({saved:true,id});
+            const protectedLead=await protectEnquiry({id,...lead},encryptionKey);
+            // Bound anonymous storage growth globally as well as per source.
+            const inserted=await db().prepare("INSERT INTO enquiries(id,customer_name,customer_phone,notes,items,status,quote_id,created_at,updated_at) SELECT ?,?,?,?,?,'new','',?,? WHERE (SELECT COUNT(*) FROM enquiries WHERE status='new')<10000 ON CONFLICT(id) DO NOTHING").bind(id,protectedLead.customer_name,protectedLead.customer_phone,protectedLead.notes,protectedLead.items,now,now).run();
+            if((inserted.meta?.changes??(inserted as any).changes)!==1 && !await db().prepare('SELECT id FROM enquiries WHERE id=?').bind(id).first())throw new InputError('Web enquiries are temporarily busy. Copy your request and contact MMK directly.',503);
             return response({ saved: true, id });
         }
         if (path === '/api/missed-searches' && req.method === 'POST') {
-            await rate(req, 'missed-searches', 20);
-            const { data: ms } = await body(req, 512);
-            const term = typeof ms?.term === 'string' ? ms.term.trim().slice(0, 120) : '';
-            if (term.length < 2) throw new InputError('Search term too short.');
-            await db().prepare('CREATE TABLE IF NOT EXISTS missed_searches (id TEXT PRIMARY KEY NOT NULL, term TEXT NOT NULL, created_at INTEGER NOT NULL)').run();
-            await db().prepare('INSERT INTO missed_searches(id,term,created_at) VALUES(?,?,?)').bind(crypto.randomUUID(), term, Date.now()).run();
-            await db().prepare('DELETE FROM missed_searches WHERE id NOT IN (SELECT id FROM missed_searches ORDER BY created_at DESC LIMIT 500)').run();
-            return response({ logged: true });
+            return response({ logged: false });
         }
         if (path === '/api/session/reset' && req.method === 'POST') {
             const fresh=await session(req,true);
@@ -606,17 +673,19 @@ export async function handle(req: Request) {
                 const id = 'MMK-' + crypto.randomUUID().replaceAll('-', '').slice(0, 24);
                 const insert = db().prepare("INSERT INTO orders(id,session_id,idempotency_key,fingerprint,amount,currency,items,customer,status,mode,created_at) VALUES(?,?,?,?,?,'INR',?,?,'creating',?,?)").bind(id, s.row.id, data.idempotencyKey, fingerprint, amount, JSON.stringify(items), await sealCustomer(customer,id,settings().STORE_DATA_ENCRYPTION_KEY), state.mode, Date.now());
                 if (state.mode === 'live') {
-                    const inventory = await db().prepare('SELECT id,available,version FROM inventory').all<any>();
-                    for (const item of items) {
-                        const stock = inventory.results.find((r: any) => r.id === item.id);
-                        if (!stock || stock.available < item.quantity)
-                            throw new InputError('Stock changed. Please contact the shop for availability.', 409);
-                    }
+                    // D1 batch and the portable adapter execute this as a single transaction.
+                    // Guard the order insert against aggregate stock, then reserve only if inserted.
+                    const quantities = new Map<number,number>();
+                    for(const item of items) quantities.set(item.id,(quantities.get(item.id)||0)+item.quantity);
+                    const reservations=[...quantities.entries()];
+                    const conditions=reservations.map(()=> 'EXISTS(SELECT 1 FROM inventory WHERE id=? AND available>=?)').join(' AND ');
+                    const guarded=db().prepare("INSERT INTO orders(id,session_id,idempotency_key,fingerprint,amount,currency,items,customer,status,mode,created_at) SELECT ?,?,?,?,?,'INR',?,?,'creating',?,? WHERE "+conditions).bind(id,s.row.id,data.idempotencyKey,fingerprint,amount,JSON.stringify(items),await sealCustomer(customer,id,settings().STORE_DATA_ENCRYPTION_KEY),state.mode,Date.now(),...reservations.flat());
                     try {
-                        await db().batch([insert, ...items.map((p: any) => db().prepare('UPDATE inventory SET available=available-?,version=version+1 WHERE id=? AND available>=?').bind(p.quantity, p.id, p.quantity))]);
-                    }
-                    catch {
-                        throw new InputError('Stock or checkout changed. Refresh your bag before retrying.', 409);
+                        const results=await db().batch([guarded,...reservations.map(([productId,quantity])=>db().prepare('UPDATE inventory SET available=available-?,version=version+1 WHERE id=? AND EXISTS(SELECT 1 FROM orders WHERE id=?)').bind(quantity,productId,id))]);
+                        const inserted=results[0]?.meta?.changes??(results[0] as any)?.changes;
+                        if(inserted!==1)throw new InputError('Stock changed. Please contact the shop for availability.',409);
+                    } catch {
+                        throw new InputError('Stock or checkout changed. Refresh your bag before retrying.',409);
                     }
                 }
                 else {

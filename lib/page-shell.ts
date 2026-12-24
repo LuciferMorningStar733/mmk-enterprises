@@ -1,12 +1,13 @@
 import html from '../app/store.html?raw';
 import {baseSecurityHeaders, isPrivateOrNoindexPath} from './security';
+import {serializeJsonLd, productStructuredData} from './public-page-seo.mjs';
 
 const names:Record<string,string>={catalogues:'Supplier catalogues',about:'About MMK Enterprises',contact:'Contact',orders:'Your order history',delivery:'Delivery',returns:'Returns & cancellation',privacy:'Privacy',terms:'Terms',boq:'Electrical BOQ Builder','preview-info':'About this preview'};
 const escape=(s:string)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]||c));
 
 function formatPriceStatus(product: any): string {
   if (product.pricePending) {
-    return product.priceRange ? `Reference MRP ₹${product.priceRange} (variant/size dependent — enquiry only)` : 'Price on request (enquiry only)';
+    return Number.isFinite(product.priceRange?.min) && Number.isFinite(product.priceRange?.max) && product.priceRange.min > 0 && product.priceRange.max >= product.priceRange.min ? `Reference MRP ₹${product.priceRange.min.toLocaleString('en-IN')}–₹${product.priceRange.max.toLocaleString('en-IN')} (variant/size dependent — enquiry only)` : 'Price on request (enquiry only)';
   }
   if (typeof product.price === 'number' && product.price > 0) {
     const label = product.approvedForSale ? 'Selling price' : 'Reference MRP';
@@ -53,11 +54,11 @@ export function pageResponse(request:Request,kind='home',status=200,product?:any
 
   const canonicalUrl=reqUrl.origin+path;
   const ogImg=kind==='product'&&product?.image?reqUrl.origin+(product.image.startsWith('/')?product.image:'/'+product.image):reqUrl.origin+'/og-image.png';
-  const productLd=kind==='product'&&product?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Product',name:product.name,brand:{'@type':'Brand',name:product.brand||'MMK Enterprises'},sku:product.catalogueCode||product.slug||'',image:ogImg,description:description,offers:{'@type':'Offer',priceCurrency:'INR',price:typeof product.price==='number'&&product.price>0?product.price:0,availability:'https://schema.org/InStock'}})}</script>`:'';
+  const productLd=kind==='product'&&product?`<script type="application/ld+json">${serializeJsonLd(productStructuredData(product,ogImg,description,canonicalUrl))}</script>`:'';
   content=content
-    .replace(/<title>.*?<\/title>/,'<title>'+escape(title)+'</title>')
-    .replace(/<meta name="description" content=".*?">/,'<meta name="description" content="'+escape(description)+'">')
-    .replace(/<meta name="robots" content=".*?">/,'<meta name="robots" content="'+(noindex?'noindex,nofollow':'index,follow')+'">'+(!noindex?`<link rel="canonical" href="${escape(canonicalUrl)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="${kind==='product'?'product':'website'}"><meta property="og:url" content="${escape(canonicalUrl)}"><meta property="og:image" content="${escape(ogImg)}"><meta name="twitter:card" content="${kind==='product'?'summary_large_image':'summary'}"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MMK Enterprises","url":"https://mmkenterprises.in","email":"support@mmkenterprises.in","telephone":"+91-86886-79800","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"}}</script>${productLd}`:''));
+    .replace(/<title>.*?<\/title>/,()=>'<title>'+escape(title)+'</title>')
+    .replace(/<meta name="description" content=".*?">/,()=>'<meta name="description" content="'+escape(description)+'">')
+    .replace(/<meta name="robots" content=".*?">/,()=>'<meta name="robots" content="'+(noindex?'noindex,nofollow':'index,follow')+'">'+(!noindex?`<link rel="canonical" href="${escape(canonicalUrl)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="${kind==='product'?'product':'website'}"><meta property="og:url" content="${escape(canonicalUrl)}"><meta property="og:image" content="${escape(ogImg)}"><meta name="twitter:card" content="${kind==='product'?'summary_large_image':'summary'}"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MMK Enterprises","url":"https://mmkenterprises.in","email":"support@mmkenterprises.in","telephone":"+91-86886-79800","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"}}</script>${productLd}`:''));
 
   const headers:Record<string,string>={...baseSecurityHeaders};
   if(noindex)headers['X-Robots-Tag']='noindex, nofollow, noarchive';

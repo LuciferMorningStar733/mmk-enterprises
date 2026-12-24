@@ -70,7 +70,20 @@ test('API security, durable cart, idempotency, payment verification, signed webh
  // Remove settings overrides so subsequent live-state fixture is authoritative.
  sqlite.prepare("DELETE FROM store_settings").run();
  globalThis.__mmkTestEnv.RAZORPAY_KEY_ID='rzp_live_unit';globalThis.__mmkTestEnv.STORE_LIVE_ENABLED='true';for(const p of globalThis.__mmkTestCatalogue){p.approvedForSale=true;p.stockConfirmed=true;p.pricePending=false;if(p.price===0)p.price=1;}Object.assign(globalThis.__mmkTestBusiness,{readyForSales:true,shippingConfigured:true,taxConfirmed:true,address:'Test shop address',phone:'9000000000',email:'shop@example.test',returnsPolicy:'Test terms',shippingPolicy:'Test shipping',privacyContact:'shop@example.test',terms:'Test terms of sale',retentionPolicy:'Test retention policy',deliveryPincodes:['500001']});
- const liveCheckout={...checkout,idempotencyKey:crypto.randomUUID()};assert.equal((await call('/api/orders','POST',liveCheckout)).status,409);assert.equal(creations,1);sqlite.prepare('UPDATE inventory SET available=2 WHERE id=0').run();const liveReview=await call('/api/checkout/review','POST',liveCheckout);liveCheckout.reviewedAt=liveReview.body.reviewedAt;liveCheckout.reviewToken=liveReview.body.reviewToken;r=await call('/api/orders','POST',liveCheckout);assert.equal(r.status,200);assert.equal(sqlite.prepare('SELECT available FROM inventory WHERE id=0').get().available,0);assert.equal((await call('/api/orders','POST',liveCheckout)).status,200);assert.equal(sqlite.prepare('SELECT available FROM inventory WHERE id=0').get().available,0);assert.equal(creations,2);
+ const liveCheckout={...checkout,idempotencyKey:crypto.randomUUID()};assert.equal((await call('/api/orders','POST',liveCheckout)).status,409);assert.equal(creations,1);sqlite.prepare('UPDATE inventory SET available=2 WHERE id=0').run();const liveReview=await call('/api/checkout/review','POST',liveCheckout);liveCheckout.reviewedAt=liveReview.body.reviewedAt;liveCheckout.reviewToken=liveReview.body.reviewToken;
+ // Simulate another checkout reserving the last stock immediately BEFORE our transactional write.
+ const originalBatch=db.batch;
+ db.batch=async statements=>{
+   if(statements[0]?.sql.includes('INSERT INTO orders'))sqlite.prepare('UPDATE inventory SET available=0 WHERE id=0').run();
+   return originalBatch(statements);
+ };
+ const beforeOrders=sqlite.prepare('SELECT count(*) AS n FROM orders').get().n;
+ assert.equal((await call('/api/orders','POST',liveCheckout)).status,409);
+ assert.equal(sqlite.prepare('SELECT count(*) AS n FROM orders').get().n,beforeOrders);
+ assert.equal(creations,1);
+ db.batch=originalBatch;
+ sqlite.prepare('UPDATE inventory SET available=2 WHERE id=0').run();
+ r=await call('/api/orders','POST',liveCheckout);assert.equal(r.status,200);assert.equal(sqlite.prepare('SELECT available FROM inventory WHERE id=0').get().available,0);assert.equal((await call('/api/orders','POST',liveCheckout)).status,200);assert.equal(sqlite.prepare('SELECT available FROM inventory WHERE id=0').get().available,0);assert.equal(creations,2);
  const cookieBeforeReset=cookie;assert.equal((await call('/api/session/reset','POST',{})).status,200);assert.notEqual(cookie,cookieBeforeReset);assert.equal((await call('/api/cart')).body.items.length,0);const freshCookie=cookie;cookie=cookieBeforeReset;assert.equal((await call('/api/orders/'+r.body.order.id)).status,404);cookie=freshCookie;
 
  sqlite.prepare('DELETE FROM limits').run();

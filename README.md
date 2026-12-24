@@ -115,7 +115,7 @@ erDiagram
 See [`docs/SECURITY_REVIEW.md`](docs/SECURITY_REVIEW.md) for the full pre-release audit:
 - **Trusted Edge Rate-Limiting:** Uses Netlify's `x-nf-client-connection-ip` header to prevent `X-Forwarded-For` spoofing.
 - **Prototype-Pollution Guard:** Strips `__proto__`, `constructor`, and `prototype` keys from incoming JSON payloads (`lib/security.ts`).
-- **Session & Framing Hardening:** `__Host-mmk_admin` cookies (`HttpOnly`, `Secure`, `SameSite`), `X-MMK-CSRF` + same-origin checks, `frame-ancestors 'none'` CSP, and 600,000-iteration PBKDF2-SHA256 password hashing.
+- **Session & Framing Hardening:** `__Host-mmk_admin` cookies (`HttpOnly`, `Secure`, `SameSite`), `X-MMK-CSRF` + same-origin checks, `frame-ancestors 'none'` CSP, and PBKDF2-SHA256 password hashing with 15-character minimum for new passwords, a Free Worker-compatible policy, and opt-in 600,000-iteration migration after runtime validation.
 - **Encrypted PII & Server Totals:** Customer delivery details encrypted at rest via AES-GCM; cart/order/quote totals are always recalculated server-side in integer paise.
 
 ---

@@ -65,10 +65,10 @@ test('closing checkout clears delivery details and discards an in-flight review 
 test('enquiry links never include customer data or a prefilled URL query',()=>{
  const source=readFileSync(new URL('../public/store.js',import.meta.url),'utf8');
  const parsed=ts.createSourceFile('store.js',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS),node=parsed.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name.text==='showEnquiry');
- const dialog={innerHTML:'',showModal(){}},textarea={value:''},note={textContent:''},actions={append(link){this.link=link}};
+ const dialog={innerHTML:'',showModal(){}},textarea={value:''},note={textContent:''},actions={links:[],append(link){this.links.push(link)}};
  const context=vm.createContext({$:selector=>({'#infoDialog':dialog,'#preparedEnquiry':textarea,'#enquiryNote':note,'.dialog-actions':actions}[selector]),config:{business:{whatsapp:'919000000000'}},document:{createElement:()=>({})}});
  vm.runInContext(source.slice(node.pos,node.end),context);vm.runInContext("showEnquiry('Private Customer, private address, 9000000000')",context);
- assert.equal(textarea.value,'Private Customer, private address, 9000000000');assert.equal(actions.link.href,'https://wa.me/919000000000');assert.equal(new URL(actions.link.href).search,'');
+ assert.equal(textarea.value,'Private Customer, private address, 9000000000');assert.deepEqual(actions.links.map(link=>link.href),['https://wa.me/919000000000','mailto:orders@mmkenterprises.in']);for(const link of actions.links){assert.equal(new URL(link.href).search,'');assert.doesNotMatch(link.href,/Private.Customer|private.address/)}
 });
 test('all response types get privacy headers and sensitive responses cannot be cached',async()=>{
  const source=readFileSync(new URL('../lib/security.ts',import.meta.url),'utf8');mkdirSync(new URL('../outputs',import.meta.url),{recursive:true});const file=new URL('../outputs/security-test.mjs',import.meta.url);writeFileSync(file,ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText);const{hardenResponse}=await import(file.href);

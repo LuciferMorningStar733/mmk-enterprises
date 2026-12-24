@@ -6,6 +6,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  STORE_ADMIN_TRUSTED_PROXY = "netlify"
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
   COREPACK_ENABLE_DOWNLOAD_PROMPT = "0"
 

@@ -14,7 +14,7 @@
 ## 2. Team & Account Management (`/admin#team`)
 - **Roles:**
   - `owner`: Full store access + Team management + `/api/admin/export` backup.
-  - `manager` (Dad's role `amjad-9160`): Products, PDF catalogues, Shop settings, Orders. Cannot access Team or Export, and cannot modify/disable the owner account.
+  - `manager` (Dad's role `<manager-username>`): Products, PDF catalogues, Shop settings, Orders. Cannot access Team or Export, and cannot modify/disable the owner account.
   - `catalogue`: Products and PDF catalogues only.
 - **Resetting Dad's Password:** Click **New setup link / Reset access** on his card in **Team & security** and send him the private `/admin/activate#token=...` link privately (expires in 24 hours).
 

@@ -134,7 +134,7 @@ test('independent owner bootstrap rejects spoofed ChatGPT headers, enforces sing
  class Statement{constructor(sql,args=[]){this.sql=sql;this.args=args}bind(...args){return new Statement(this.sql,args)}async first(){return sqlite.prepare(this.sql).get(...this.args)||null}async all(){return{results:sqlite.prepare(this.sql).all(...this.args)}}async run(){return sqlite.prepare(this.sql).run(...this.args)}}
  const db={prepare:sql=>new Statement(sql),batch:async list=>{sqlite.exec('BEGIN');try{const r=[];for(const s of list)r.push(await s.run());sqlite.exec('COMMIT');return r}catch(e){sqlite.exec('ROLLBACK');throw e}}};
  const secret='independent-bootstrap-secret-32chars-minimum';
- const env={DB:db,STORE_HOSTED_AUTH:'independent',STORE_OWNER_USER_ID:'spoofed-id',STORE_OWNER_EMAIL:'owner@example.test',STORE_OWNER_BOOTSTRAP_SECRET:secret,STORE_LIVE_ENABLED:'false'};
+ const env={DB:db,STORE_HOSTED_AUTH:'independent',STORE_OWNER_USER_ID:'spoofed-id',STORE_OWNER_EMAIL:'owner@example.test',STORE_OWNER_BOOTSTRAP_SECRET:secret,STORE_LIVE_ENABLED:'false',STORE_DATA_ENCRYPTION_KEY:Buffer.alloc(32,9).toString('base64')};
  globalThis.__mmkAdminEnv=env;globalThis.__mmkAdminCatalogue=JSON.parse(readFileSync(new URL('../catalogue.json',import.meta.url)));globalThis.__mmkAdminBusiness=JSON.parse(readFileSync(new URL('../business.json',import.meta.url)));
  const generated=new URL('../outputs/admin-api-test.mjs',import.meta.url);
  const{handle}=await import(generated.href+'?independent='+Date.now());
@@ -181,14 +181,35 @@ test('independent owner bootstrap rejects spoofed ChatGPT headers, enforces sing
   assert.equal((await call(cat,'/api/admin/enquiries')).status,403);
   // Public storefront customer lead submission + Dad (manager) reads leads & inline quick-updates product.
   const firstProd=globalThis.__mmkAdminCatalogue.find(p=>p.id);
-  const enq=await call({},'/api/enquiries','POST',{customerName:'Site Contractor',customerPhone:'9849012345',notes:'Urgent',items:[{id:firstProd.id,variantId:firstProd.variants?.[0]?.id||'default',quantity:3}]});
+  const enquiryPayload={customerName:'Site Contractor',customerPhone:'9849012345',notes:'Urgent',items:[{id:firstProd.id,variantId:firstProd.variants?.[0]?.id||'default',quantity:3}]};
+  assert.equal((await call({},'/api/enquiries','POST',enquiryPayload)).status,400);
+  assert.equal((await call({},'/api/enquiries','POST',{...enquiryPayload,consent:true,customerPhone:'1234567890'})).status,400);
+  assert.equal((await call({},'/api/enquiries','POST',{...enquiryPayload,consent:true,items:[{id:firstProd.id,variantId:'invalid-variant',quantity:1}]})).status,400);
+  const enq=await call({},'/api/enquiries','POST',{...enquiryPayload,consent:true});
+  const duplicate=await call({},'/api/enquiries','POST',{...enquiryPayload,consent:true});
+  assert.equal(duplicate.body.id,enq.body.id);
+  const storedLead=sqlite.prepare('SELECT * FROM enquiries WHERE id=?').get(enq.body.id);
+  assert.equal(storedLead.customer_name,'');assert.equal(storedLead.customer_phone,'');assert.match(storedLead.items,/^mmk-v1\./);
+  assert.ok(!storedLead.items.includes('Site Contractor'));
+  const storedQuote=sqlite.prepare('SELECT * FROM quotations WHERE id=?').get(q1.body.quote.id);
+  assert.equal(storedQuote.customer_name,'');assert.equal(storedQuote.customer_phone,'');assert.match(storedQuote.data,/^mmk-v1\./);
+  assert.equal((await call(dad,'/api/admin/quotes/'+q2.body.quote.id)).body.quote.data.dispatchStage,'packed');
   assert.equal(enq.status,200);assert.equal(enq.body.saved,true);
   const leads=await call(dad,'/api/admin/enquiries');
   assert.equal(leads.status,200);assert.equal(leads.body.enquiries.length,1);assert.equal(leads.body.enquiries[0].customer_name,'Site Contractor');
-  const qk=await call(dad,'/api/admin/products/'+firstProd.id+'/quick','POST',{price:499,stock:12,pricePending:false});
-  assert.equal(qk.status,200);assert.equal(qk.body.product.price,499);assert.equal(qk.body.product.stock,12);
+  const productState=(await call(dad,'/api/admin/products')).body.products.find(p=>p.id===firstProd.id);
+  const qk=await call(dad,'/api/admin/products/'+firstProd.id+'/quick','POST',{revision:productState.revision,inventoryVersion:productState.inventoryVersion,price:499,stock:12,pricePending:false});
+  assert.equal(qk.status,200);assert.equal(qk.body.product.price,499);assert.equal(qk.body.product.stock,12);assert.equal(qk.body.product.approvedForSale,false);
+  assert.equal((await call(dad,'/api/admin/products/'+firstProd.id+'/quick','POST',{revision:productState.revision,inventoryVersion:productState.inventoryVersion,price:1,stock:99})).status,409);
   // Owner can export and change own password in password mode.
-  assert.equal((await call(ownerClient,'/api/admin/export')).status,200);
+  const backup=await call(ownerClient,'/api/admin/export');assert.equal(backup.status,200);
+  assert.equal(backup.body.format,'mmk-protected-backup-v1');
+  assert.match(backup.body.enquiries[0].items,/^mmk-v1\./);
+  assert.ok(backup.body.quotations.every(q=>q.data.startsWith('mmk-v1.')&&!q.customer_name));
+  assert.equal((await call(dad,'/api/admin/enquiries/'+enq.body.id+'/delete','POST',{confirm:enq.body.id})).status,403);
+  assert.equal((await call(ownerClient,'/api/admin/enquiries/'+enq.body.id+'/delete','POST',{confirm:enq.body.id})).status,409);
+  assert.equal((await call(ownerClient,'/api/admin/enquiries/'+enq.body.id,'POST',{status:'archived'})).status,200);
+  assert.equal((await call(ownerClient,'/api/admin/enquiries/'+enq.body.id+'/delete','POST',{confirm:enq.body.id})).status,200);
   const newPass='test-only Independent owner 99!';
   assert.equal((await call(ownerClient,'/api/admin/auth/password','POST',{currentPassword:PASSWORD,newPassword:newPass})).status,200);
   ownerClient.csrf=(await call(ownerClient,'/api/admin/auth/me')).body.csrfToken;

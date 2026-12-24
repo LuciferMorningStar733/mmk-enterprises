@@ -5,6 +5,7 @@ export const dynamic = 'force-dynamic';
 const STATIC_PATHS = [
   '/',
   '/catalogues',
+  '/boq',
   '/about',
   '/contact',
   '/delivery',
@@ -25,7 +26,7 @@ export async function GET(request: Request) {
       .filter((p: any) => p.slug && !p.draft && !p.archived)
       .map((p: any) => `/products/${encodeURIComponent(p.slug)}`);
   } catch {
-    productUrls = [];
+    return new Response('Sitemap temporarily unavailable. Please try again.', { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '60' } });
   }
 
   const urls = [...STATIC_PATHS, ...productUrls];

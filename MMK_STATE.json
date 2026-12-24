@@ -1,6 +1,6 @@
 {
   "project": "MMK Enterprises",
-  "projectId": "appgprj_6ae5d4ef59208191a507763fbd09142e",
+  "projectId": "<original-project-id>",
   "publicDomain": "https://mmkenterprises.in",
   "sourceArchive": "MMK_SOURCE_v19.zip",
   "sourceArchiveSha256": "7fcb4d4d2d6c6f45c2487021e5f9c473be5478876aaa8e01e1cc654e3651da2f",
@@ -10,10 +10,10 @@
   "hosting": {
     "provider": "Netlify Free",
     "siteName": "mmk-enterprises",
-    "siteId": "70a38d41-4c81-49da-8b85-651b03e0f1b8",
+    "siteId": "<hosting-site-id>",
     "liveStagingUrl": "https://mmk-enterprises.netlify.app",
     "githubRepo": "https://github.com/LuciferMorningStar733/mmk-enterprises",
-    "database": "Turso Free (libsql://mmk-prod-mabdul5.aws-ap-south-1.turso.io)",
+    "database": "Turso Free (<configured-database-url>)",
     "storage": "Netlify Blobs (mmk-uploads)",
     "ownerAccountBootstrapped": true,
     "customDomainCutover": "completed (2026-12-03: mmkenterprises.in -> Netlify 75.2.60.5, SSL active, Server: Netlify)"
@@ -78,7 +78,7 @@
     "catalogueDocuments": 2,
     "storeSettingsOverrides": 0,
     "dadAccountActive": true,
-    "dadUsername": "amjad-9160",
+    "dadUsername": "<manager-username>",
     "dadLastSignIn": "2026-11-16T19:39:37+05:30",
     "encryptionKeyConfigured": false,
     "razorpayKeysConfigured": false

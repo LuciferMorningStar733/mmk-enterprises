@@ -126,3 +126,15 @@ body[data-palette="ivory-noir"]{--bg:#0f0d0b;--alt:#191612;--panel:#24201a;--blu
 @keyframes mmk-diyas{0%,100%{background-position:0 0,0 0,0 0;opacity:.75}50%{background-position:12px -40px,-15px -55px,8px -30px;opacity:1}}
 @keyframes mmk-rain{from{background-position:0 0}to{background-position:-30px 140px}}
 @media(prefers-reduced-motion:reduce){body[data-ambient="snow"]::after,body[data-ambient="festive-glow"]::after,body[data-ambient="diyas"]::after,body[data-ambient="aurora-drift"]::after,body[data-ambient="rain"]::after,body[data-ambient="starlight"]::after{animation:none}}
+
+/* The project estimate prints without navigation, controls or contact inputs. */
+@media(max-width:540px){.boq-row{flex-wrap:wrap}.boq-row>div:first-child{flex:1 1 100%}.boq-row>div:last-child{flex:1;justify-content:space-between}.boq-page #boqRows input{min-height:44px;font-size:16px}}
+@media print{
+ body.boq-page{background:#fff!important;color:#111!important;--text:#111;--muted:#444}
+ body.boq-page>.header,body.boq-page>.preview-bar,body.boq-page>.skip,body.boq-page>.reading-progress,body.boq-page>.brand-strip,body.boq-page>footer,body.boq-page>dialog,body.boq-page>.cart-overlay,body.boq-page>.toast,body.boq-page #main .boq-controls,body.boq-page #main button,body.boq-page #main input,body.boq-page #main .boq-attachment,body.boq-page #boqStatus{display:none!important}
+ body.boq-page #main,body.boq-page #main .page-section{background:#fff!important;color:#111!important;min-height:0;padding:0;width:100%;max-width:none}
+ body.boq-page #main .order-card{background:#fff!important;color:#111!important;border:1px solid #bbb!important;box-shadow:none!important;break-inside:avoid}
+ body.boq-page #main .boq-print-qty[hidden]{display:inline!important}
+ body.boq-page #main .eyebrow,body.boq-page #main .page-intro,body.boq-page #main .hint,body.boq-page #main a{color:#222!important}
+ @page{size:A4;margin:14mm}
+}

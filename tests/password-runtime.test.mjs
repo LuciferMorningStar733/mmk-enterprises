@@ -6,7 +6,8 @@ import {fileURLToPath} from 'node:url';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
-import {hashAdminPassword,verifyAdminPassword} from '../lib/admin-auth.mjs';
+import {hashAdminPassword,verifyAdminPassword,adminPasswordNeedsUpgrade,handleAdminAuth,trustedAdminIp} from '../lib/admin-auth.mjs';
+import {DatabaseSync} from 'node:sqlite';
 
 // Synthetic fixtures only; none of these are user credentials.
 test('password hashes match independent native PBKDF2 at 100,000 iterations',async()=>{
@@ -19,6 +20,41 @@ test('password hashes match independent native PBKDF2 at 100,000 iterations',asy
   const legacy=`pbkdf2-sha256$600000$${legacySalt.toString('base64')}$${legacyKey.toString('base64')}`;
   assert.equal(await verifyAdminPassword(password,legacy),true);
  }
+});
+
+test('strong-password policy preserves existing 100k credentials and supports staged rehash',async()=>{
+ const legacyPassword='Old test 42!',legacySalt=Buffer.alloc(16,4),legacyKey=pbkdf2Sync(legacyPassword,legacySalt,100000,32,'sha256');
+ const legacy=`pbkdf2-sha256$100000$${legacySalt.toString('base64')}$${legacyKey.toString('base64')}`;
+ assert.equal(await verifyAdminPassword(legacyPassword,legacy),true);
+ await assert.rejects(hashAdminPassword(legacyPassword),/15–128/);
+ const env={STORE_ADMIN_KDF_ITERATIONS:'600000',STORE_ADMIN_TRUSTED_PROXY:'cloudflare'};
+ assert.equal(adminPasswordNeedsUpgrade(legacy,env),true);
+ assert.equal(adminPasswordNeedsUpgrade(legacy,{}),false);
+ const sqlite=new DatabaseSync(':memory:');
+ sqlite.exec('CREATE TABLE limits(id TEXT PRIMARY KEY,count INTEGER,expires INTEGER)');
+ try{
+  sqlite.exec(readFileSync(new URL('../drizzle/0005_silly_shape.sql',import.meta.url),'utf8'));
+  sqlite.prepare("INSERT INTO admin_users(id,username,display_name,role,password_hash,created_at) VALUES('synthetic','test-admin','Synthetic','manager',?,?)").run(legacy,Date.now());
+  const db={prepare(sql){return{bind(...args){return{first:async()=>sqlite.prepare(sql).get(...args),run:async()=>sqlite.prepare(sql).run(...args)}}}}};
+  const req=new Request('https://store.example/api/admin/auth/login',{method:'POST',headers:{'cf-connecting-ip':'192.0.2.1'}});
+  const result=await handleAdminAuth(req,env,db,async()=>({data:{username:'test-admin',password:legacyPassword}}),(data,status,headers)=>Response.json(data,{status,headers}));
+  assert.equal(result.status,200);assert.match(result.headers.get('set-cookie'),/__Host-mmk_admin=/);
+  const upgraded=sqlite.prepare("SELECT password_hash,version FROM admin_users WHERE id='synthetic'").get();
+  assert.match(upgraded.password_hash,/^pbkdf2-sha256\$600000\$/);
+  assert.equal(upgraded.version,1);
+  assert.equal(await verifyAdminPassword(legacyPassword,upgraded.password_hash),true);
+  assert.equal(await verifyAdminPassword('wrong legacy password',upgraded.password_hash),false);
+  assert.equal(adminPasswordNeedsUpgrade(upgraded.password_hash,env),false);
+ }finally{sqlite.close()}
+});
+
+test('admin proxy configuration never trusts caller-supplied forwarding chains',()=>{
+ const req=new Request('https://store.example/api/admin/auth/login',{headers:{'cf-connecting-ip':'192.0.2.2','x-nf-client-connection-ip':'203.0.113.3','x-forwarded-for':'198.51.100.4'}});
+ assert.equal(trustedAdminIp(req,{STORE_ADMIN_TRUSTED_PROXY:'cloudflare'}),'192.0.2.2');
+ assert.equal(trustedAdminIp(req,{STORE_ADMIN_TRUSTED_PROXY:'netlify'}),'203.0.113.3');
+ const forged=new Request(req.url,{headers:{'x-forwarded-for':'198.51.100.4','x-nf-client-connection-ip':'203.0.113.3'}});
+ assert.equal(trustedAdminIp(forged,{STORE_ADMIN_TRUSTED_PROXY:'cloudflare'}),'local');
+ assert.equal(trustedAdminIp(new Request(req.url,{headers:{'x-forwarded-for':'198.51.100.4'}}),{}),'local');
 });
 
 test('Worker password setup and verification work with the production native iteration cap',async()=>{

@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { pageResponse } from '../lib/page-shell';
 import { hardenResponse } from '../lib/security';
+import { productionHttpsRedirect } from '../lib/public-page-seo.mjs';
 import { adminPage } from '../lib/admin-pages';
 import { handle } from '../lib/store-api';
 import { catalogueDownload } from '../lib/catalogue-docs.mjs';
@@ -12,6 +13,7 @@ import { GET as getSitemap } from '../app/sitemap.xml/route';
 const SECONDARY_PAGES = new Set([
   'catalogues',
   'about',
+  'boq',
   'contact',
   'orders',
   'delivery',
@@ -22,6 +24,8 @@ const SECONDARY_PAGES = new Set([
 ]);
 
 async function routeRequest(req: Request): Promise<Response> {
+  const httpsRedirect = productionHttpsRedirect(req);
+  if (httpsRedirect) return httpsRedirect;
   const url = new URL(req.url);
   const path = url.pathname;
 

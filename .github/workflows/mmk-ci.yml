@@ -1,0 +1,45 @@
+name: MMK verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  test-build:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node --test tests/*.test.mjs
+      - run: npx tsc --noEmit
+      - run: node scripts/build-cloudflare.mjs
+      - run: node scripts/build-netlify.mjs
+      - run: npm audit --omit=dev --audit-level=high
+
+  public-health:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only public HTTPS health checks
+        run: |
+          set -euo pipefail
+          for path in / /boq /catalogues /robots.txt /sitemap.xml; do
+            curl --fail --silent --show-error --location --max-time 20 "https://mmkenterprises.in${path}" >/dev/null
+          done
+          curl --fail --silent --show-error --max-time 20 https://mmkenterprises.in/api/config -o /tmp/mmk-config.json
+          jq -e '(.products | type == "array" and length > 0) and (.payments | type == "object")' /tmp/mmk-config.json >/dev/null
+          status=$(curl --silent --show-error --max-time 20 -o /dev/null -w '%{http_code}' https://mmkenterprises.in/api/admin/orders)
+          case "$status" in 401|403) ;; *) echo "Unexpected signed-out admin response: $status"; exit 1 ;; esac

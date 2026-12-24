@@ -1,9 +1,10 @@
 import { env } from 'cloudflare:workers';
 import { pageResponse } from '../lib/page-shell';
 import { hardenResponse } from '../lib/security';
+import { productionHttpsRedirect } from '../lib/public-page-seo.mjs';
 import { adminPage } from '../lib/admin-pages';
 import { handle } from '../lib/store-api';
-import { catalogueDownload } from '../lib/catalogue-docs.mjs';
+import { catalogueDownload, builtInCatalogueUrl } from '../lib/catalogue-docs.mjs';
 import { GET as getProduct } from '../app/products/[slug]/route';
 import { GET as getMedia } from '../app/media/[key]/route';
 import { GET as getRobots } from '../app/robots.txt/route';
@@ -23,6 +24,8 @@ const SECONDARY_PAGES = new Set([
 ]);
 
 async function routeRequest(req: Request, cfEnv: Record<string, any>): Promise<Response> {
+  const httpsRedirect = productionHttpsRedirect(req);
+  if (httpsRedirect) return httpsRedirect;
   const url = new URL(req.url);
   const path = url.pathname;
 
@@ -40,6 +43,7 @@ async function routeRequest(req: Request, cfEnv: Record<string, any>): Promise<R
   if (path.startsWith('/media/')) return getMedia(req);
 
   if (path.startsWith('/catalogues/')) {
+    if (builtInCatalogueUrl(path) && cfEnv?.ASSETS?.fetch) return cfEnv.ASSETS.fetch(req);
     const db = (env as any).DB;
     if (!db) return new Response('Catalogue storage is unavailable.', { status: 503 });
     return catalogueDownload(req, env, db, { admin: false });
