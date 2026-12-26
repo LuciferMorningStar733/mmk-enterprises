@@ -2,6 +2,9 @@
 
 All notable updates, security hardening, UI/UX improvements, and admin/storefront features are documented here.
 
+## [2026-12-26] — Cloudflare Git Auto-Deployment Enabled
+- Connected `LuciferMorningStar733/mmk-enterprises` (`master`) to Cloudflare Workers Builds (`mmk-enterprises`).
+
 ## [2026-12-11] — Pre-Launch Hardening, Admin Tools & Brand Polish
 ### Added
 - **Admin Product Row Actions:** 1-tap **Photo** swap (client-side 1600px compression + EXIF rotation), **Save**, **Edit**, and permanent **Delete** (`/api/admin/products/:id/delete`) with confirmation.
